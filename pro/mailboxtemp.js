@@ -22,8 +22,28 @@
   async function request(path, options = {}) {
     const response = await fetch(api + path, { ...options, headers: { Accept: 'application/json', ...(options.headers || {}) } });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok || data.ok === false) throw new Error(data.error || `HTTP ${response.status}`);
+    if (!response.ok || data.ok === false) {
+      const raw = String(data.error || data.message || `HTTP ${response.status}`);
+      const error = new Error(raw);
+      error.code = raw.toUpperCase();
+      error.status = response.status;
+      throw error;
+    }
     return data;
+  }
+
+  function explainError(error, action) {
+    const code = String(error?.code || error?.message || '').toUpperCase();
+    if (code.includes('AUTOMATION_LIMIT') || error?.status === 429) {
+      return 'Сервис временно ограничил автоматическое создание ящиков. Подождите немного или вставьте уже существующий адрес и нажмите «Проверить адрес».';
+    }
+    if (code.includes('NOT_FOUND') || error?.status === 404) {
+      return 'Ящик не найден или срок его действия истёк. Проверьте адрес полностью.';
+    }
+    if (code.includes('CORS') || code.includes('FAILED TO FETCH')) {
+      return 'Сервис временно недоступен из браузера. Повторите попытку позже.';
+    }
+    return `${action}: ${error?.message || 'неизвестная ошибка'}`;
   }
 
   function formatTtl(seconds) {
@@ -66,10 +86,10 @@
   create.addEventListener('click', async () => {
     create.disabled = true; status.textContent = 'Создаём новый ящик…';
     try { const data = await request('/api/inbox/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); addressInput.value = data.address; await openMailbox(data.address); }
-    catch (error) { status.textContent = `Не удалось создать ящик: ${error.message}`; }
+    catch (error) { status.textContent = explainError(error, 'Не удалось создать ящик'); }
     create.disabled = false;
   });
-  open.addEventListener('click', async () => { open.disabled = true; status.textContent = 'Проверяем адрес…'; try { await openMailbox(addressInput.value); } catch (error) { status.textContent = `Не удалось открыть ящик: ${error.message}`; } open.disabled = false; });
-  refresh.addEventListener('click', async () => { refresh.disabled = true; refresh.classList.add('is-loading'); try { await loadInbox(); } catch (error) { status.textContent = `Не удалось обновить входящие: ${error.message}`; } refresh.classList.remove('is-loading'); refresh.disabled = false; });
+  open.addEventListener('click', async () => { open.disabled = true; status.textContent = 'Проверяем адрес…'; try { await openMailbox(addressInput.value); } catch (error) { status.textContent = explainError(error, 'Не удалось открыть ящик'); } open.disabled = false; });
+  refresh.addEventListener('click', async () => { refresh.disabled = true; refresh.classList.add('is-loading'); try { await loadInbox(); } catch (error) { status.textContent = explainError(error, 'Не удалось обновить входящие'); } refresh.classList.remove('is-loading'); refresh.disabled = false; });
   download.addEventListener('click', () => { if (!opened) return; const text = `Тема: ${opened.subject || '(без темы)'}\nОт: ${opened.from_address || ''}\nДата: ${opened.received_at || ''}\n\n${opened.body_text || ''}`; const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })); link.download = 'mailboxtemp-letter.txt'; link.click(); URL.revokeObjectURL(link.href); });
 })();
