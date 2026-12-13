@@ -1,0 +1,212 @@
+[
+  {
+    "title": "The SVG — логотипы SVG",
+    "description": "8 079 логотипов брендов и облачных сервисов. Поиск, категории, копирование кода и скачивание.",
+    "url": "/design-library/thesvg/",
+    "keywords": "svg brand logos логотипы бренды значки"
+  },
+  {
+    "title": "Сократить ссылку",
+    "description": "Короткая ссылка, QR-код и история в браузере.",
+    "url": "/shortener/",
+    "keywords": "url shortener short link qr сокращатель ссылок"
+  },
+  {
+    "title": "ReClip — загрузчик видео и аудио",
+    "description": "Сохранение роликов в MP4 и звука в MP3. YouTube, VK Видео, Rutube, Instagram, Threads, TikTok и другие площадки. Полный список внутри загрузчика.",
+    "url": "/reclip/",
+    "keywords": "video downloader youtube скачать музыку"
+  },
+  {
+    "title": "GetCourse Downloader",
+    "description": "Приложение для Windows. Сохраняет доступные уроки GetCourse в MP4, поддерживает выбор качества и пакетную загрузку.",
+    "url": "/#news/downloads/getcourse",
+    "keywords": "геткурс курсы уроки windows download video скачать"
+  },
+  {
+    "title": "Конвертер файлов",
+    "description": "Преобразование документов, изображений, видео и аудио.",
+    "url": "/",
+    "keywords": "file converter convert format конвертация"
+  },
+  {
+    "title": "Учебные игры",
+    "description": "Чтение, математика, английский и физика.",
+    "url": "/market-apps/school/",
+    "keywords": "education school learning kids games"
+  },
+  {
+    "title": "MailboxTemp — временная почта",
+    "description": "Временный ящик и просмотр входящих.",
+    "url": "/pro/#mailboxtemp",
+    "keywords": "temporary email disposable inbox одноразовая почта"
+  },
+  {
+    "title": "Mail.tm — временная почта",
+    "description": "Альтернативный временный почтовый ящик.",
+    "url": "/pro/#mailtm",
+    "keywords": "temporary email disposable inbox"
+  },
+  {
+    "title": "AperiSolve — анализ изображений",
+    "description": "Метаданные, вложения и скрытые слои.",
+    "url": "/pro/#aperisolve",
+    "keywords": "image analysis metadata steganography"
+  },
+  {
+    "title": "Проверка DNS",
+    "description": "Проверка записей домена.",
+    "url": "/pro/#dns",
+    "keywords": "dns lookup domain records"
+  },
+  {
+    "title": "BAP Studio — бизнес-приложения",
+    "description": "Справочники, формы и отчёты.",
+    "url": "/pro/#bap",
+    "keywords": "business app builder forms reports"
+  },
+  {
+    "title": "ItsHover — анимированные иконки",
+    "description": "Предпросмотр анимаций и скачивание SVG.",
+    "url": "/design-library/itshover/",
+    "keywords": "animated icons hover svg motion"
+  },
+  {
+    "title": "Holocloth — голографическая ткань",
+    "description": "Изображения на виртуальной ткани и экспорт PNG.",
+    "url": "/market-apps/holocloth/",
+    "keywords": "holographic cloth foil 3d"
+  },
+  {
+    "title": "Matrix — точечные анимации загрузки",
+    "description": "Примеры экранов ожидания.",
+    "url": "/market-apps/dotmatrix/",
+    "keywords": "dotmatrix loader loading animation"
+  },
+  {
+    "title": "Mapcn — интерактивные карты",
+    "description": "Маркеры, маршруты и управление картой.",
+    "url": "/market-apps/mapcn/",
+    "keywords": "map maps markers routes maplibre"
+  },
+  {
+    "title": "Rio — терминал в браузере",
+    "description": "Браузерное демо с Linux.",
+    "url": "/market-apps/rio/",
+    "keywords": "terminal emulator linux shell"
+  },
+  {
+    "title": "UWarp — инструменты дизайна и медиа",
+    "description": "Каталог конвертеров, редакторов и тренажёров.",
+    "url": "/market-apps/uwarp/",
+    "keywords": "design tools media image audio video"
+  },
+  {
+    "title": "Площадки для публикации проектов",
+    "description": "Каталоги и сообщества с бесплатной подачей.",
+    "url": "/market-apps/backlinks/",
+    "keywords": "backlinks launch directory seo продвижение"
+  },
+  {
+    "title": "Шпаргалки QuickRef",
+    "description": "Справочник по языкам и инструментам разработки.",
+    "url": "/reference/",
+    "keywords": "cheatsheets quick reference python javascript справочник"
+  },
+  {
+    "title": "TANCN — формы и таблицы",
+    "description": "Конструкторы форм и таблиц.",
+    "url": "/tancn/",
+    "keywords": "react form table builder"
+  },
+  {
+    "title": "Deft — навыки для ИИ",
+    "description": "618 навыков на русском. Поиск, темы, авторы и копирование команд установки.",
+    "url": "/design-library/deft/",
+    "keywords": "skills skill deft навыки скиллы агенты ai дизайн интерфейс"
+  },
+  {
+    "title": "JobOps",
+    "description": "Поиск вакансий, адаптация резюме и отслеживание откликов в одном рабочем пространстве.",
+    "url": "https://tools.crrl.ru:19445/",
+    "keywords": "Работа jobops"
+  },
+  {
+    "title": "TREK",
+    "description": "Планируйте поездки на карте: маршруты, бюджет, бронирования, списки вещей и заметки.",
+    "url": "https://tools.crrl.ru:19446/",
+    "keywords": "Путешествия trek"
+  },
+  {
+    "title": "GigaTranscribe Web",
+    "description": "Преобразуйте аудио и видео в текст и субтитры прямо в браузере.",
+    "url": "/giga-transcribe/",
+    "keywords": "Аудио и текст giga-transcribe"
+  },
+  {
+    "title": "There Is No Spoon",
+    "description": "Машинное обучение с фундаментальных принципов: нейросети, градиенты и механистическая интерпретация.",
+    "url": "/resources/there-is-no-spoon/",
+    "keywords": "Обучение spoon"
+  },
+  {
+    "title": "netboot.xyz",
+    "description": "Загрузочные ISO, USB-образы и iPXE-меню для сетевой установки операционных систем.",
+    "url": "/resources/netboot/",
+    "keywords": "Серверы и ОС netboot"
+  },
+  {
+    "title": "ClawFeed",
+    "description": "Читайте структурированные дайджесты новостей и просматривайте подборки источников.",
+    "url": "/resources/#clawfeed",
+    "keywords": "Новости clawfeed"
+  },
+  {
+    "title": "Neko",
+    "description": "Виртуальный браузер с передачей экрана и совместным управлением через WebRTC.",
+    "url": "/resources/#neko",
+    "keywords": "Серверы и ОС neko"
+  },
+  {
+    "title": "Project N.O.M.A.D.",
+    "description": "Личный автономный сервер знаний: энциклопедии, книги, курсы, карты и дополнительный локальный ИИ.",
+    "url": "/resources/#nomad",
+    "keywords": "Серверы и ОС nomad"
+  },
+  {
+    "title": "TapType",
+    "description": "Терминальный тренажёр печати со скоростью WPM, точностью и звуками клавиатуры.",
+    "url": "/resources/#taptype",
+    "keywords": "Разработка taptype"
+  },
+  {
+    "title": "WhisperLiveKit",
+    "description": "Серверное потоковое распознавание речи, разделение говорящих и API для приложений.",
+    "url": "/resources/#wlk",
+    "keywords": "Аудио и текст wlk"
+  },
+  {
+    "title": "Social Media Scraping APIs",
+    "description": "Подборка API для публикаций, профилей, видео, комментариев и показателей соцсетей.",
+    "url": "/resources/#social-apis",
+    "keywords": "Разработка social-apis"
+  },
+  {
+    "title": "GEO-SEO",
+    "description": "Навык Claude Code для анализа видимости сайта в ИИ-поиске, разметки и SEO-отчётов.",
+    "url": "/resources/#geo-seo",
+    "keywords": "Разработка geo-seo"
+  },
+  {
+    "title": "Python Scripts",
+    "description": "Коллекция сценариев Python для автоматизации повседневных задач.",
+    "url": "/resources/#python-scripts",
+    "keywords": "Разработка python-scripts"
+  },
+  {
+    "title": "Aliens Eye",
+    "description": "Поиск публичных профилей по имени пользователя с экспортом результатов.",
+    "url": "/resources/#aliens-eye",
+    "keywords": "Поиск и данные aliens-eye"
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "id": "jobops",
+    "name": "JobOps",
+    "category": "Работа",
+    "mode": "local",
+    "description": "Поиск вакансий, адаптация резюме и отслеживание откликов в одном рабочем пространстве.",
+    "url": "https://tools.crrl.ru:19445/",
+    "source": "https://github.com/DaKheera47/job-ops",
+    "details": "Установлен отдельным контейнером с паролем. Для ИИ-функций настройте своего провайдера в приложении. Gmail подключается отдельно; автоматической отправки заявок нет."
+  },
+  {
+    "id": "trek",
+    "name": "TREK",
+    "category": "Путешествия",
+    "mode": "local",
+    "description": "Планируйте поездки на карте: маршруты, бюджет, бронирования, списки вещей и заметки.",
+    "url": "https://tools.crrl.ru:19446/",
+    "source": "https://github.com/liketrek/TREK",
+    "details": "Установлен отдельный сервер с русским интерфейсом и собственной базой. Вход в аккаунт обязателен. Карты и поиск мест используют внешние сервисы; SSO и ИИ подключаются отдельно."
+  },
+  {
+    "id": "giga-transcribe",
+    "name": "GigaTranscribe Web",
+    "category": "Аудио и текст",
+    "mode": "local",
+    "description": "Преобразуйте аудио и видео в текст и субтитры прямо в браузере.",
+    "url": "/giga-transcribe/",
+    "source": "https://github.com/VibeXAI/giga-transcribe",
+    "details": "Модели загружаются на ваше устройство при первом запуске. Файлы обрабатываются локально. Есть русский интерфейс, экспорт TXT, SRT, VTT, Markdown и JSON."
+  },
+  {
+    "id": "spoon",
+    "name": "There Is No Spoon",
+    "category": "Обучение",
+    "mode": "local",
+    "description": "Машинное обучение с фундаментальных принципов: нейросети, градиенты и механистическая интерпретация.",
+    "url": "/resources/there-is-no-spoon/",
+    "source": "https://github.com/dreddnafious/thereisnospoon",
+    "details": "Полный оригинальный текст на английском с иллюстрациями, навигацией по главам и PDF дополнительного пособия. Материалы размещены на Мультитуле."
+  },
+  {
+    "id": "netboot",
+    "name": "netboot.xyz",
+    "category": "Серверы и ОС",
+    "mode": "local",
+    "description": "Загрузочные ISO, USB-образы и iPXE-меню для сетевой установки операционных систем.",
+    "url": "/resources/netboot/",
+    "source": "https://github.com/netbootxyz/netboot.xyz",
+    "details": "Загрузчики и меню версии 3.0.3 размещены у нас, контрольные суммы проверены. Это загрузка компьютера или виртуальной машины через iPXE, а не запуск ОС в браузере. Дистрибутивы скачиваются из внешних зеркал."
+  },
+  {
+    "id": "clawfeed",
+    "name": "ClawFeed",
+    "category": "Новости",
+    "mode": "iframe",
+    "description": "Читайте структурированные дайджесты новостей и просматривайте подборки источников.",
+    "url": "https://clawfeed.kevinhe.io/",
+    "source": "https://github.com/kevinho/clawfeed",
+    "details": "Рабочее авторское демо открывается внутри Мультитула. Для полноценной собственной установки нужны генератор дайджестов и параметры OAuth, которых пока нет. Данные и аккаунты демо находятся у автора."
+  },
+  {
+    "id": "neko",
+    "name": "Neko",
+    "category": "Серверы и ОС",
+    "mode": "external",
+    "description": "Виртуальный браузер с передачей экрана и совместным управлением через WebRTC.",
+    "url": "https://github.com/m1k1o/neko",
+    "source": "https://github.com/m1k1o/neko",
+    "details": "Для собственного запуска нужны ресурсы отдельного рабочего стола и видеокодирования. На доступных VPS недостаточно запаса для постоянной комнаты. Публичного рабочего демо для iframe у автора не найдено; ссылка ведёт к установке."
+  },
+  {
+    "id": "nomad",
+    "name": "Project N.O.M.A.D.",
+    "category": "Серверы и ОС",
+    "mode": "external",
+    "description": "Личный автономный сервер знаний: энциклопедии, книги, курсы, карты и дополнительный локальный ИИ.",
+    "url": "https://github.com/Crosstalk-Solutions/project-nomad",
+    "source": "https://github.com/Crosstalk-Solutions/project-nomad",
+    "details": "На текущих VPS не развёрнут: коллекциям нужно отдельное хранилище, а ИИ — дополнительная память. Панель NOMAD рассчитана на доверенную локальную сеть, не имеет встроенного входа и управляет Docker. Рабочего публичного экземпляра для iframe не найдено."
+  },
+  {
+    "id": "taptype",
+    "name": "TapType",
+    "category": "Разработка",
+    "mode": "external",
+    "description": "Терминальный тренажёр печати со скоростью WPM, точностью и звуками клавиатуры.",
+    "url": "https://github.com/rhymezip/TapType",
+    "source": "https://github.com/rhymezip/TapType",
+    "command": "pipx install taptype",
+    "details": "Нативное терминальное приложение: браузерной версии и iframe нет. Устанавливается на ваш компьютер; запустите командой taptype."
+  },
+  {
+    "id": "wlk",
+    "name": "WhisperLiveKit",
+    "category": "Аудио и текст",
+    "mode": "external",
+    "description": "Серверное потоковое распознавание речи, разделение говорящих и API для приложений.",
+    "url": "https://github.com/QuentinFuxa/WhisperLiveKit",
+    "source": "https://github.com/QuentinFuxa/WhisperLiveKit",
+    "details": "Не запущен на наших VPS: постоянное распознавание требует отдельного вычислительного бюджета и загрузки моделей. Подтверждённого публичного рабочего демо для встраивания не найдено. Для обработки на своём устройстве доступен GigaTranscribe в этом каталоге."
+  },
+  {
+    "id": "social-apis",
+    "name": "Social Media Scraping APIs",
+    "category": "Разработка",
+    "mode": "external",
+    "description": "Подборка API для публикаций, профилей, видео, комментариев и показателей соцсетей.",
+    "url": "https://github.com/cporter202/social-media-scraping-apis",
+    "source": "https://github.com/cporter202/social-media-scraping-apis",
+    "details": "Это справочник внешних сервисов, а не единый парсер или сервер. Подключение, цены и ключи зависят от выбранного провайдера. Устанавливать или запускать через iframe здесь нечего."
+  },
+  {
+    "id": "maps",
+    "name": "Google Maps Scraper",
+    "category": "Поиск и данные",
+    "mode": "existing",
+    "description": "Поиск организаций с адресами, контактами, рейтингами, координатами и экспортом подборки.",
+    "url": "/#news/maps",
+    "source": "https://github.com/zohaibbashir/Google-Maps-Scrapper",
+    "details": "Этот репозиторий уже используется как основа нашего сборщика. Сохранены headless-режим, ограничения времени и количества, нормальная работа с координатами и рейтингом. Дополнительные поля оригинала угадывают наличие доставки по английскому тексту и не перенесены как достоверные данные."
+  },
+  {
+    "id": "geo-seo",
+    "name": "GEO-SEO",
+    "category": "Разработка",
+    "mode": "external",
+    "description": "Навык Claude Code для анализа видимости сайта в ИИ-поиске, разметки и SEO-отчётов.",
+    "url": "https://github.com/zubair-trabzada/geo-seo-claude",
+    "source": "https://github.com/zubair-trabzada/geo-seo-claude",
+    "details": "Набор навыков и Python-скриптов, требующий Claude Code. Собственного веб-приложения и рабочего iframe нет. Запускается в вашей среде после установки по инструкции автора."
+  },
+  {
+    "id": "python-scripts",
+    "name": "Python Scripts",
+    "category": "Разработка",
+    "mode": "external",
+    "description": "Коллекция сценариев Python для автоматизации повседневных задач.",
+    "url": "https://github.com/wasmerio/Python-Scripts",
+    "source": "https://github.com/wasmerio/Python-Scripts",
+    "details": "Скрипты запускаются отдельно на вашем компьютере; зависимости перечислены в папках. Готового общего веб-интерфейса нет. Ссылка открывает исходный каталог с инструкциями."
+  },
+  {
+    "id": "aliens-eye",
+    "name": "Aliens Eye",
+    "category": "Поиск и данные",
+    "mode": "external",
+    "description": "Поиск публичных профилей по имени пользователя с экспортом результатов.",
+    "url": "https://github.com/arxhr007/Aliens_eye",
+    "source": "https://github.com/arxhr007/Aliens_eye",
+    "command": "pip install aliens-eye",
+    "details": "CLI и дополнительный MCP-сервер. Общего браузерного интерфейса и публичного демо нет. Совпадение имени не подтверждает, что аккаунты принадлежат одному человеку. Число площадок заявлено автором и у нас не проверялось."
+  }
+]

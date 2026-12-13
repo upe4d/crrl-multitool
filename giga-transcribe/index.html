@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru" suppressHydrationWarning>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ea580c" />
+    <meta
+      name="description"
+      content="Перевод видео и аудио в готовый текст и субтитры прямо в браузере."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <title>GigaTranscribe — Перевод аудио и видео в текст</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('giga_transcribe_theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var dark = saved ? saved === 'dark' : prefersDark;
+          if (dark) document.documentElement.classList.add('dark');
+          else document.documentElement.classList.remove('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-3_Ilss0V.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-mFp5KZzl.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body class="bg-background text-foreground antialiased">
+    <div id="root"></div>
+  </body>
+</html>

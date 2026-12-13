@@ -1,0 +1,27 @@
+#!ipxe
+
+goto ${menu} ||
+
+:live_menu
+set os EndeavourOS
+menu ${os}
+set ipparam BOOTIF=${netX/mac} ip=dhcp net.ifnames=0
+item --gap ${os} Versions
+item Titan-Neo-2026.04.27 ${space} ${os} Titan-Neo-2026.04.27
+choose live_version || goto live_exit
+goto ${live_version}
+
+:Titan-Neo-2026.04.27
+set url ${live_endpoint}/asset-mirror/releases/download/Titan-Neo-2026.04.27-a87b6a2f/
+goto boot
+
+
+:boot
+imgfree
+kernel ${url}vmlinuz archisobasedir=arch ${ipparam} archiso_http_srv=${url} initrd=initrd.magic ${cmdline}
+initrd ${url}initrd
+boot
+
+:live_exit
+clear menu
+exit 0

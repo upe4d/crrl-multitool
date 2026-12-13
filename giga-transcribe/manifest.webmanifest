@@ -1,0 +1,1 @@
+{"name":"GigaTranscribe","short_name":"GigaTranscribe","description":"Convert video, audio, and voice recordings into text and subtitles right in your browser.","start_url":"./","display":"standalone","background_color":"#09090b","theme_color":"#ea580c","lang":"en","scope":"./","icons":[{"src":"./favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

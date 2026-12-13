@@ -1,0 +1,1 @@
+'use strict';document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.querySelector('#command').textContent);document.querySelector('#status').textContent='Команда скопирована.';}catch{document.querySelector('#status').textContent='Выделите команду и скопируйте вручную.';}};
