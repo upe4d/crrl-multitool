@@ -1,0 +1,52 @@
+# Изолированные приложения Мультитула. Пароли задаются вне репозитория.
+# JobOps: https://github.com/DaKheera47/job-ops
+# TREK: https://github.com/liketrek/TREK
+services:
+  jobops:
+    image: ghcr.io/dakheera47/job-ops@sha256:4e94e734b03030a6299b4562d9d52b21185d7e3b797342bb30926039dfc92ab1
+    restart: unless-stopped
+    mem_limit: 768m
+    memswap_limit: 1024m
+    cpus: 0.8
+    pids_limit: 160
+    ports: ['127.0.0.1:19305:3001']
+    volumes: ['./jobops-data:/app/data']
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATA_DIR: /app/data
+      BASIC_AUTH_USER: multitool
+      BASIC_AUTH_PASSWORD: ${JOBOPS_PASSWORD:?Set JOBOPS_PASSWORD}
+      JOBOPS_PUBLIC_BASE_URL: https://tools.crrl.ru:19445
+    logging:
+      driver: json-file
+      options: {max-size: '10m', max-file: '2'}
+  trek:
+    image: mauriceboe/trek@sha256:f65ad939cf6edc8528b5648bd065e554b252fc23a0664494fb891ecddceccf7d
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 640m
+    cpus: 0.6
+    pids_limit: 96
+    read_only: true
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, KILL]
+    tmpfs: ['/tmp:noexec,nosuid,size=128m']
+    ports: ['127.0.0.1:19306:3000']
+    volumes: ['./trek-data:/app/data', './trek-uploads:/app/uploads']
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      TZ: Europe/Moscow
+      DEFAULT_LANGUAGE: ru
+      ALLOWED_ORIGINS: https://tools.crrl.ru:19446
+      APP_URL: https://tools.crrl.ru:19446
+      ADMIN_EMAIL: admin@tools.crrl.ru
+      ADMIN_PASSWORD: ${TREK_ADMIN_PASSWORD:?Set TREK_ADMIN_PASSWORD}
+      ENCRYPTION_KEY: ${TREK_ENCRYPTION_KEY:?Set a 64-character hex key}
+      TREK_PLACES_CONTRIBUTE: 'off'
+      TRUST_PROXY: 1
+    logging:
+      driver: json-file
+      options: {max-size: '10m', max-file: '2'}
