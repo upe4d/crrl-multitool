@@ -1,0 +1,32 @@
+{
+  "title": "There Is No Spoon · русский перевод",
+  "source": "https://github.com/dreddnafious/thereisnospoon",
+  "source_author": "Jason",
+  "license": "MIT",
+  "translation_date": "2026-12-13",
+  "translation": "Мультитул",
+  "method": "Перевод с редактурой ИИ и смысловой сверкой по разделам. Сохранены оговорки автора; независимая научная экспертиза не выполнялась.",
+  "notes": [
+    "Код и встроенные формулы оставлены без изменений.",
+    "Исходные рисунки на английском, их описания переведены.",
+    "Английские оригиналы доступны в читалке. PDF дополнения — оригинал на английском."
+  ],
+  "books": [
+    {
+      "original": "ml-primer.md",
+      "translation": "ml-primer.ru.md",
+      "source_sha256": "2d39cd0eb81977d2ae5586c1f87a47dc0629ad8e82fb8dc3da0123bbd142a43a",
+      "translation_sha256": "14c2c35d75247b31988435c96e5e0c191ab2032845878ffeddd285b6125fd2e8",
+      "headings": 65,
+      "illustrations": 12
+    },
+    {
+      "original": "circuits-primer.md",
+      "translation": "circuits-primer.ru.md",
+      "source_sha256": "3bf57f326efc424e0b19deb5530f8f8eb9233ce1b18d851ec41614dfbf23eafd",
+      "translation_sha256": "1fe7608e5bebcf39c4843229355e649a9caa4fbf0e415f9a582e9d734f56f93f",
+      "headings": 36,
+      "illustrations": 13
+    }
+  ]
+}
