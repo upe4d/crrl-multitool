@@ -1,5 +1,21 @@
 [
   {
+    "id": "20261227-freebie-radar",
+    "date": "2026-12-27",
+    "section": "Новости",
+    "title": "Freebie Radar",
+    "description": "Раздачи игр, бесплатные сервисы, скидки и полезные проекты в общей ленте с поиском и фильтрами.",
+    "url": "https://tools.crrl.ru:19447/?lang=en&preset=giveaways&sort=score&kind=freebie"
+  },
+  {
+    "id": "20261227-oat",
+    "date": "2026-12-27",
+    "section": "Разработка",
+    "title": "Oat",
+    "description": "27 живых примеров компонентов HTML: формы, вкладки, меню, диалоги, таблицы и уведомления. Код можно скопировать или скачать.",
+    "url": "/resources/oat/"
+  },
+  {
     "id": "20261227-awesome-drones",
     "date": "2026-12-27",
     "section": "Дроны и робототехника",

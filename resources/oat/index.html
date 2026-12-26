@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oat 1.1.1 — компоненты HTML</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script src="components.js" defer></script>
+  <script src="showcase.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">К содержимому</a>
+  <header class="topbar"><a href="../">Мультитул / Ресурсы</a><span>Локальная витрина</span></header>
+  <main id="content">
+    <div class="intro"><div><h1>Oat <span>1.1.1</span></h1><p>Компоненты на обычном HTML. Откройте пример и заберите готовый код.</p></div><button id="copy-connect">Копировать подключение</button></div>
+    <details class="downloads"><summary>Скачать библиотеку и навык</summary><div class="download-links"><a href="vendor/oat.min.css" download>oat.min.css</a><a href="vendor/oat.min.js" download>oat.min.js</a><a href="oat-1.1.1.zip" download>Архив 1.1.1</a><a href="SKILL.md" download>SKILL.md</a></div><p>CSS + JS: 11 545 байт gzip, около 11,3 КиБ. В архиве: оба файла, лицензия и навык.</p></details>
+    <section id="catalog" aria-label="Каталог компонентов">
+      <div class="toolbar"><label for="search">Найти компонент<input id="search" type="search" placeholder="Название или HTML-тег" autocomplete="off"></label><div id="filters" aria-label="Темы компонентов"></div></div>
+      <p id="results" role="status"></p><div id="grid"></div><p id="empty" hidden>Ничего не найдено. Измените запрос или выберите «Все».</p>
+    </section>
+    <section id="workspace" hidden aria-labelledby="component-title">
+      <div class="workbar"><button id="back">К каталогу</button><div class="worktitle"><h2 id="component-title" tabindex="-1"></h2><p id="component-description"></p></div><label for="theme">Тема примера<select id="theme"><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+      <div class="workgrid"><section class="preview"><h3>Живой пример</h3><iframe id="preview" title="Интерактивный пример Oat" sandbox="allow-scripts allow-same-origin allow-modals allow-forms"></iframe></section><section class="code-panel"><div class="codebar"><h3>HTML-страница</h3><button id="copy-html">Копировать HTML</button><button id="download-html">Скачать .html</button></div><p class="code-note">Распакуйте архив Oat рядом с HTML-страницей: файлы библиотеки находятся в папке vendor.</p><pre tabindex="0" aria-label="Исходный HTML"><code id="code"></code></pre></section></div>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <footer>Oat: Kailash Nadh. <a href="LICENSE.txt">Лицензия MIT</a>. <a href="source.json">Данные исходника</a>.</footer>
+  </main>
+</body>
+</html>

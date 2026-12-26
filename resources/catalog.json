@@ -1,5 +1,25 @@
 [
   {
+    "id": "freebie-radar",
+    "name": "Freebie Radar",
+    "category": "Новости",
+    "mode": "local",
+    "description": "Раздачи игр, бесплатные сервисы, скидки и полезные проекты в общей ленте с поиском и фильтрами.",
+    "url": "https://tools.crrl.ru:19447/?lang=en&preset=giveaways&sort=score&kind=freebie",
+    "source": "https://github.com/ZiChuanLan/freebie-radar",
+    "details": "Собственный сервер с автоматическим сбором из 8 включённых источников: Steam, Epic Games, GamerPower, GOG, GitHub и RSS. Карточки, поиск и фильтры работают. Интерфейс приложения на английском. ИИ-проверка и Telegram-уведомления требуют отдельной настройки владельцем; сейчас они выключены. Админка защищена токеном."
+  },
+  {
+    "id": "oat",
+    "name": "Oat",
+    "category": "Разработка",
+    "mode": "local",
+    "description": "27 живых примеров компонентов HTML: формы, вкладки, меню, диалоги, таблицы и уведомления. Код можно скопировать или скачать.",
+    "url": "/resources/oat/",
+    "source": "https://github.com/knadh/oat",
+    "details": "Библиотека Oat 1.1.1 размещена у нас вместе с лицензией MIT и авторским SKILL.md. Есть русские примеры, светлая и тёмная темы, CSS, JS и архив. Для отдельной HTML-страницы распакуйте архив рядом с ней. Библиотека не меняет стили других разделов Мультитула."
+  },
+  {
     "id": "awesome-drones",
     "name": "Awesome Drones",
     "category": "Дроны и робототехника",
