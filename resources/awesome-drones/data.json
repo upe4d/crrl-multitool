@@ -1,0 +1,1232 @@
+[
+  {
+    "id": "drone-1",
+    "name": "Flying Car and Autonomous Flight Engineer",
+    "url": "https://udacity.com/course/flying-car-nanodegree--nd787",
+    "category": "Обучение",
+    "section": "Обучение",
+    "description": "Курс Udacity по программированию автономных полётов и робототехнике дронов.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-2",
+    "name": "Robotics: Dynamics and Control",
+    "url": "https://www.edx.org/course/robotics-dynamics-control-pennx-robo3x",
+    "category": "Обучение",
+    "section": "Обучение",
+    "description": "Курс edX о динамических моделях и управлении роботами и квадрокоптерами.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-3",
+    "name": "UAS/Drone Remote Pilot Test Prep for Part 107",
+    "url": "https://www.udemy.com/remote-pilot-certificate-test-prep-for-part-107-exam/",
+    "category": "Обучение",
+    "section": "Курсы Udemy",
+    "description": "Подготовка пилота к первоначальному или повторному экзамену FAA Part 107.",
+    "paid": true,
+    "inactive": false
+  },
+  {
+    "id": "drone-4",
+    "name": "Drone Photography | Shoot Professional Photos With Any Drone",
+    "url": "https://www.udemy.com/course/dronephotography/",
+    "category": "Обучение",
+    "section": "Курсы Udemy",
+    "description": "Курс по фотосъёмке с дрона.",
+    "paid": true,
+    "inactive": false
+  },
+  {
+    "id": "drone-5",
+    "name": "Drone Programming with Python - Face Recognition & Tracking",
+    "url": "https://www.udemy.com/course/drone-programming-with-python-face-recognition-tracking/",
+    "category": "Обучение",
+    "section": "Курсы Udemy",
+    "description": "Программирование дрона на Python: сеть, распознавание лиц в OpenCV и сопровождение объекта.",
+    "paid": true,
+    "inactive": false
+  },
+  {
+    "id": "drone-6",
+    "name": "ArduPilot Mission Planner",
+    "url": "https://github.com/ArduPilot/MissionPlanner",
+    "category": "Программы",
+    "section": "Программы",
+    "description": "Программа планирования полётных заданий.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-7",
+    "name": "FPVTune",
+    "url": "https://github.com/chugzb/betaflight-pid-autotuning",
+    "category": "Программы",
+    "section": "Программы",
+    "description": "Анализ журналов Betaflight Blackbox и рекомендации по настройке PID.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-8",
+    "name": "Paparazzi",
+    "url": "http://wiki.paparazziuav.org/wiki/Main_Page",
+    "category": "Программы",
+    "section": "Программы",
+    "description": "Комплекс ПО для БПЛА с наземной станцией и автопилотом.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-9",
+    "name": "QGroundControl",
+    "url": "http://qgroundcontrol.com/",
+    "category": "Программы",
+    "section": "Программы",
+    "description": "Наземная станция управления для аппаратов на PX4 и ArduPilot.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-10",
+    "name": "DroneRoute",
+    "url": "https://droneroute.io",
+    "category": "Программы",
+    "section": "Программы",
+    "description": "Открытый веб-планировщик заданий для дронов DJI с экспортом KMZ и собственной установкой.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-11",
+    "name": "AirSim",
+    "url": "https://github.com/Microsoft/AirSim",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Открытый симулятор автономных аппаратов на Unreal Engine.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-12",
+    "name": "Drone Racing Arcade",
+    "url": "https://thedroneracingleague.com/arcade/",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Мобильная игра о гонках на FPV-дронах.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-13",
+    "name": "DRL Drone Racing Simulator",
+    "url": "https://thedroneracingleague.com/drlsim/",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Гоночный FPV-симулятор с официальными трассами DRL.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-14",
+    "name": "FPV Air 2",
+    "url": "https://store.steampowered.com/app/889040/FPV_Air_2/",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Базовый FPV-симулятор для менее мощных компьютеров; распространяется в Steam.",
+    "paid": true,
+    "inactive": false
+  },
+  {
+    "id": "drone-15",
+    "name": "FPV Freerider",
+    "url": "https://fpv-freerider.itch.io/fpv-freerider",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Симулятор гонок с видом от первого лица и визуальным наблюдением за дроном.",
+    "paid": true,
+    "inactive": false
+  },
+  {
+    "id": "drone-16",
+    "name": "FPV Freerider Recharged",
+    "url": "https://fpv-freerider.itch.io/fpv-freerider-recharged",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Симулятор FPV-гонок и полётов в пределах прямой видимости.",
+    "paid": true,
+    "inactive": false
+  },
+  {
+    "id": "drone-17",
+    "name": "LiftOff",
+    "url": "https://www.immersionrc.com/fpv-products/liftoff-drone-race-simulator/",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Симулятор FPV-гонок с реалистичным экранным меню OSD.",
+    "paid": true,
+    "inactive": false
+  },
+  {
+    "id": "drone-18",
+    "name": "Orqa FPV.SkyDive",
+    "url": "https://skydive.orqafpv.com/",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Симулятор FPV-гонок и фристайла от Orqa.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-19",
+    "name": "Parrot Sphinx",
+    "url": "https://developer.parrot.com/docs/sphinx/index.html",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Симулятор Parrot ANAFI с моделированием физики и датчиков на Unreal Engine и Gazebo.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-20",
+    "name": "RotorRush",
+    "url": "http://rotorrush.com/",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Симулятор по подписке, ранее известный как FPV Event.",
+    "paid": true,
+    "inactive": false
+  },
+  {
+    "id": "drone-21",
+    "name": "VelociDrone",
+    "url": "https://www.velocidrone.com/",
+    "category": "Программы",
+    "section": "Симуляторы",
+    "description": "Многопользовательский симулятор FPV-гонок.",
+    "paid": true,
+    "inactive": false
+  },
+  {
+    "id": "drone-22",
+    "name": "FreedomTX",
+    "url": "https://github.com/tbs-fpv/freedomtx",
+    "category": "Программы",
+    "section": "Прошивки пультов",
+    "description": "Прошивка пульта TBS Tango 2 на основе OpenTX.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-23",
+    "name": "OpenTX",
+    "url": "http://www.open-tx.org/",
+    "category": "Программы",
+    "section": "Прошивки пультов",
+    "description": "Открытая гибко настраиваемая прошивка радиопультов.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-24",
+    "name": "Ardupilot",
+    "url": "https://github.com/ArduPilot/ardupilot",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Проект автопилота из раздела прошивок полётных контроллеров.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-25",
+    "name": "BaseFlight",
+    "url": "https://github.com/multiwii/baseflight",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Прошивка полётных контроллеров; в исходной подборке отмечена как неактивная.",
+    "paid": false,
+    "inactive": true
+  },
+  {
+    "id": "drone-26",
+    "name": "Betaflight",
+    "url": "https://github.com/betaflight/betaflight",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Прошивка полётных контроллеров, ответвление Cleanflight.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-27",
+    "name": "ButterFlight",
+    "url": "https://github.com/ButterFlight/butterflight",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Ответвление Betaflight для мини-квадрокоптеров.",
+    "paid": false,
+    "inactive": true
+  },
+  {
+    "id": "drone-28",
+    "name": "Cleanflight",
+    "url": "https://github.com/cleanflight/cleanflight",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Ответвление BaseFlight с поддержкой дополнительных контроллеров и PID-регуляторов.",
+    "paid": false,
+    "inactive": true
+  },
+  {
+    "id": "drone-29",
+    "name": "dRonin",
+    "url": "https://dronin.org",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Автопилот и прошивка для контроллеров семейства OpenPilot и Tau Labs.",
+    "paid": false,
+    "inactive": true
+  },
+  {
+    "id": "drone-30",
+    "name": "EmuFlight",
+    "url": "https://github.com/emuflight/EmuFlight",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Прошивка с акцентом на лётные характеристики, фильтрацию и поддержку разных контроллеров.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-31",
+    "name": "FalcoX",
+    "url": "https://flightone.com/download.php?version=stable",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Прошивка, ранее известная как Raceflight One и FlightOne.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-32",
+    "name": "INAV",
+    "url": "https://github.com/iNavFlight/inav",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Проект из раздела прошивок полётных контроллеров.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-33",
+    "name": "Kiss",
+    "url": "https://www.flyduino.net/en_US/page/downloads",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Прошивка полётных контроллеров KISS.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-34",
+    "name": "LibrePilot",
+    "url": "https://github.com/librepilot/LibrePilot",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Проект из раздела прошивок; GitHub-версия отмечена автором как устаревшая или неактивная.",
+    "paid": false,
+    "inactive": true
+  },
+  {
+    "id": "drone-35",
+    "name": "madflight",
+    "url": "https://github.com/qqqlab/madflight",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Полётный контроллер для Arduino ESP32, RP2350, RP2040 и STM32.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-36",
+    "name": "Open Source Rover Control Code",
+    "url": "https://github.com/nasa-jpl/osr-rover-code",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Управляющая прошивка марсохода OSR от NASA JPL.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-37",
+    "name": "PX4 Autopilot",
+    "url": "https://github.com/PX4/PX4-Autopilot",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Проект PX4 Autopilot; ранее репозиторий назывался Firmware.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-38",
+    "name": "SilverWare",
+    "url": "https://github.com/silver13/BoldClash-BWHOOP-B-03",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Прошивка мини-дрона BoldClash BWHOOP B-03.",
+    "paid": false,
+    "inactive": true
+  },
+  {
+    "id": "drone-39",
+    "name": "SilverWare(NFE)",
+    "url": "https://github.com/NotFastEnuf/NFE_Silverware",
+    "category": "Программы",
+    "section": "Прошивки контроллеров",
+    "description": "Прошивка Alienwhoop ZER0, E011, BWHOOP B-03, H8mini и BETA FPV LITE с настройками NotFastEnuf.",
+    "paid": false,
+    "inactive": true
+  },
+  {
+    "id": "drone-40",
+    "name": "DJI Onboard SDK",
+    "url": "https://github.com/dji-sdk/Onboard-SDK",
+    "category": "Программы",
+    "section": "Библиотеки",
+    "description": "SDK для подключения к совместимому контроллеру DJI через последовательный порт TTL UART.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-41",
+    "name": "GoBot",
+    "url": "https://github.com/hybridgroup/gobot",
+    "category": "Программы",
+    "section": "Библиотеки",
+    "description": "Фреймворк Go для робототехники, дронов и интернета вещей.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-42",
+    "name": "Libcyphal",
+    "url": "https://github.com/OpenCyphal-Garage/libcyphal",
+    "category": "Программы",
+    "section": "Библиотеки",
+    "description": "Переносимая реализация протокола Cyphal на C++ для встраиваемых систем и Linux; ранее LibUAVCAN.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-43",
+    "name": "MAVLink",
+    "url": "https://github.com/mavlink/mavlink",
+    "category": "Программы",
+    "section": "Библиотеки",
+    "description": "Библиотека протокола обмена сообщениями MAVLink.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-44",
+    "name": "MAVROS",
+    "url": "https://github.com/mavlink/mavros",
+    "category": "Программы",
+    "section": "Библиотеки",
+    "description": "Шлюз между MAVLink и ROS с прокси для наземной станции.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-45",
+    "name": "SmartTune CLI",
+    "url": "https://github.com/raylanlin/smarttune-cli",
+    "category": "Программы",
+    "section": "Анализ журналов",
+    "description": "Локальный анализ журналов ArduPilot, Betaflight и PX4 и рекомендации по настройке; есть CLI.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-46",
+    "name": "QGroundControl",
+    "url": "https://github.com/mavlink/qgroundcontrol",
+    "category": "Программы",
+    "section": "Наземные станции",
+    "description": "Наземная станция для Android, iOS, macOS, Linux и Windows.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-47",
+    "name": "Arduleader",
+    "url": "https://github.com/geeksville/arduleader",
+    "category": "Программы",
+    "section": "Наземные станции",
+    "description": "Наземная станция Android для MAVLink и ArduPlane.",
+    "paid": false,
+    "inactive": true
+  },
+  {
+    "id": "drone-48",
+    "name": "Tower",
+    "url": "https://github.com/DroidPlanner/Tower",
+    "category": "Программы",
+    "section": "Наземные станции",
+    "description": "Наземная станция управления для Android.",
+    "paid": false,
+    "inactive": true
+  },
+  {
+    "id": "drone-49",
+    "name": "MAVProxy",
+    "url": "http://ardupilot.github.io/MAVProxy/",
+    "category": "Программы",
+    "section": "Наземные станции",
+    "description": "Наземная станция для систем на MAVLink.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-50",
+    "name": "Ardupilot Mission Planner",
+    "url": "https://ardupilot.org/planner/index.html",
+    "category": "Программы",
+    "section": "Наземные станции",
+    "description": "Полнофункциональная наземная станция проекта ArduPilot.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-51",
+    "name": "APM Planner 2",
+    "url": "https://ardupilot.org/planner2/",
+    "category": "Программы",
+    "section": "Наземные станции",
+    "description": "Открытая наземная станция для автопилотов MAVLink, APM и PX4/Pixhawk на Windows, macOS и Linux.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-52",
+    "name": "BBAFlightHub",
+    "url": "https://www.bbaflighthub.com",
+    "category": "Программы",
+    "section": "Наземные станции",
+    "description": "ИИ-анализ журналов ArduPilot .bin и PX4 .ulg: EKF, вибрации, моторы и переходы VTOL.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-53",
+    "name": "Argus",
+    "url": "https://github.com/L-X-Yao/argus",
+    "category": "Программы",
+    "section": "Наземные станции",
+    "description": "Открытая браузерная станция MAVLink с прямым USB-подключением через WebSerial.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-54",
+    "name": "AirMap",
+    "url": "https://www.airmap.com/",
+    "category": "Сервисы",
+    "section": "Сервисы",
+    "description": "Авиационные данные и сервисы для беспилотных аппаратов.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-55",
+    "name": "DroneDeploy",
+    "url": "https://www.dronedeploy.com/",
+    "category": "Сервисы",
+    "section": "Сервисы",
+    "description": "Программное обеспечение для картографирования с помощью дронов.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-56",
+    "name": "FPVTune",
+    "url": "https://fpvtune.com/",
+    "category": "Сервисы",
+    "section": "Сервисы",
+    "description": "Нейросетевой помощник для настройки PID Betaflight и анализа журналов Blackbox.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-57",
+    "name": "Reboot Hub Drone Data",
+    "url": "https://reboot-hub.com/pages/reboot-hub-data",
+    "category": "Сервисы",
+    "section": "Сервисы",
+    "description": "Справочные диапазоны цен подержанных DJI и материалы проверок с описанием методики и ограничений.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-58",
+    "name": "RotorBuilds",
+    "url": "https://rotorbuilds.com/",
+    "category": "Сервисы",
+    "section": "Сервисы",
+    "description": "Списки комплектующих FPV-дронов и журналы сборок.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-59",
+    "name": "Zeitiew",
+    "url": "https://www.zeitview.com/",
+    "category": "Сервисы",
+    "section": "Сервисы",
+    "description": "Площадка услуг с использованием дронов, ранее DroneBase.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-60",
+    "name": "GrabaRobot",
+    "url": "https://www.grabarobot.com/",
+    "category": "Сервисы",
+    "section": "Сервисы",
+    "description": "Сравнение сельскохозяйственных и промышленных дронов китайских производителей; индекс цен и калькулятор окупаемости.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-61",
+    "name": "OpenUAV",
+    "url": "https://openuav.eava.ee",
+    "category": "Оборудование",
+    "section": "Исследовательские платформы",
+    "description": "Открытая платформа БПЛА для исследований и разработки.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-62",
+    "name": "FlySky",
+    "url": "http://www.flyskyrc.com/",
+    "category": "Оборудование",
+    "section": "Радиопульты",
+    "description": "Радиопульты начального уровня.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-63",
+    "name": "FrSky",
+    "url": "https://www.frsky-rc.com/",
+    "category": "Оборудование",
+    "section": "Радиопульты",
+    "description": "Пульты Taranis и Horus с прошивкой OpenTX.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-64",
+    "name": "Futaba",
+    "url": "https://www.futabarc.com",
+    "category": "Оборудование",
+    "section": "Радиопульты",
+    "description": "Радиопульты из раздела аппаратуры управления.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-65",
+    "name": "Spektrum",
+    "url": "https://www.spektrumrc.com",
+    "category": "Оборудование",
+    "section": "Радиопульты",
+    "description": "Радиопульты из раздела аппаратуры управления.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-66",
+    "name": "Team Blacksheep",
+    "url": "https://team-blacksheep.com",
+    "category": "Оборудование",
+    "section": "Радиопульты",
+    "description": "Пульты Tango 1 и Tango 2.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-67",
+    "name": "Source One by TBS",
+    "url": "https://github.com/tbs-trappy/source_one",
+    "category": "Оборудование",
+    "section": "Рамы",
+    "description": "Открытая рама FPV-дрона для фристайла.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-68",
+    "name": "Source Two by TBS",
+    "url": "https://github.com/ps915/source_two",
+    "category": "Оборудование",
+    "section": "Рамы",
+    "description": "Открытая рама гоночного FPV-дрона.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-69",
+    "name": "Source Micro by TBS",
+    "url": "https://github.com/ps915/source_micro",
+    "category": "Оборудование",
+    "section": "Рамы",
+    "description": "Открытая рама мини-дрона.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-70",
+    "name": "Source PodRacer",
+    "url": "https://github.com/ps915/source_podracer",
+    "category": "Оборудование",
+    "section": "Рамы",
+    "description": "Открытая сверхлёгкая рама дрона.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-71",
+    "name": "Source V by TBS",
+    "url": "https://github.com/ps915/source_v",
+    "category": "Оборудование",
+    "section": "Рамы",
+    "description": "Открытая рама повышенной жёсткости.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-72",
+    "name": "Source X by TBS",
+    "url": "https://github.com/ps915/source_x",
+    "category": "Оборудование",
+    "section": "Рамы",
+    "description": "Открытая рама крупного гоночного дрона.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-73",
+    "name": "DJI Digital FPV System",
+    "url": "https://www.dji.com/fpv/",
+    "category": "Оборудование",
+    "section": "FPV-очки",
+    "description": "Цифровые FPV-очки с низкой задержкой.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-74",
+    "name": "FatShark",
+    "url": "https://www.fatshark.com",
+    "category": "Оборудование",
+    "section": "FPV-очки",
+    "description": "FPV-очки, упомянутые в подборке для гонок.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-75",
+    "name": "ORQA FPV.One",
+    "url": "https://orqafpv.com",
+    "category": "Оборудование",
+    "section": "FPV-очки",
+    "description": "FPV-очки и контроллеры.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-76",
+    "name": "ClearView XLR 1.3",
+    "url": "https://clearview-direct.com/product-category/ground-station-receivers/1-3-receivers/",
+    "category": "Оборудование",
+    "section": "Видеоприёмники 1,3 ГГц",
+    "description": "Видеоприёмник из раздела 1,3 ГГц.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-77",
+    "name": "ClearView XLR 2.4",
+    "url": "https://clearview-direct.com/product-category/ground-station-receivers/2-4-receivers/",
+    "category": "Оборудование",
+    "section": "Видеоприёмники 2,4 ГГц",
+    "description": "Видеоприёмник из раздела 2,4 ГГц.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-78",
+    "name": "TBS Ground station",
+    "url": "https://www.team-blacksheep.com/products/prod:tbs_gs_2g4",
+    "category": "Оборудование",
+    "section": "Видеоприёмники 2,4 ГГц",
+    "description": "Наземная станция из раздела видеоприёмников 2,4 ГГц.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-79",
+    "name": "ClearView Goggle Receiver",
+    "url": "https://clearview-direct.com/shop/clearview-goggle-products/clearview-goggle-module/",
+    "category": "Оборудование",
+    "section": "Видеоприёмники 5,8 ГГц",
+    "description": "Видеоприёмник для очков из раздела 5,8 ГГц.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-80",
+    "name": "ClearView 5.8GHz Ground Station Receivers",
+    "url": "https://clearview-direct.com/product-category/ground-station-receivers/5-8-receivers/",
+    "category": "Оборудование",
+    "section": "Видеоприёмники 5,8 ГГц",
+    "description": "Наземные видеоприёмники из раздела 5,8 ГГц.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-81",
+    "name": "rapidFIRE",
+    "url": "https://www.immersionrc.com/fpv-products/rapidfire/",
+    "category": "Оборудование",
+    "section": "Видеоприёмники 5,8 ГГц",
+    "description": "Видеоприёмник из раздела 5,8 ГГц.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-82",
+    "name": "TBS Fusion",
+    "url": "https://www.team-blacksheep.com/products/prod:tbs_fusion",
+    "category": "Оборудование",
+    "section": "Видеоприёмники 5,8 ГГц",
+    "description": "Видеоприёмник с интеграцией CRSF для переключения каналов.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-83",
+    "name": "3BHobby",
+    "url": "https://www.3bhobby.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Моторы.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-84",
+    "name": "Airbot",
+    "url": "https://store.myairbot.com/flight-controller.html",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры и регуляторы скорости ESC.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-85",
+    "name": "BrotherHobby",
+    "url": "https://www.brotherhobbystore.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Моторы.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-86",
+    "name": "ClearView",
+    "url": "https://clearview-direct.com/",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Видеоприёмники и видеопередатчики.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-87",
+    "name": "DalProp",
+    "url": "http://dalprop.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Пропеллеры.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-88",
+    "name": "Diatone",
+    "url": "https://www.diatone.us/",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры, ESC, видеопередатчики и моторы.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-89",
+    "name": "Fl1ghtOne",
+    "url": "https://flightone.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры и ESC.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-90",
+    "name": "Flyduino",
+    "url": "https://www.flyduino.net/en_US/",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры и ESC.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-91",
+    "name": "GemFan",
+    "url": "https://www.gfprops.com/",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Пропеллеры.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-92",
+    "name": "Hobbywing",
+    "url": "http://www.hobbywing.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры, ESC и моторы.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-93",
+    "name": "Holybro",
+    "url": "http://www.holybro.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры, ESC и платы распределения питания.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-94",
+    "name": "HQProp",
+    "url": "http://www.hqprop.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Пропеллеры.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-95",
+    "name": "iFlight",
+    "url": "https://www.iflight-rc.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Моторы.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-96",
+    "name": "Lumenier",
+    "url": "https://www.lumenier.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры, ESC, платы питания, видеопередатчики и моторы.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-97",
+    "name": "MatekSys",
+    "url": "http://www.mateksys.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры, платы питания и видеопередатчики.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-98",
+    "name": "RacerStar",
+    "url": "https://www.racerstar.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры, ESC и моторы.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-99",
+    "name": "SP Racing",
+    "url": "http://seriouslypro.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-100",
+    "name": "T-Motor",
+    "url": "http://www.tmotor.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "Полётные контроллеры и моторы.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-101",
+    "name": "Team Blacksheep",
+    "url": "https://www.team-blacksheep.com",
+    "category": "Оборудование",
+    "section": "Электроника и моторы",
+    "description": "ESC, радиоприёмники, радиопередатчики, видеоприёмники и видеопередатчики.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-102",
+    "name": "Caddx.us",
+    "url": "https://caddxfpv.com/",
+    "category": "Оборудование",
+    "section": "Камеры",
+    "description": "Камеры из раздела FPV-оборудования.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-103",
+    "name": "DJI O3 Air unit",
+    "url": "https://www.dji.com/ee/o3-air-unit",
+    "category": "Оборудование",
+    "section": "Камеры",
+    "description": "Камера с цифровой передачей видео.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-104",
+    "name": "Foxeer",
+    "url": "http://www.foxeer.com",
+    "category": "Оборудование",
+    "section": "Камеры",
+    "description": "Камеры из раздела FPV-оборудования.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-105",
+    "name": "RunCam",
+    "url": "https://runcam.com",
+    "category": "Оборудование",
+    "section": "Камеры",
+    "description": "Камеры из раздела FPV-оборудования.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-106",
+    "name": "Autel",
+    "url": "https://www.autelpilot.eu/",
+    "category": "Платформы",
+    "section": "Гражданские БПЛА",
+    "description": "Компактные дроны EVO как альтернатива серии DJI Mavic; также упомянута серия Dragonfish.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-107",
+    "name": "DJI",
+    "url": "https://www.dji.com/",
+    "category": "Платформы",
+    "section": "Гражданские БПЛА",
+    "description": "Дроны серий Mavic, Phantom, Inspire и Matrice.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-108",
+    "name": "Eachine",
+    "url": "https://www.eachine.com/",
+    "category": "Платформы",
+    "section": "Гражданские БПЛА",
+    "description": "Мини- и микродроны, стартовые комплекты FPV.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-109",
+    "name": "Hubsan",
+    "url": "https://www.hubsan.com/na/",
+    "category": "Платформы",
+    "section": "Гражданские БПЛА",
+    "description": "Недорогие мини- и микродроны.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-110",
+    "name": "Parrot SA",
+    "url": "https://www.parrot.com/global/",
+    "category": "Платформы",
+    "section": "Гражданские БПЛА",
+    "description": "Дроны серий Parrot Bebop и Parrot AR.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-111",
+    "name": "Syma",
+    "url": "http://www.symatoys.com/",
+    "category": "Платформы",
+    "section": "Гражданские БПЛА",
+    "description": "Игрушечные радиоуправляемые квадрокоптеры.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-112",
+    "name": "Yuneec International",
+    "url": "https://www.yuneec.com/",
+    "category": "Платформы",
+    "section": "Гражданские БПЛА",
+    "description": "Дроны с камерами.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-113",
+    "name": "AeroVironment",
+    "url": "https://www.avinc.com/",
+    "category": "Платформы",
+    "section": "Военные БПЛА",
+    "description": "Беспилотные самолёты малой дальности.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-114",
+    "name": "Baykar",
+    "url": "https://www.baykartech.com/en/",
+    "category": "Платформы",
+    "section": "Военные БПЛА",
+    "description": "Беспилотные самолёты серии Bayraktar большой дальности.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-115",
+    "name": "Eli",
+    "url": "http://www.uav.ee/",
+    "category": "Платформы",
+    "section": "Военные БПЛА",
+    "description": "Пневматические пусковые устройства для беспилотных самолётов.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-116",
+    "name": "INSITU",
+    "url": "https://www.insitu.com/",
+    "category": "Платформы",
+    "section": "Военные БПЛА",
+    "description": "Беспилотные самолёты большой дальности и продолжительности полёта.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-117",
+    "name": "Threod Systems",
+    "url": "http://threod.com/",
+    "category": "Платформы",
+    "section": "Военные БПЛА",
+    "description": "Беспилотные самолёты и мультикоптеры.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-118",
+    "name": "JPL Open Source Rover",
+    "url": "https://github.com/nasa-jpl/open-source-rover",
+    "category": "Платформы",
+    "section": "Наземные роботы",
+    "description": "Уменьшенная версия марсохода Curiosity от NASA JPL из серийных компонентов.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-119",
+    "name": "Turtlebot",
+    "url": "https://www.turtlebot.com",
+    "category": "Платформы",
+    "section": "Наземные роботы",
+    "description": "Открытая наземная робототехническая платформа ROS.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-120",
+    "name": "Geneinno",
+    "url": "https://www.geneinno.com/",
+    "category": "Платформы",
+    "section": "Подводные аппараты",
+    "description": "Подводные дроны.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-121",
+    "name": "Drone-Satellite-Ground Three Platiform Localization",
+    "url": "https://github.com/layumi/University1652-Baseline",
+    "category": "Исследования",
+    "section": "Исследования",
+    "description": "Исследовательский ресурс по локализации между изображениями с дрона, спутника и земли.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-122",
+    "name": "ACM MM2023 Workshop: UAV in Multimedia",
+    "url": "https://www.zdzheng.xyz/ACMMM2023Workshop/",
+    "category": "Исследования",
+    "section": "Исследования",
+    "description": "Материалы семинара ACM MM2023 о беспилотниках и мультимедиа.",
+    "paid": false,
+    "inactive": false
+  },
+  {
+    "id": "drone-123",
+    "name": "Visual Localization Leaderboard",
+    "url": "https://github.com/layumi/University1652-Baseline/tree/master/State-of-the-art",
+    "category": "Исследования",
+    "section": "Исследования",
+    "description": "Рейтинг методов визуальной локализации.",
+    "paid": false,
+    "inactive": false
+  }
+]
