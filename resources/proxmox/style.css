@@ -1,0 +1,2 @@
+/* Карточки каталога и фокус клавиатуры */
+html{scrollbar-gutter:stable}h1{font-size:clamp(28px,5vw,56px);text-wrap:balance}a{color:#cbe991}.resource{min-width:0;overflow-wrap:anywhere}.resource:hover{border-color:var(--tone)}.resource .actions{flex-wrap:wrap}button{cursor:pointer;min-height:44px}#more{margin-top:16px;padding:8px 18px;border-radius:8px;background:#cbe991;color:#121912}:focus-visible{outline:3px solid #ffc18c;outline-offset:3px}

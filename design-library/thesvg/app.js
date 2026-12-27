@@ -1,0 +1,10 @@
+/* SVG отображаются как изображения; исходный код копируется по запросу. */
+(() => {
+const query=document.querySelector('#query'),category=document.querySelector('#category'),variant=document.querySelector('#variant'),grid=document.querySelector('#grid'),status=document.querySelector('#status'),more=document.querySelector('#more');
+let items=[],limit=48;
+let labels={};
+const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
+function render(){const q=query.value.toLowerCase();const found=items.filter(i=>(!category.value||i.categories.includes(category.value))&&[i.title,i.slug,...i.aliases,...i.categories,...i.categories.map(c=>labels[c]||c)].join(' ').toLowerCase().includes(q));grid.replaceChildren();status.textContent=`Найдено ${found.length} из ${items.length}`;
+found.slice(0,limit).forEach(i=>{const file=i.variants[variant.value]||i.variants.default;const card=el('article','');const image=document.createElement('img');image.src=file;image.alt=i.title;image.loading='lazy';card.append(image,el('h2',i.title),el('small',i.license));const actions=el('div','');actions.className='actions';const copy=el('button','Код SVG');copy.onclick=async()=>{try{const r=await fetch(file);if(!r.ok)throw Error();await navigator.clipboard.writeText(await r.text());copy.textContent='Скопировано';}catch{copy.textContent='Ошибка копирования';}};const link=el('a','Скачать');link.href=file;link.download=i.slug+'.svg';actions.append(copy,link);card.append(actions);grid.append(card);});more.hidden=found.length<=limit;}
+document.querySelector('form').onsubmit=e=>e.preventDefault();document.querySelector('form').oninput=()=>{limit=48;render();};more.onclick=()=>{limit+=48;render();};
+Promise.all(['catalog.json','categories-ru.json'].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error();return r.json();}))).then(([data,translated])=>{items=data;labels=translated;[...new Set(items.flatMap(i=>i.categories))].sort().forEach(name=>{const o=el('option',labels[name]||name);o.value=name;category.append(o);});render();}).catch(()=>status.textContent='Не удалось загрузить каталог. Обновите страницу.');})();

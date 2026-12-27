@@ -1,5 +1,25 @@
 [
   {
+    "id": "proxmox",
+    "name": "Proxmox VE",
+    "category": "Серверы и ОС",
+    "description": "Каталог 776 скриптов для LXC и виртуальных машин. Поиск по приложениям и копирование команд.",
+    "url": "/resources/proxmox/",
+    "source": "https://github.com/community-scripts/ProxmoxVE",
+    "details": "Команды выполняются на вашем узле Proxmox VE. Перед запуском проверьте исходник.",
+    "mode": "local"
+  },
+  {
+    "id": "cpui",
+    "name": "CPUI",
+    "category": "Разработка",
+    "description": "Справочник компонентов Rust с примерами кода на английском.",
+    "url": "https://cpui.io/components/button/",
+    "source": "https://github.com/DEEIX-AI/cpui",
+    "details": "В окне открывается документация автора. Для запуска примеров потребуется Rust на компьютере.",
+    "mode": "iframe"
+  },
+  {
     "id": "freebie-radar",
     "name": "Freebie Radar",
     "category": "Новости",
