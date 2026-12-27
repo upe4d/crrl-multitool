@@ -1,5 +1,13 @@
 [
   {
+    "id": "20261227-memos",
+    "date": "2026-12-27",
+    "section": "Заметки",
+    "title": "Memos",
+    "description": "Записывайте идеи в Markdown, добавляйте теги и находите заметки по тексту. Вход по учётной записи.",
+    "url": "https://tools.crrl.ru:19448/"
+  },
+  {
     "id": "20261227-proxmox",
     "date": "2026-12-27",
     "title": "Proxmox VE",

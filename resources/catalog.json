@@ -1,5 +1,15 @@
 [
   {
+    "id": "memos",
+    "name": "Memos",
+    "category": "Заметки",
+    "mode": "local",
+    "description": "Записывайте идеи в Markdown, добавляйте теги и находите заметки по тексту. Вход по учётной записи.",
+    "url": "https://tools.crrl.ru:19448/",
+    "source": "https://github.com/usememos/memos",
+    "details": "Регистрация закрыта. Учётные записи создаёт администратор."
+  },
+  {
     "id": "proxmox",
     "name": "Proxmox VE",
     "category": "Серверы и ОС",
