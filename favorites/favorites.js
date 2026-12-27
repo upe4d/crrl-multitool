@@ -83,14 +83,14 @@
   function mountDialog() {
     if (document.querySelector('#favorites-dialog')) return;
     const dialog = document.createElement('dialog'); dialog.id='favorites-dialog'; dialog.className='favorites-dialog';
-    dialog.innerHTML = '<div class="favorites-dialog-head"><div><span class="favorites-eyebrow">ИЗБРАННОЕ НА РАЗНЫХ УСТРОЙСТВАХ</span><h2>Вход по логину</h2></div><button type="button" class="favorites-close" aria-label="Закрыть">×</button></div><p class="favorites-account-text">Введите логин для входа или создайте новый. Локальные закладки объединятся с сохранёнными.</p><form class="favorites-form"><label>Логин<input name="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="Латинские буквы и цифры"></label><div class="favorites-actions"><button type="submit" value="login">Войти</button><button type="submit" value="register">Создать логин</button><button type="button" class="favorites-logout" hidden>Выйти</button></div></form><p class="favorites-recovery">Вход без пароля: любой, кто знает логин, сможет просматривать и менять эту подборку.</p><p class="favorite-message" role="status" aria-live="polite"></p>';
+    dialog.innerHTML = '<div class="favorites-dialog-head"><div><span class="favorites-eyebrow">ИЗБРАННОЕ НА РАЗНЫХ УСТРОЙСТВАХ</span><h2>Аккаунт Мультитула</h2></div><button type="button" class="favorites-close" aria-label="Закрыть">×</button></div><p class="favorites-account-text">Закладки синхронизируются между устройствами.</p><form class="favorites-form"><label>Логин<input name="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="Латинские буквы и цифры"></label><label>Пароль<input type="password" name="password" autocomplete="current-password" maxlength="256"></label><div class="favorites-actions"><button type="submit" value="login">Войти</button><button type="submit" value="register">Создать аккаунт</button><button type="button" class="favorites-logout" hidden>Выйти</button></div></form><p class="favorites-recovery">Для нового аккаунта нужен пароль от 10 символов. Если у вас старый логин без пароля, оставьте поле пустым.</p><p class="favorite-message" role="status" aria-live="polite"></p>';
     document.body.append(dialog);
     dialog.querySelector('.favorites-close').onclick=()=>dialog.close();
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog.querySelector('form').addEventListener('submit', async event => {
       event.preventDefault(); setMessage('Подождите…');
       const form=event.currentTarget; const action=event.submitter?.value || 'login';
-      try { const data=await request(action, {username:form.elements.namedItem('username').value}); await adoptAccount(data); setMessage('Готово'); dialog.close(); }
+      try { const data=await request(action, {username:form.elements.namedItem('username').value,password:form.elements.password.value}); form.reset(); await adoptAccount(data); setMessage('Готово'); dialog.close(); }
       catch(error) { setMessage(error.message || 'Ошибка подключения'); }
     });
     dialog.querySelector('.favorites-logout').addEventListener('click', async () => {
