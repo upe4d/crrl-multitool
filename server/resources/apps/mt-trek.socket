@@ -1,0 +1,7 @@
+[Socket]
+ListenStream=/run/mt-trek.sock
+SocketUser=www-data
+SocketMode=0600
+Accept=yes
+[Install]
+WantedBy=sockets.target

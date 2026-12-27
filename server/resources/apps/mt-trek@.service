@@ -1,0 +1,9 @@
+[Service]
+ExecStart=/usr/bin/setpriv --reuid=1000 --regid=1000 --clear-groups /usr/bin/python3 -I /opt/multitool-app-sso/trek.py
+StandardInput=socket
+StandardOutput=socket
+ProtectSystem=strict
+BindPaths=/opt/multitool-trek/data:/run/mt-trek-db
+PrivateNetwork=yes
+NoNewPrivileges=yes
+RuntimeMaxSec=10
