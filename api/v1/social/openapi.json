@@ -280,7 +280,7 @@
             "in": "query",
             "name": "country",
             "required": false,
-            "description": "Только отзывы и реклама. По умолчанию RU для отзывов и US для рекламы.",
+            "description": "Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US).",
             "schema": {
               "type": "string",
               "enum": [
@@ -1065,7 +1065,24 @@
             "type": "integer"
           },
           "docs": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
+          },
+          "catalog": {
+            "type": "string",
+            "format": "uri"
+          },
+          "openapi": {
+            "type": "string",
+            "format": "uri"
+          },
+          "postman": {
+            "type": "string",
+            "format": "uri"
+          },
+          "phpKit": {
+            "type": "string",
+            "format": "uri"
           }
         },
         "required": [

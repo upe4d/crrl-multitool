@@ -40,6 +40,7 @@ $items['social'] = [
     'path'=>'/social/', 'api'=>'/api/v1/social/', 'docs'=>'/social/#api',
     'openapi'=>'/api/v1/social/openapi.json',
     'postman'=>'/api/v1/social/social.postman_collection.json',
+    'phpKit'=>'/api/v1/social/multitool-social-php.zip',
 ];
 if (isset($_GET['id'])) {
     $id = $_GET['id'];

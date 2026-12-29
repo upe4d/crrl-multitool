@@ -1,0 +1,52 @@
+<?php
+declare(strict_types=1);
+
+// Запускайте из командной строки. Пример не принимает запросы с сайта.
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+if (PHP_VERSION_ID < 80100 || !extension_loaded('curl')) {
+    fwrite(STDERR, "Понадобятся PHP 8.1 или новее и расширение cURL.\n");
+    exit(1);
+}
+require __DIR__.'/Client.php';
+
+$client = new Multitool\Social\Client();
+$mode = $argv[1] ?? '';
+try {
+    switch ($mode) {
+        case 'trends':
+            // Список актуальных запросов по коду страны.
+            $data = $client->fetch('googletrends', strtoupper($argv[2] ?? 'RU'));
+            break;
+        case 'telegram':
+            // Две страницы публичного канала. Сохраняйте связку канала и id для дедупликации.
+            $data = iterator_to_array($client->telegram($argv[2] ?? 'telegram', maxPages: 2), false);
+            break;
+        case 'reviews':
+            // Пример GET + POST. Сводка рассчитана по полученной выборке отзывов.
+            $reviews = $client->fetch('playreviews', $argv[2] ?? 'org.telegram.messenger', $argv[3] ?? 'RU');
+            if (!$reviews['items']) {
+                fwrite(STDERR, "У приложения нет доступных отзывов для выбранной страны.\n");
+                exit(2);
+            }
+            $data = $client->analyze('reviewstats', $reviews['items']);
+            break;
+        case 'growth':
+            // Изменение доли публикаций с каждым термином в процентных пунктах.
+            $data = $client->analyze('growth',
+                ['#дизайн #код', '#дизайн', '#интерфейсы'],
+                ['#дизайн', '#код', '#код']
+            );
+            break;
+        default:
+            fwrite(STDERR, "php example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\n");
+            exit($mode === '' ? 0 : 1);
+    }
+    echo json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), PHP_EOL;
+} catch (Throwable $e) {
+    $message = $e->getCode() === 429 ? 'Достигнут лимит. Повторите запрос позже.' : $e->getMessage();
+    fwrite(STDERR, $message.PHP_EOL);
+    exit(1);
+}

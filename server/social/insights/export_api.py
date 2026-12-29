@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 from urllib.parse import urlencode
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[3] / "api/v1/social"
 BASE = "https://tools.crrl.ru"
@@ -98,7 +99,7 @@ def operation(post):
         params += [
             parameter("q","Идентификатор, ключевые слова, страна, период или all. Формат зависит от tool, см. catalog.json.",
                       {"type":"string"},examples={k:{"summary":k,"value":m["sample"]} for k,m in group.items()}),
-            parameter("country","Только отзывы и реклама. По умолчанию RU для отзывов и US для рекламы.",
+            parameter("country","Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US).",
                       {"type":"string","enum":["RU","US","DE","GB","FR","KZ"]}),
             parameter("before_id","Telegram. Только посты старше заданного ID.",
                       {"type":"integer","minimum":1,"maximum":2147483647})]
@@ -126,7 +127,8 @@ def operation(post):
 def spec():
     schemas = {"Error":obj({"error":{"type":"string"}},"error"),
                "Directory":obj({"tools":array({"type":"string"}),"postTools":array({"type":"string"}),
-                                "total":{"type":"integer"},"docs":{"type":"string"}}, "tools","postTools")}
+                                "total":{"type":"integer"},
+                                **{key:{"type":"string","format":"uri"} for key in ("docs","catalog","openapi","postman","phpKit")}}, "tools","postTools")}
     schemas.update({"Result_"+k:envelope(k,m) for k,m in CATALOG.items()})
     return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.1.0",
             "description":"Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous. Подробные примеры в catalog.json."},
@@ -158,6 +160,25 @@ def collection():
             "item":[{"name":k,"item":v} for k,v in folders.items()]}
 
 
+def write_php_kit():
+    # Только публичный клиент, документация и примеры. Код обработчиков и окружение сервера не копируются.
+    source = Path(__file__).resolve().parent
+    intro = (source.parent / "README.md").read_text(encoding="utf-8").split("## Развёртывание", 1)[0]
+    intro = intro.replace("../../api/v1/social/", "").replace("](insights/", "](")
+    intro = intro.replace("[Скачать комплект PHP](multitool-social-php.zip)", "[Обновить комплект PHP]("+BASE+PATH+"multitool-social-php.zip)")
+    files = {"README.md": intro.rstrip()+"\n"}
+    for path in (source/"Client.php", source/"example.php", ROOT/"catalog.json",
+                 ROOT/"openapi.json", ROOT/"social.postman_collection.json"):
+        files[path.name] = path.read_text(encoding="utf-8")
+    # Фиксированная дата версии и порядок записей позволяют повторить сборку архива.
+    with ZipFile(ROOT/"multitool-social-php.zip", "w") as archive:
+        for name, content in files.items():
+            entry = ZipInfo(name, date_time=(2026, 12, 29, 0, 0, 0))
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, content.encode("utf-8"), compress_type=ZIP_DEFLATED, compresslevel=9)
+
+
 if __name__=="__main__":
     write("openapi.json",spec())
     write("social.postman_collection.json",collection())
+    write_php_kit()

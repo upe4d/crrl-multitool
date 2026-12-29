@@ -44,6 +44,7 @@ if ($tool==='' && $verb==='GET') {
         'docs'=>'https://tools.crrl.ru/social/#api',
         'openapi'=>'https://tools.crrl.ru/api/v1/social/openapi.json',
         'postman'=>'https://tools.crrl.ru/api/v1/social/social.postman_collection.json',
+        'phpKit'=>'https://tools.crrl.ru/api/v1/social/multitool-social-php.zip',
         'catalog'=>'https://tools.crrl.ru/api/v1/social/catalog.json',
     ]);
 }
