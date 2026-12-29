@@ -1,0 +1,14 @@
+beautifulsoup4==4.15.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+feedparser==6.0.14
+feedparser-sgmllib==2.2.0
+google-play-scraper==1.2.7
+idna==3.22
+regex==2026.12.31
+requests==2.34.2
+snowballstemmer==3.0.1
+soupsieve==4.1.6
+typing_extensions==4.16.0
+urllib3==2.8.1
+vaderSentiment==3.3.2

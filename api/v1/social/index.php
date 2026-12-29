@@ -14,35 +14,92 @@ $rules=['telegram'=>'[A-Za-z][A-Za-z0-9_]{3,31}','comments'=>'[\w-]{11}','subtit
 $extra=['instagram'=>'[A-Za-z0-9_-]{5,32}','reddit'=>'[A-Za-z0-9_]{2,30}/comments/[a-z0-9]{3,12}',
 'redditlinks'=>'[A-Za-z0-9_]{2,30}','ttprofile'=>'[A-Za-z0-9_][A-Za-z0-9_.]{0,31}','ttfeed'=>'all',
 'pinterest'=>'[A-Za-z0-9_]{1,40}','vimeo'=>'[0-9]{5,14}','dailymotion'=>'[A-Za-z0-9]{4,16}','hn'=>'all'];
-$rules+=$extra;
-if($_SERVER['REQUEST_METHOD']!=='GET') send(405,['error'=>'Используйте GET.']);
-$tool=$_GET['tool']??'';
-if($tool==='') send(200,['tools'=>array_keys($rules),'docs'=>'https://tools.crrl.ru/social/#api']);
-$q=$_GET['q']??(in_array($tool,['trends','ttfeed','hn'],true)?'all':'');
-if(!is_string($tool)||!isset($rules[$tool])||!is_string($q)||strlen($q)>240||!preg_match('~^'.$rules[$tool].'$~D',$q)) send(400,['error'=>'Проверьте площадку и формат идентификатора.']);
+// Сохраняем только публичные GET-ответы. Атомарная замена исключает чтение неполной выдачи.
+function cacheResult(string $file, array $response): void {
+    $tmp=tempnam(dirname($file),'part-');
+    if ($tmp===false) return;
+    $json=json_encode($response,JSON_INVALID_UTF8_SUBSTITUTE|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+    if ($json===false || file_put_contents($tmp,$json)!==strlen($json) || !rename($tmp,$file)) {
+        @unlink($tmp);
+    }
+}
+define('MT_SOCIAL_API', true);
+require_once __DIR__.'/insights.php';
+$insights = insightPatterns();
+$rules += $extra + $insights;
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
+header('Access-Control-Expose-Headers: Retry-After');
+$verb = $_SERVER['REQUEST_METHOD'];
+if ($verb==='OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+$tool = $_GET['tool'] ?? '';
+if (!is_string($tool)) send(400,['error'=>'Укажите один метод tool.']);
+if ($tool==='' && $verb==='GET') {
+    send(200,[
+        'tools'=>array_keys($rules),'postTools'=>ANALYZERS,
+        'total'=>count($rules)+count(ANALYZERS),
+        'docs'=>'https://tools.crrl.ru/social/#api',
+        'openapi'=>'https://tools.crrl.ru/api/v1/social/openapi.json',
+        'postman'=>'https://tools.crrl.ru/api/v1/social/social.postman_collection.json',
+        'catalog'=>'https://tools.crrl.ru/api/v1/social/catalog.json',
+    ]);
+}
+$post = in_array($tool,ANALYZERS,true);
+if (!$post && !isset($rules[$tool])) send(400,['error'=>'Неизвестный метод. Проверьте параметр tool.']);
+if ($post) header('Cache-Control: no-store');
+if ($verb!==($post?'POST':'GET')) {
+    $expected=$post?'POST':'GET';
+    header('Allow: '.$expected.', OPTIONS');
+    send(405,['error'=>'Для этого метода используйте '.$expected.'.']);
+}
+$q = $_GET['q'] ?? (in_array($tool,array_merge(['trends','ttfeed','hn'],GLOBAL_FEEDS),true)?'all':'');
+if (!is_string($q) || strlen($q)>240 || ($post ? $q!=='' : !preg_match('~^(?:'.$rules[$tool].')$~'.(isset($insights[$tool])?'uD':'D'),$q))) {
+    send(400,['error'=>'Проверьте площадку и формат q. Пример запроса есть в документации API.']);
+}
+$country=insightCountry($tool);
 $before=$_GET['before_id']??null;
 if($before!==null && ($tool!=='telegram'||!is_string($before)||!preg_match('/^[1-9][0-9]{0,9}$/D',$before)||(int)$before>2147483647))send(400,['error'=>'before_id должен быть положительным ID поста Telegram.']);
 $before=(int)$before;
 $dir='/var/cache/mt-social29/';
 if(!is_writable($dir)) send(503,['error'=>'Сервис временно недоступен.']);
-// Ограничиваем число запросов с одного адреса в минуту.
+// 256 файлов блокировок. Счётчик отдельный для каждого адреса, данные только за текущую минуту.
 $ip=hash('sha256',$_SERVER['REMOTE_ADDR']);
-$rate=fopen($dir.'rate-'.substr($ip,0,3),'c+');
-if(!$rate||!flock($rate,LOCK_EX)) send(503,['error'=>'Повторите позже.']);
+$rate=fopen($dir.'lim2-'.substr($ip,0,2),'c+');
+if (!$rate || !flock($rate,LOCK_EX)) send(503,['error'=>'Повторите позже.']);
 $minute=intdiv(time(),60);
-[$last,$count]=array_pad(explode(':',stream_get_contents($rate)),2,0);
-$count=(int)$last===$minute?(int)$count+1:1;
-rewind($rate); ftruncate($rate,0); fwrite($rate,"$minute:$count"); fclose($rate);
-if($count>30) send(429,['error'=>'Лимит запросов. Повторите через минуту.']);
-$key=hash('sha256','v2:'.$tool.':'.$q.':'.$before);
+$state=json_decode(stream_get_contents($rate),true);
+if (($state['minute']??null)!==$minute) $state=['minute'=>$minute,'hits'=>[]];
+$token=substr($ip,2,20);
+$count=($state['hits'][$token]??0)+1;
+if ($count>30 || ($count===1 && count($state['hits'])>=1024)) {
+    fclose($rate);
+    header("Retry-After: ".(60-time()%60));
+    send(429,['error'=>'Лимит запросов. Повторите через минуту.']);
+}
+$state['hits'][$token]=$count;
+rewind($rate);
+ftruncate($rate,0);
+fwrite($rate,json_encode($state,JSON_THROW_ON_ERROR));
+fclose($rate);
+$key=hash('sha256',json_encode(['v3',$tool,$q,$country,$before],JSON_THROW_ON_ERROR));
 $file=$dir.'data-'.$key;
-if(is_file($file)&&filemtime($file)>time()-600){readfile($file);exit;}
+if(!$post && is_file($file)&&filemtime($file)>time()-600){readfile($file);exit;}
 // Не запускаем больше трёх обработчиков одновременно.
 for($i=0;$i<3;$i++){
     $slot=fopen($dir.'slot'.$i,'c+');
     if($slot && flock($slot,LOCK_EX|LOCK_NB))break;
 }
 if($i===3)send(503,['error'=>'Все обработчики заняты. Повторите через несколько секунд.']);
+if ($post || isset($insights[$tool])) {
+    $answer = runInsight($tool, $q, $country, $post ? analysisInput($tool) : null, $dir);
+    $response = ['tool'=>$tool,'q'=>$post?null:$q,'fetchedAt'=>gmdate('c')] + $answer;
+    if ($country!=='') $response['country']=$country;
+    if (!$post && $answer['items']) cacheResult($file, $response);
+    send(200,$response);
+}
 if($tool==='tiktok'){
     $url='https://www.tiktok.com/'.$q;
     $curl=curl_init('https://www.tiktok.com/oembed?url='.rawurlencode($url));
@@ -102,6 +159,5 @@ if($tool==='tiktok'){
 if(!$rows && !($tool==='telegram' && $before && isset($xp) && $xp->query('//*[@data-post]')->length))send(502,['error'=>'Источник не вернул открытые данные. Проверьте адрес и доступность публикаций.']);
 $result=['tool'=>$tool,'q'=>$q,'fetchedAt'=>gmdate('c'),'items'=>$rows];
 if($tool==='telegram')$result+=['before_id'=>$before?:null,'next_before_id'=>$next??null];
-$tmp=tempnam($dir,'part-');
-if($tmp && file_put_contents($tmp,json_encode($result,JSON_INVALID_UTF8_SUBSTITUTE)))rename($tmp,$file);
+cacheResult($file,$result);
 send(200,$result);

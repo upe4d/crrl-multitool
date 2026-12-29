@@ -1,0 +1,1765 @@
+{
+  "info": {
+    "name": "Мультитул · Соцсети",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Выберите запрос в папке. Лимит сервиса 30 запросов в минуту."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://tools.crrl.ru",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Telegram",
+      "item": [
+        {
+          "name": "Посты канала · telegram",
+          "request": {
+            "method": "GET",
+            "description": "Публикации, просмотры и ссылки на изображения. Историю можно листать к более ранним постам.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=telegram&q=telegram",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "telegram"
+                },
+                {
+                  "key": "q",
+                  "value": "telegram"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "YouTube",
+      "item": [
+        {
+          "name": "Видео канала · channel",
+          "request": {
+            "method": "GET",
+            "description": "Свежие видео из RSS канала, дата публикации и просмотры.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=channel&q=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "channel"
+                },
+                {
+                  "key": "q",
+                  "value": "UC_x5XG1OV2P6uZZ5FSM9Ttw"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Комментарии к видео · comments",
+          "request": {
+            "method": "GET",
+            "description": "До 50 открытых комментариев с оценками и числом ответов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=comments&q=jNQXAC9IVRw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "comments"
+                },
+                {
+                  "key": "q",
+                  "value": "jNQXAC9IVRw"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Субтитры · subtitles",
+          "request": {
+            "method": "GET",
+            "description": "До 5 000 фрагментов с таймкодами. Если есть русская дорожка, используем её.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=subtitles&q=M7lc1UVf-VE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "subtitles"
+                },
+                {
+                  "key": "q",
+                  "value": "M7lc1UVf-VE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Видео по странам · ytregional",
+          "request": {
+            "method": "GET",
+            "description": "Рейтинг видео в выбранной стране и изменение места по данным Kworb.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytregional&q=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytregional"
+                },
+                {
+                  "key": "q",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Клипы за сутки · ytchart",
+          "request": {
+            "method": "GET",
+            "description": "До 50 музыкальных видео по числу просмотров за последние 24 часа по данным Kworb.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytchart&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytchart"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "В трендах разных стран · ytcountries",
+          "request": {
+            "method": "GET",
+            "description": "Видео из чарта Kworb и страны, в которых они набрали популярность.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytcountries&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytcountries"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TikTok",
+      "item": [
+        {
+          "name": "Профиль · ttprofile",
+          "request": {
+            "method": "GET",
+            "description": "Описание, подписчики, количество видео и отметок «Нравится».",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ttprofile&q=tiktok",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ttprofile"
+                },
+                {
+                  "key": "q",
+                  "value": "tiktok"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Рекомендации · ttfeed",
+          "request": {
+            "method": "GET",
+            "description": "Открытая лента рекомендаций. Дата указывает на публикацию ролика, в ленту попадают и старые видео.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ttfeed&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ttfeed"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Код плеера · tiktok",
+          "request": {
+            "method": "GET",
+            "description": "Предпросмотр видео и HTML для вставки на сайт. Воспроизведение зависит от настроек автора.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tiktok&q=%40scout2015%2Fvideo%2F6718335390845095173",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tiktok"
+                },
+                {
+                  "key": "q",
+                  "value": "@scout2015/video/6718335390845095173"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Хештеги недели · tttags",
+          "request": {
+            "method": "GET",
+            "description": "Десять тегов из открытой части чарта Tokchart. Рост за неделю в процентах.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tttags&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tttags"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Песни · ttsongs",
+          "request": {
+            "method": "GET",
+            "description": "Исполнители, жанры, видео за день и рост за неделю. Десять позиций Tokchart.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ttsongs&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ttsongs"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Звуки · ttsounds",
+          "request": {
+            "method": "GET",
+            "description": "Популярные звуки Tokchart. Сколько роликов сняли за сутки и за всё время.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ttsounds&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ttsounds"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Авторы · ttcreators",
+          "request": {
+            "method": "GET",
+            "description": "Рейтинг HypeAuditor, аудитория и средние показатели роликов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ttcreators&q=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ttcreators"
+                },
+                {
+                  "key": "q",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Instagram",
+      "item": [
+        {
+          "name": "Публикации и Reels · instagram",
+          "request": {
+            "method": "GET",
+            "description": "Подпись и видимые реакции из открытой карточки публикации.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=instagram&q=CUbHfhpswxt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "instagram"
+                },
+                {
+                  "key": "q",
+                  "value": "CUbHfhpswxt"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reddit",
+      "item": [
+        {
+          "name": "Карточка поста · reddit",
+          "request": {
+            "method": "GET",
+            "description": "Заголовок и автор публичного поста Reddit.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=reddit&q=Python%2Fcomments%2F62q2sm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "reddit"
+                },
+                {
+                  "key": "q",
+                  "value": "Python/comments/62q2sm"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Упоминания на Hacker News · redditlinks",
+          "request": {
+            "method": "GET",
+            "description": "Обсуждения сообщества, на которые ссылались в Hacker News. Даты относятся к записям на HN.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=redditlinks&q=programming",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "redditlinks"
+                },
+                {
+                  "key": "q",
+                  "value": "programming"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Обсуждаемые посты · reddittop",
+          "request": {
+            "method": "GET",
+            "description": "Последняя подборка TrendingTopics на GitHub. Дата среза может отставать на несколько дней.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=reddittop&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "reddittop"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bluesky",
+      "item": [
+        {
+          "name": "Публикации автора · bluesky",
+          "request": {
+            "method": "GET",
+            "description": "До 30 постов из открытой ленты, включая лайки, ответы и репосты.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=bluesky&q=bsky.app",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "bluesky"
+                },
+                {
+                  "key": "q",
+                  "value": "bsky.app"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Темы дня · bskytrends",
+          "request": {
+            "method": "GET",
+            "description": "До 20 тем из публичной ленты Bluesky. Дата показывает начало обсуждения.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=bskytrends&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "bskytrends"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ответы к посту · bskyreplies",
+          "request": {
+            "method": "GET",
+            "description": "До 50 прямых ответов под публичным постом.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=bskyreplies&q=ziibiing.com%2F3n5rc5uq4yc2o",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "bskyreplies"
+                },
+                {
+                  "key": "q",
+                  "value": "ziibiing.com/3n5rc5uq4yc2o"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mastodon",
+      "item": [
+        {
+          "name": "Популярные теги · trends",
+          "request": {
+            "method": "GET",
+            "description": "Количество публикаций с каждым тегом за семь дней на mastodon.social.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=trends&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "trends"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ссылки · mastolinks",
+          "request": {
+            "method": "GET",
+            "description": "Статьи, которыми делятся на mastodon.social. Считаем упоминания за семь дней.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=mastolinks&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "mastolinks"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Посты · mastoposts",
+          "request": {
+            "method": "GET",
+            "description": "Публичные посты в трендах mastodon.social, ответы, лайки и репосты.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=mastoposts&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "mastoposts"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Динамика тега · taghistory",
+          "request": {
+            "method": "GET",
+            "description": "Публикации и уникальные аккаунты по дням за неделю на mastodon.social. Данные за сегодня неполные.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=taghistory&q=design",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "taghistory"
+                },
+                {
+                  "key": "q",
+                  "value": "design"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Публикации по тегу · tagfeed",
+          "request": {
+            "method": "GET",
+            "description": "До 30 открытых записей с тегом на mastodon.social. Чувствительный контент скрыт.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tagfeed&q=design",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tagfeed"
+                },
+                {
+                  "key": "q",
+                  "value": "design"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pinterest",
+      "item": [
+        {
+          "name": "Пины профиля · pinterest",
+          "request": {
+            "method": "GET",
+            "description": "До 40 последних записей из открытой RSS-ленты.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=pinterest&q=pinterest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "pinterest"
+                },
+                {
+                  "key": "q",
+                  "value": "pinterest"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vimeo",
+      "item": [
+        {
+          "name": "Карточка видео · vimeo",
+          "request": {
+            "method": "GET",
+            "description": "Название, автор и длительность общедоступного видео.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=vimeo&q=76979871",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "vimeo"
+                },
+                {
+                  "key": "q",
+                  "value": "76979871"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dailymotion",
+      "item": [
+        {
+          "name": "Карточка видео · dailymotion",
+          "request": {
+            "method": "GET",
+            "description": "Название, автор и длительность, если она указана.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=dailymotion&q=x84sh87",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "dailymotion"
+                },
+                {
+                  "key": "q",
+                  "value": "x84sh87"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hacker News",
+      "item": [
+        {
+          "name": "Популярные публикации · hn",
+          "request": {
+            "method": "GET",
+            "description": "Первая страница Hacker News с оценками и числом комментариев.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=hn&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "hn"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Поиск по комментариям · hnsearch",
+          "request": {
+            "method": "GET",
+            "description": "До 50 свежих совпадений из индекса Algolia по ключевым словам.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=hnsearch&q=telegram",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "hnsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "telegram"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ветка обсуждения · hncomments",
+          "request": {
+            "method": "GET",
+            "description": "До 100 комментариев по ссылке на ветку. Первый уровень и ответы в порядке вложенности.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=hncomments&q=8863",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "hncomments"
+                },
+                {
+                  "key": "q",
+                  "value": "8863"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Google",
+      "item": [
+        {
+          "name": "Поисковые тренды · googletrends",
+          "request": {
+            "method": "GET",
+            "description": "Что сейчас ищут в Google. Примерный объём запросов и связанная новость по каждой теме.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=googletrends&q=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "googletrends"
+                },
+                {
+                  "key": "q",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Новости · googlenews",
+          "request": {
+            "method": "GET",
+            "description": "Заголовки, издания и время выхода из региональной ленты Google Новостей.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=googlenews&q=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "googlenews"
+                },
+                {
+                  "key": "q",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "X / Twitter",
+      "item": [
+        {
+          "name": "Обсуждаемые темы · xtrends",
+          "request": {
+            "method": "GET",
+            "description": "Изменение места относительно предыдущего среза Trends24. Число публикаций указано, когда оно доступно.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=xtrends&q=ALL",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "xtrends"
+                },
+                {
+                  "key": "q",
+                  "value": "ALL"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spotify",
+      "item": [
+        {
+          "name": "Мировой чарт · spotifychart",
+          "request": {
+            "method": "GET",
+            "description": "Треки и прослушивания за последний опубликованный день по данным Kworb.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=spotifychart&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "spotifychart"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Википедия",
+      "item": [
+        {
+          "name": "Популярные статьи · wikitop",
+          "request": {
+            "method": "GET",
+            "description": "Самые читаемые статьи за завершённые сутки по данным Wikimedia. Служебные страницы скрыты.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=wikitop&q=ru",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "wikitop"
+                },
+                {
+                  "key": "q",
+                  "value": "ru"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "GitHub",
+      "item": [
+        {
+          "name": "Растущие проекты · gittrends",
+          "request": {
+            "method": "GET",
+            "description": "Репозитории GitHub Trending, язык проекта и новые звёзды за выбранный период.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=gittrends&q=daily",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "gittrends"
+                },
+                {
+                  "key": "q",
+                  "value": "daily"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Hunt",
+      "item": [
+        {
+          "name": "Запуски продуктов · producthunt",
+          "request": {
+            "method": "GET",
+            "description": "До 40 новых продуктов и короткое описание каждого из ленты Product Hunt.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=producthunt&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "producthunt"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apple",
+      "item": [
+        {
+          "name": "Бесплатные приложения · apprank",
+          "request": {
+            "method": "GET",
+            "description": "Первые 50 приложений App Store в выбранной стране. По ID можно сразу открыть отзывы.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=apprank&q=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "apprank"
+                },
+                {
+                  "key": "q",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Подкасты · podcasts",
+          "request": {
+            "method": "GET",
+            "description": "Популярные шоу Apple Podcasts, авторы и дата обновления чарта.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=podcasts&q=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "podcasts"
+                },
+                {
+                  "key": "q",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Google Play",
+      "item": [
+        {
+          "name": "Отзывы Android · playreviews",
+          "request": {
+            "method": "GET",
+            "description": "До 50 свежих отзывов по приложению с оценками, версиями и отметкой об ответе разработчика.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=playreviews&q=org.telegram.messenger&country=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "playreviews"
+                },
+                {
+                  "key": "q",
+                  "value": "org.telegram.messenger"
+                },
+                {
+                  "key": "country",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Найти приложение · playsearch",
+          "request": {
+            "method": "GET",
+            "description": "Поиск по названию в магазине Google Play. Нажмите «Отзывы» рядом с нужным приложением.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=playsearch&q=Telegram&country=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "playsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "Telegram"
+                },
+                {
+                  "key": "country",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "App Store",
+      "item": [
+        {
+          "name": "Отзывы iOS · applereviews",
+          "request": {
+            "method": "GET",
+            "description": "До 50 свежих отзывов в выбранной стране. Если RSS пуст, покажем подборку со страницы магазина и отметим её отдельно.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=applereviews&q=544007664&country=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "applereviews"
+                },
+                {
+                  "key": "q",
+                  "value": "544007664"
+                },
+                {
+                  "key": "country",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Найти приложение · applesearch",
+          "request": {
+            "method": "GET",
+            "description": "Поиск по названию в App Store. Откройте отзывы напрямую из результатов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=applesearch&q=Telegram&country=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "applesearch"
+                },
+                {
+                  "key": "q",
+                  "value": "Telegram"
+                },
+                {
+                  "key": "country",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Google Ads",
+      "item": [
+        {
+          "name": "Поиск рекламодателя · adsgoogle",
+          "request": {
+            "method": "GET",
+            "description": "До 12 объявлений из центра прозрачности Google. Текст доступен не для всех форматов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=adsgoogle&q=Spotify&country=US",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "adsgoogle"
+                },
+                {
+                  "key": "q",
+                  "value": "Spotify"
+                },
+                {
+                  "key": "country",
+                  "value": "US"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "LinkedIn",
+      "item": [
+        {
+          "name": "Поиск по объявлениям · adslinkedin",
+          "request": {
+            "method": "GET",
+            "description": "До 12 совпадений по ключевым словам в библиотеке LinkedIn. Упоминание бренда возможно в тексте объявления.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=adslinkedin&q=Nike&country=US",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "adslinkedin"
+                },
+                {
+                  "key": "q",
+                  "value": "Nike"
+                },
+                {
+                  "key": "country",
+                  "value": "US"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Анализ",
+      "item": [
+        {
+          "name": "Тон и вопросы · sentiment",
+          "request": {
+            "method": "POST",
+            "description": "Оценка тона по словам и простым правилам для русского и VADER для английского. Сарказм и контекст могут изменить смысл.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=sentiment",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "sentiment"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    \"Отлично работает!\",\n    \"Почему не открывается?\",\n    \"Отлично работает!\",\n    \"I love it!\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Оценки и частые слова · reviewstats",
+          "request": {
+            "method": "POST",
+            "description": "Средняя оценка, доли от одной до пяти звёзд и повторяющиеся слова в отзывах на 1–2 звезды.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=reviewstats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "reviewstats"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"rating\": 5,\n      \"text\": \"Загрузка быстрая\"\n    },\n    {\n      \"rating\": 1,\n      \"text\": \"Ошибка оплаты\"\n    },\n    {\n      \"rating\": 2,\n      \"text\": \"Ошибка при оплате\"\n    },\n    {\n      \"rating\": 4,\n      \"text\": \"Удобный поиск\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Частота хештегов · hashtags",
+          "request": {
+            "method": "POST",
+            "description": "Сколько раз встречается тег и в какой доле публикаций. Повторы внутри одного поста учитываются отдельно.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=hashtags",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "hashtags"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    \"#Дизайн #css #дизайн\",\n    \"#Дизайн и #интерфейсы\",\n    \"Верстка #CSS\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Рост тем · growth",
+          "request": {
+            "method": "POST",
+            "description": "Сравните доли публикаций с одинаковыми словами и тегами. Разница в процентных пунктах. Один пост учитывается один раз для каждого слова.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=growth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "growth"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"previous\": [\n    \"#Дизайн и #видео\",\n    \"#Код\",\n    \"#Код\"\n  ],\n  \"items\": [\n    \"#Дизайн и #видео\",\n    \"#Дизайн #Код\",\n    \"#Музыка\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Рекламодатели и форматы · adstats",
+          "request": {
+            "method": "POST",
+            "description": "Частота рекламодателей, форматов, призывов и статусов в выборке. Доли считаются от общего числа объявлений.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=adstats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "adstats"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"advertiser\": \"Студия\",\n      \"format\": \"video\",\n      \"cta\": \"Подробнее\",\n      \"status\": \"active\",\n      \"text\": \"Курс по дизайну\"\n    },\n    {\n      \"advertiser\": \"Студия\",\n      \"format\": \"image\",\n      \"cta\": \"Смотреть\",\n      \"status\": \"active\",\n      \"text\": \"Разбор сайта\"\n    },\n    {\n      \"advertiser\": \"Школа\",\n      \"format\": \"video\",\n      \"cta\": \"Подробнее\",\n      \"status\": \"inactive\",\n      \"text\": \"Занятия онлайн\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

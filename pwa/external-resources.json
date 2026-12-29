@@ -8,8 +8,20 @@
       "dev"
     ],
     "title": "Соцсети и аналитика",
-    "description": "История Telegram, посты Instagram и Reddit, профили TikTok, комментарии YouTube и другие источники. Выгрузка CSV и JSON, открытый API.",
+    "description": "Посты Telegram, Instagram и Reddit, профили TikTok, комментарии YouTube, отзывы приложений и библиотеки рекламы. Выгрузка CSV и JSON, 52 метода API.",
     "url": "/social/"
+  },
+  {
+    "category": "catalog",
+    "label": "ТРЕНДЫ",
+    "groups": [
+      "social",
+      "work",
+      "dev"
+    ],
+    "title": "Тренды по площадкам",
+    "description": "Запросы Google, теги и звуки TikTok, видео YouTube, темы X и Reddit. Сравните популярность слов и хештегов в двух выборках.",
+    "url": "/social/#googletrends"
   },
   {
     "title": "TANCN — конструктор форм и таблиц",

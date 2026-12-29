@@ -1,0 +1,974 @@
+{
+  "telegram": {
+    "method": "GET",
+    "platform": "Telegram",
+    "title": "Посты канала",
+    "description": "Публикации, просмотры и ссылки на изображения. Историю можно листать к более ранним постам.",
+    "label": "Канал или ссылка на него",
+    "sample": "telegram",
+    "fields": [
+      "id",
+      "text",
+      "date",
+      "views_count",
+      "images",
+      "url",
+      "views",
+      "views_approximate"
+    ]
+  },
+  "channel": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Видео канала",
+    "description": "Свежие видео из RSS канала, дата публикации и просмотры.",
+    "label": "ID канала или ссылка с /channel/",
+    "sample": "UC_x5XG1OV2P6uZZ5FSM9Ttw",
+    "fields": [
+      "text",
+      "date",
+      "views",
+      "url"
+    ]
+  },
+  "comments": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Комментарии к видео",
+    "description": "До 50 открытых комментариев с оценками и числом ответов.",
+    "label": "Ссылка на ролик или ID",
+    "sample": "jNQXAC9IVRw",
+    "fields": [
+      "text",
+      "author",
+      "votes",
+      "replies",
+      "url"
+    ]
+  },
+  "subtitles": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Субтитры",
+    "description": "До 5 000 фрагментов с таймкодами. Если есть русская дорожка, используем её.",
+    "label": "Ссылка на ролик или ID",
+    "sample": "M7lc1UVf-VE",
+    "fields": [
+      "seconds",
+      "text",
+      "language"
+    ]
+  },
+  "ttprofile": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Профиль",
+    "description": "Описание, подписчики, количество видео и отметок «Нравится».",
+    "label": "Имя или ссылка на профиль",
+    "sample": "tiktok",
+    "fields": [
+      "author",
+      "text",
+      "followers",
+      "videos",
+      "likes",
+      "url"
+    ]
+  },
+  "ttfeed": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Рекомендации",
+    "description": "Открытая лента рекомендаций. Дата указывает на публикацию ролика, в ленту попадают и старые видео.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "views",
+      "likes",
+      "replies",
+      "reposts",
+      "url"
+    ]
+  },
+  "tiktok": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Код плеера",
+    "description": "Предпросмотр видео и HTML для вставки на сайт. Воспроизведение зависит от настроек автора.",
+    "label": "Полная ссылка с /video/",
+    "sample": "@scout2015/video/6718335390845095173",
+    "fields": [
+      "author",
+      "text",
+      "url"
+    ]
+  },
+  "instagram": {
+    "method": "GET",
+    "platform": "Instagram",
+    "title": "Публикации и Reels",
+    "description": "Подпись и видимые реакции из открытой карточки публикации.",
+    "label": "Ссылка Instagram или код поста",
+    "sample": "CUbHfhpswxt",
+    "fields": [
+      "text",
+      "author",
+      "activity",
+      "comments",
+      "url"
+    ]
+  },
+  "reddit": {
+    "method": "GET",
+    "platform": "Reddit",
+    "title": "Карточка поста",
+    "description": "Заголовок и автор публичного поста Reddit.",
+    "label": "Ссылка на публикацию",
+    "sample": "Python/comments/62q2sm",
+    "fields": [
+      "text",
+      "author",
+      "url"
+    ]
+  },
+  "redditlinks": {
+    "method": "GET",
+    "platform": "Reddit",
+    "title": "Упоминания на Hacker News",
+    "description": "Обсуждения сообщества, на которые ссылались в Hacker News. Даты относятся к записям на HN.",
+    "label": "Название сообщества",
+    "sample": "programming",
+    "fields": [
+      "text",
+      "date",
+      "url"
+    ]
+  },
+  "bluesky": {
+    "method": "GET",
+    "platform": "Bluesky",
+    "title": "Публикации автора",
+    "description": "До 30 постов из открытой ленты, включая лайки, ответы и репосты.",
+    "label": "Имя или ссылка на профиль",
+    "sample": "bsky.app",
+    "fields": [
+      "text",
+      "date",
+      "likes",
+      "replies",
+      "reposts",
+      "url"
+    ]
+  },
+  "trends": {
+    "method": "GET",
+    "platform": "Mastodon",
+    "title": "Популярные теги",
+    "description": "Количество публикаций с каждым тегом за семь дней на mastodon.social.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "text",
+      "posts",
+      "url"
+    ]
+  },
+  "pinterest": {
+    "method": "GET",
+    "platform": "Pinterest",
+    "title": "Пины профиля",
+    "description": "До 40 последних записей из открытой RSS-ленты.",
+    "label": "Имя или ссылка на профиль",
+    "sample": "pinterest",
+    "fields": [
+      "text",
+      "date",
+      "url"
+    ]
+  },
+  "vimeo": {
+    "method": "GET",
+    "platform": "Vimeo",
+    "title": "Карточка видео",
+    "description": "Название, автор и длительность общедоступного видео.",
+    "label": "Ссылка или ID видео",
+    "sample": "76979871",
+    "fields": [
+      "text",
+      "author",
+      "seconds",
+      "url"
+    ]
+  },
+  "dailymotion": {
+    "method": "GET",
+    "platform": "Dailymotion",
+    "title": "Карточка видео",
+    "description": "Название, автор и длительность, если она указана.",
+    "label": "Ссылка или ID видео",
+    "sample": "x84sh87",
+    "fields": [
+      "text",
+      "author",
+      "seconds",
+      "url"
+    ]
+  },
+  "hn": {
+    "method": "GET",
+    "platform": "Hacker News",
+    "title": "Популярные публикации",
+    "description": "Первая страница Hacker News с оценками и числом комментариев.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "text",
+      "votes",
+      "replies",
+      "date",
+      "url"
+    ]
+  },
+  "googletrends": {
+    "method": "GET",
+    "platform": "Google",
+    "title": "Поисковые тренды",
+    "description": "Что сейчас ищут в Google. Примерный объём запросов и связанная новость по каждой теме.",
+    "label": "Страна",
+    "sample": "RU",
+    "fields": [
+      "rank",
+      "text",
+      "traffic",
+      "date",
+      "news",
+      "url"
+    ],
+    "choices": [
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR",
+      "KZ"
+    ]
+  },
+  "googlenews": {
+    "method": "GET",
+    "platform": "Google",
+    "title": "Новости",
+    "description": "Заголовки, издания и время выхода из региональной ленты Google Новостей.",
+    "label": "Страна",
+    "sample": "RU",
+    "fields": [
+      "rank",
+      "text",
+      "publisher",
+      "date",
+      "url"
+    ],
+    "choices": [
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR"
+    ]
+  },
+  "tttags": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Хештеги недели",
+    "description": "Десять тегов из открытой части чарта Tokchart. Рост за неделю в процентах.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "text",
+      "growth",
+      "date",
+      "url"
+    ]
+  },
+  "ttsongs": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Песни",
+    "description": "Исполнители, жанры, видео за день и рост за неделю. Десять позиций Tokchart.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "text",
+      "author",
+      "genre",
+      "daily",
+      "growth",
+      "date",
+      "url"
+    ]
+  },
+  "ttsounds": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Звуки",
+    "description": "Популярные звуки Tokchart. Сколько роликов сняли за сутки и за всё время.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "text",
+      "daily",
+      "videos",
+      "date",
+      "url"
+    ]
+  },
+  "ttcreators": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Авторы",
+    "description": "Рейтинг HypeAuditor, аудитория и средние показатели роликов.",
+    "label": "Регион",
+    "sample": "RU",
+    "fields": [
+      "rank",
+      "author",
+      "followers",
+      "avgViews",
+      "avgLikes",
+      "avgComments",
+      "avgShares",
+      "url"
+    ],
+    "choices": [
+      "RU",
+      "US",
+      "ALL"
+    ]
+  },
+  "ytregional": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Видео по странам",
+    "description": "Рейтинг видео в выбранной стране и изменение места по данным Kworb.",
+    "label": "Страна",
+    "sample": "RU",
+    "fields": [
+      "rank",
+      "text",
+      "move",
+      "date",
+      "url"
+    ],
+    "choices": [
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR"
+    ]
+  },
+  "ytchart": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Клипы за сутки",
+    "description": "До 50 музыкальных видео по числу просмотров за последние 24 часа по данным Kworb.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "text",
+      "views",
+      "likes",
+      "move",
+      "date",
+      "url"
+    ]
+  },
+  "ytcountries": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "В трендах разных стран",
+    "description": "Видео из чарта Kworb и страны, в которых они набрали популярность.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "text",
+      "countries",
+      "highlights",
+      "move",
+      "date",
+      "url"
+    ]
+  },
+  "xtrends": {
+    "method": "GET",
+    "platform": "X / Twitter",
+    "title": "Обсуждаемые темы",
+    "description": "Изменение места относительно предыдущего среза Trends24. Число публикаций указано, когда оно доступно.",
+    "label": "Регион",
+    "sample": "ALL",
+    "fields": [
+      "rank",
+      "text",
+      "movement",
+      "posts",
+      "previous",
+      "date",
+      "url"
+    ],
+    "choices": [
+      "ALL",
+      "RU",
+      "US"
+    ]
+  },
+  "spotifychart": {
+    "method": "GET",
+    "platform": "Spotify",
+    "title": "Мировой чарт",
+    "description": "Треки и прослушивания за последний опубликованный день по данным Kworb.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "text",
+      "streams",
+      "streamChange",
+      "weekStreams",
+      "move",
+      "date",
+      "url"
+    ]
+  },
+  "wikitop": {
+    "method": "GET",
+    "platform": "Википедия",
+    "title": "Популярные статьи",
+    "description": "Самые читаемые статьи за завершённые сутки по данным Wikimedia. Служебные страницы скрыты.",
+    "label": "Язык издания",
+    "sample": "ru",
+    "fields": [
+      "rank",
+      "text",
+      "views",
+      "date",
+      "url"
+    ],
+    "choices": [
+      "ru",
+      "en",
+      "de",
+      "fr",
+      "es"
+    ]
+  },
+  "bskytrends": {
+    "method": "GET",
+    "platform": "Bluesky",
+    "title": "Темы дня",
+    "description": "До 20 тем из публичной ленты Bluesky. Дата показывает начало обсуждения.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "text",
+      "posts",
+      "stage",
+      "date",
+      "url"
+    ]
+  },
+  "reddittop": {
+    "method": "GET",
+    "platform": "Reddit",
+    "title": "Обсуждаемые посты",
+    "description": "Последняя подборка TrendingTopics на GitHub. Дата среза может отставать на несколько дней.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "text",
+      "community",
+      "hours",
+      "date",
+      "url"
+    ]
+  },
+  "gittrends": {
+    "method": "GET",
+    "platform": "GitHub",
+    "title": "Растущие проекты",
+    "description": "Репозитории GitHub Trending, язык проекта и новые звёзды за выбранный период.",
+    "label": "Период",
+    "sample": "daily",
+    "fields": [
+      "rank",
+      "project",
+      "text",
+      "language",
+      "stars",
+      "url"
+    ],
+    "choices": [
+      "daily",
+      "weekly",
+      "monthly"
+    ]
+  },
+  "producthunt": {
+    "method": "GET",
+    "platform": "Product Hunt",
+    "title": "Запуски продуктов",
+    "description": "До 40 новых продуктов и короткое описание каждого из ленты Product Hunt.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "project",
+      "text",
+      "date",
+      "url"
+    ]
+  },
+  "apprank": {
+    "method": "GET",
+    "platform": "Apple",
+    "title": "Бесплатные приложения",
+    "description": "Первые 50 приложений App Store в выбранной стране. По ID можно сразу открыть отзывы.",
+    "label": "Страна",
+    "sample": "RU",
+    "fields": [
+      "rank",
+      "text",
+      "author",
+      "appId",
+      "date",
+      "url"
+    ],
+    "choices": [
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR",
+      "KZ"
+    ]
+  },
+  "podcasts": {
+    "method": "GET",
+    "platform": "Apple",
+    "title": "Подкасты",
+    "description": "Популярные шоу Apple Podcasts, авторы и дата обновления чарта.",
+    "label": "Страна",
+    "sample": "RU",
+    "fields": [
+      "rank",
+      "text",
+      "author",
+      "appId",
+      "date",
+      "url"
+    ],
+    "choices": [
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR",
+      "KZ"
+    ]
+  },
+  "mastolinks": {
+    "method": "GET",
+    "platform": "Mastodon",
+    "title": "Ссылки",
+    "description": "Статьи, которыми делятся на mastodon.social. Считаем упоминания за семь дней.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "text",
+      "publisher",
+      "posts",
+      "date",
+      "url"
+    ]
+  },
+  "mastoposts": {
+    "method": "GET",
+    "platform": "Mastodon",
+    "title": "Посты",
+    "description": "Публичные посты в трендах mastodon.social, ответы, лайки и репосты.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "text",
+      "replies",
+      "likes",
+      "reposts",
+      "date",
+      "url"
+    ]
+  },
+  "taghistory": {
+    "method": "GET",
+    "platform": "Mastodon",
+    "title": "Динамика тега",
+    "description": "Публикации и уникальные аккаунты по дням за неделю на mastodon.social. Данные за сегодня неполные.",
+    "label": "Хештег",
+    "sample": "design",
+    "fields": [
+      "date",
+      "text",
+      "posts",
+      "accounts",
+      "url"
+    ]
+  },
+  "tagfeed": {
+    "method": "GET",
+    "platform": "Mastodon",
+    "title": "Публикации по тегу",
+    "description": "До 30 открытых записей с тегом на mastodon.social. Чувствительный контент скрыт.",
+    "label": "Хештег",
+    "sample": "design",
+    "fields": [
+      "text",
+      "date",
+      "likes",
+      "replies",
+      "reposts",
+      "url"
+    ]
+  },
+  "bskyreplies": {
+    "method": "GET",
+    "platform": "Bluesky",
+    "title": "Ответы к посту",
+    "description": "До 50 прямых ответов под публичным постом.",
+    "label": "Ссылка на пост Bluesky",
+    "sample": "ziibiing.com/3n5rc5uq4yc2o",
+    "fields": [
+      "text",
+      "author",
+      "likes",
+      "replies",
+      "date",
+      "url"
+    ]
+  },
+  "hnsearch": {
+    "method": "GET",
+    "platform": "Hacker News",
+    "title": "Поиск по комментариям",
+    "description": "До 50 свежих совпадений из индекса Algolia по ключевым словам.",
+    "label": "Слово или фраза",
+    "sample": "telegram",
+    "fields": [
+      "text",
+      "story",
+      "author",
+      "date",
+      "url"
+    ]
+  },
+  "hncomments": {
+    "method": "GET",
+    "platform": "Hacker News",
+    "title": "Ветка обсуждения",
+    "description": "До 100 комментариев по ссылке на ветку. Первый уровень и ответы в порядке вложенности.",
+    "label": "Ссылка на обсуждение или ID",
+    "sample": "8863",
+    "fields": [
+      "text",
+      "author",
+      "depth",
+      "replies",
+      "date",
+      "url"
+    ]
+  },
+  "playreviews": {
+    "method": "GET",
+    "platform": "Google Play",
+    "title": "Отзывы Android",
+    "description": "До 50 свежих отзывов по приложению с оценками, версиями и отметкой об ответе разработчика.",
+    "label": "Ссылка на Google Play или ID пакета",
+    "sample": "org.telegram.messenger",
+    "fields": [
+      "rating",
+      "text",
+      "date",
+      "version",
+      "helpful",
+      "answered",
+      "url"
+    ],
+    "country": [
+      "RU",
+      "US",
+      "DE",
+      "GB",
+      "KZ"
+    ]
+  },
+  "applereviews": {
+    "method": "GET",
+    "platform": "App Store",
+    "title": "Отзывы iOS",
+    "description": "До 50 свежих отзывов в выбранной стране. Если RSS пуст, покажем подборку со страницы магазина и отметим её отдельно.",
+    "label": "Ссылка на App Store или числовой ID",
+    "sample": "544007664",
+    "fields": [
+      "rating",
+      "text",
+      "date",
+      "version",
+      "selection",
+      "url"
+    ],
+    "country": [
+      "RU",
+      "US",
+      "DE",
+      "GB",
+      "KZ"
+    ]
+  },
+  "adsgoogle": {
+    "method": "GET",
+    "platform": "Google Ads",
+    "title": "Поиск рекламодателя",
+    "description": "До 12 объявлений из центра прозрачности Google. Текст доступен не для всех форматов.",
+    "label": "Название бренда или рекламодателя",
+    "sample": "Spotify",
+    "fields": [
+      "advertiser",
+      "format",
+      "text",
+      "cta",
+      "status",
+      "started",
+      "ended",
+      "url"
+    ],
+    "country": [
+      "US",
+      "GB",
+      "DE",
+      "FR"
+    ]
+  },
+  "adslinkedin": {
+    "method": "GET",
+    "platform": "LinkedIn",
+    "title": "Поиск по объявлениям",
+    "description": "До 12 совпадений по ключевым словам в библиотеке LinkedIn. Упоминание бренда возможно в тексте объявления.",
+    "label": "Бренд или ключевое слово",
+    "sample": "Nike",
+    "fields": [
+      "advertiser",
+      "format",
+      "text",
+      "cta",
+      "status",
+      "started",
+      "ended",
+      "url"
+    ],
+    "country": [
+      "US",
+      "GB",
+      "DE",
+      "FR"
+    ]
+  },
+  "sentiment": {
+    "method": "POST",
+    "platform": "Анализ текста",
+    "title": "Тон и вопросы",
+    "description": "Оценка тона по словам и простым правилам для русского и VADER для английского. Сарказм и контекст могут изменить смысл.",
+    "label": "Один комментарий на строку",
+    "sample": {
+      "items": [
+        "Отлично работает!",
+        "Почему не открывается?",
+        "Отлично работает!",
+        "I love it!"
+      ]
+    },
+    "fields": [
+      "id",
+      "text",
+      "tone",
+      "score",
+      "question",
+      "duplicate",
+      "model"
+    ]
+  },
+  "reviewstats": {
+    "method": "POST",
+    "platform": "Сводка оценок",
+    "title": "Оценки и частые слова",
+    "description": "Средняя оценка, доли от одной до пяти звёзд и повторяющиеся слова в отзывах на 1–2 звезды.",
+    "label": "Оценка и текст через |, по одному отзыву на строку",
+    "sample": {
+      "items": [
+        {
+          "rating": 5,
+          "text": "Загрузка быстрая"
+        },
+        {
+          "rating": 1,
+          "text": "Ошибка оплаты"
+        },
+        {
+          "rating": 2,
+          "text": "Ошибка при оплате"
+        },
+        {
+          "rating": 4,
+          "text": "Удобный поиск"
+        }
+      ]
+    },
+    "fields": [
+      "rating",
+      "count",
+      "share"
+    ]
+  },
+  "hashtags": {
+    "method": "POST",
+    "platform": "Частота тегов",
+    "title": "Частота хештегов",
+    "description": "Сколько раз встречается тег и в какой доле публикаций. Повторы внутри одного поста учитываются отдельно.",
+    "label": "Одна публикация на строку",
+    "sample": {
+      "items": [
+        "#Дизайн #css #дизайн",
+        "#Дизайн и #интерфейсы",
+        "Верстка #CSS"
+      ]
+    },
+    "fields": [
+      "text",
+      "count",
+      "occurrences",
+      "share"
+    ]
+  },
+  "growth": {
+    "method": "POST",
+    "platform": "Сравнение",
+    "title": "Рост тем",
+    "description": "Сравните доли публикаций с одинаковыми словами и тегами. Разница в процентных пунктах. Один пост учитывается один раз для каждого слова.",
+    "label": "Текущая выборка",
+    "sample": {
+      "previous": [
+        "#Дизайн и #видео",
+        "#Код",
+        "#Код"
+      ],
+      "items": [
+        "#Дизайн и #видео",
+        "#Дизайн #Код",
+        "#Музыка"
+      ]
+    },
+    "fields": [
+      "text",
+      "previous",
+      "current",
+      "beforeShare",
+      "share",
+      "delta",
+      "new"
+    ]
+  },
+  "adstats": {
+    "method": "POST",
+    "platform": "Сводка рекламы",
+    "title": "Рекламодатели и форматы",
+    "description": "Частота рекламодателей, форматов, призывов и статусов в выборке. Доли считаются от общего числа объявлений.",
+    "label": "Рекламодатель | формат | призыв | статус | текст",
+    "sample": {
+      "items": [
+        {
+          "advertiser": "Студия",
+          "format": "video",
+          "cta": "Подробнее",
+          "status": "active",
+          "text": "Курс по дизайну"
+        },
+        {
+          "advertiser": "Студия",
+          "format": "image",
+          "cta": "Смотреть",
+          "status": "active",
+          "text": "Разбор сайта"
+        },
+        {
+          "advertiser": "Школа",
+          "format": "video",
+          "cta": "Подробнее",
+          "status": "inactive",
+          "text": "Занятия онлайн"
+        }
+      ]
+    },
+    "fields": [
+      "group",
+      "text",
+      "count",
+      "share"
+    ]
+  },
+  "playsearch": {
+    "method": "GET",
+    "platform": "Google Play",
+    "title": "Найти приложение",
+    "description": "Поиск по названию в магазине Google Play. Нажмите «Отзывы» рядом с нужным приложением.",
+    "label": "Название приложения",
+    "sample": "Telegram",
+    "fields": [
+      "text",
+      "appId",
+      "author",
+      "url"
+    ],
+    "country": [
+      "RU",
+      "US",
+      "DE",
+      "GB",
+      "KZ"
+    ]
+  },
+  "applesearch": {
+    "method": "GET",
+    "platform": "App Store",
+    "title": "Найти приложение",
+    "description": "Поиск по названию в App Store. Откройте отзывы напрямую из результатов.",
+    "label": "Название приложения",
+    "sample": "Telegram",
+    "fields": [
+      "text",
+      "appId",
+      "author",
+      "url"
+    ],
+    "country": [
+      "RU",
+      "US",
+      "DE",
+      "GB",
+      "KZ"
+    ]
+  }
+}

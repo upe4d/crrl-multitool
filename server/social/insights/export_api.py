@@ -1,0 +1,163 @@
+"""Формирует OpenAPI и коллекцию Postman из того же каталога, который читает интерфейс."""
+from pathlib import Path
+import json
+from urllib.parse import urlencode
+
+ROOT = Path(__file__).resolve().parents[3] / "api/v1/social"
+BASE = "https://tools.crrl.ru"
+PATH = "/api/v1/social/"
+CATALOG = json.loads((ROOT / "catalog.json").read_text("utf-8"))
+GET = {k:v for k,v in CATALOG.items() if v["method"]=="GET"}
+POST = {k:v for k,v in CATALOG.items() if v["method"]=="POST"}
+
+
+def write(name, data):
+    (ROOT / name).write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n",encoding="utf-8",newline="\n")
+
+
+def ref(name):
+    return {"$ref":"#/components/schemas/"+name}
+
+
+def obj(fields, *required):
+    result = {"type":"object","properties":fields}
+    if required:
+        result["required"] = list(required)
+    return result
+
+
+def array(spec):
+    return {"type":"array","items":spec}
+
+
+def field(name, tool):
+    if name=="images":
+        return array({"type":"string","format":"uri"})
+    kind = "string"
+    if name in "rank views_count posts accounts likes replies reposts videos followers avgViews avgLikes avgComments avgShares daily streams streamChange weekStreams countries stars movement previous current depth rating helpful count occurrences id".split():
+        kind = "integer"
+    if name in "score share beforeShare delta hours seconds".split():
+        kind = "number"
+    if name in "answered views_approximate question duplicate new".split():
+        kind = "boolean"
+    if name=="views" and tool!="telegram":
+        kind = "integer"
+    if name=="votes" and tool=="hn":
+        kind = "integer"
+    if name=="seconds" and tool!="subtitles":
+        return {"description":"Длительность в секундах, пустая строка при отсутствии данных."}
+    if (name=="replies" and tool=="comments") or (name=="views" and tool=="channel"):
+        return {"description":"Значение от источника. Возможна числовая строка."}
+    if tool=="ttcreators" and (name.startswith("avg") or name=="followers") or tool=="ttsounds" and name=="videos":
+        kind = "string"
+    if tool=="redditlinks" and name=="date":
+        kind = "string"
+    return {"type":kind,"nullable":True}
+
+
+def envelope(tool, meta):
+    fields = {k:field(k,tool) for k in meta["fields"]}
+    props = {"tool":{"type":"string","enum":[tool]},"q":{"type":"string","nullable":True},
+             "fetchedAt":{"type":"string","format":"date-time"},"items":array(obj(fields)),
+             "source":{"type":"string","format":"uri"}}
+    if tool in POST:
+        props["summary"]={"type":"object","additionalProperties":{"type":"number"}}
+        for name in ("topics","negativeTopics"):
+            props[name]=array(obj({"text":{"type":"string"},"count":{"type":"integer"}}))
+    if "country" in meta:
+        props["country"]={"type":"string","enum":meta["country"]}
+    if tool=="telegram":
+        props.update({k:{"type":"integer","nullable":True} for k in ("before_id","next_before_id")})
+    return {"description":meta["description"],**obj(props,"tool","q","fetchedAt","items")}
+
+
+def request_schema(tool):
+    text = {"type":"string","maxLength":4000}
+    row = {"oneOf":[text,obj({"text":text},"text")]}
+    if tool=="reviewstats":
+        row = obj({"rating":{"type":"integer","minimum":1,"maximum":5},"text":text},"rating")
+    if tool=="adstats":
+        row = obj({"text":text,**{k:{"type":"string","maxLength":256} for k in ("advertiser","cta","status","format")}})
+        row["anyOf"] = [{"required":[k]} for k in ("advertiser","cta","status","format")]
+    rows = {**array(row),"minItems":1,"maxItems":500}
+    fields = {"items":rows}
+    if tool=="growth":
+        fields["previous"] = rows
+    return {"title":tool,**obj(fields,*fields)}
+
+
+def parameter(name, desc, schema, required=False, **kw):
+    return {"in":"query","name":name,"required":required,"description":desc,"schema":schema,**kw}
+
+
+def operation(post):
+    group = POST if post else GET
+    params = [parameter("tool","Метод. Без параметров GET возвращает список методов.",
+                        {"type":"string","enum":list(group)},post)]
+    if not post:
+        params += [
+            parameter("q","Идентификатор, ключевые слова, страна, период или all. Формат зависит от tool, см. catalog.json.",
+                      {"type":"string"},examples={k:{"summary":k,"value":m["sample"]} for k,m in group.items()}),
+            parameter("country","Только отзывы и реклама. По умолчанию RU для отзывов и US для рекламы.",
+                      {"type":"string","enum":["RU","US","DE","GB","FR","KZ"]}),
+            parameter("before_id","Telegram. Только посты старше заданного ID.",
+                      {"type":"integer","minimum":1,"maximum":2147483647})]
+    result = [ref("Result_"+k) for k in group]
+    if not post:
+        result.append(ref("Directory"))
+    responses={"200":{"description":"Результат или справочник методов.",
+                      "content":{"application/json":{"schema":{"oneOf":result}}}}}
+    for code,desc in {400:"Параметры или JSON",405:"HTTP-метод",413:"Запрос больше 512 КиБ",
+                      415:"Ожидается application/json",422:"Формат записей",429:"Лимит, см. Retry-After",
+                      502:"Ошибка источника",503:"Обработчики заняты",504:"Таймаут"}.items():
+        responses[str(code)]={"description":desc,"content":{"application/json":{"schema":ref("Error")}}}
+    responses["429"]["headers"]={"Retry-After":{"schema":{"type":"integer"},"description":"Секунды до повторного запроса."}}
+    op={"summary":"Анализ записей" if post else "Открытые данные",
+        "operationId":"analyzeSocial" if post else "fetchSocial","parameters":params,"responses":responses,
+        "description":"\n\n".join("**"+k+"** · "+v["platform"]+" · "+v["title"]+
+                                  (". q = "+", ".join(v["choices"]) if "choices" in v else "") for k,v in group.items())}
+    if post:
+        op["requestBody"]={"required":True,"content":{"application/json":{
+            "schema":{"anyOf":[request_schema(k) for k in group]},
+            "examples":{k:{"summary":k,"value":m["sample"]} for k,m in group.items()}}}}
+    return op
+
+
+def spec():
+    schemas = {"Error":obj({"error":{"type":"string"}},"error"),
+               "Directory":obj({"tools":array({"type":"string"}),"postTools":array({"type":"string"}),
+                                "total":{"type":"integer"},"docs":{"type":"string"}}, "tools","postTools")}
+    schemas.update({"Result_"+k:envelope(k,m) for k,m in CATALOG.items()})
+    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.1.0",
+            "description":"Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous. Подробные примеры в catalog.json."},
+            "servers":[{"url":BASE}],"externalDocs":{"url":BASE+"/social/#api"},
+            "paths":{PATH:{"get":operation(False),"post":operation(True)}},"components":{"schemas":schemas}}
+
+
+def collection():
+    folders = {}
+    for key,m in CATALOG.items():
+        params = {"tool":key}
+        if key in GET:
+            params["q"] = m["sample"]
+            if "country" in m:
+                params["country"] = m["country"][0]
+        request = {"method":m["method"],"description":m["description"],"header":[],
+                   "url":{"raw":"{{baseUrl}}"+PATH+"?"+urlencode(params),"host":["{{baseUrl}}"],
+                          "path":["api","v1","social",""],"query":[{"key":k,"value":v} for k,v in params.items()]}}
+        if key in POST:
+            request["header"].append({"key":"Content-Type","value":"application/json"})
+            request["body"]={"mode":"raw","raw":json.dumps(m["sample"],ensure_ascii=False,indent=2),
+                             "options":{"raw":{"language":"json"}}}
+        folders.setdefault(m["platform"] if key in GET else "Анализ",[]).append(
+            {"name":m["title"]+" · "+key,"request":request})
+    return {"info":{"name":"Мультитул · Соцсети",
+                    "schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                    "description":"Выберите запрос в папке. Лимит сервиса 30 запросов в минуту."},
+            "variable":[{"key":"baseUrl","value":BASE,"type":"string"}],
+            "item":[{"name":k,"item":v} for k,v in folders.items()]}
+
+
+if __name__=="__main__":
+    write("openapi.json",spec())
+    write("social.postman_collection.json",collection())

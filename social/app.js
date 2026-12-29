@@ -1,135 +1,305 @@
-'use strict';
-const $=q=>document.querySelector(q);
-const tabs=[
- ['Telegram','#82cfff','telegram'],['YouTube','#ff908a','channel','comments','subtitles'],
- ['TikTok','#6de9df','tiktok','ttprofile','ttfeed'],['Bluesky','#9caeff','bluesky'],['Mastodon','#c9a4ff','trends'],['Instagram','#ffafd3','instagram'],['Reddit','#ffac8c','reddit','redditlinks'],
- ['Pinterest','#ff8aa0','pinterest'],['Vimeo','#83dda4','vimeo'],['Dailymotion','#ffda7c','dailymotion'],['Hacker News','#fcb68a','hn'],['Импорт CSV','#c1ccba','file']
-];
-const methods={
- "instagram":["Публикация и Reels","Подпись и видимые реакции открытой публикации","Ссылка Instagram или код поста","CUbHfhpswxt"],"reddit":["Карточка поста","Заголовок и автор по ссылке Reddit","Ссылка на публикацию","Python/comments/62q2sm"],"redditlinks":["Обсуждения","Ссылки на посты из архива Hacker News по дате размещения на HN","Название сообщества","programming"],"ttprofile":["Профиль","Подписчики, видео и лайки","Имя или ссылка на профиль","tiktok"],"ttfeed":["Рекомендации","Видео из открытой ленты с датой публикации. Возможны старые записи.","","all"],"pinterest":["Пины","Последние пины публичного профиля из RSS","Имя или ссылка на профиль","pinterest"],"vimeo":["Карточка видео","Автор, название и длительность","Ссылка или ID видео","76979871"],"dailymotion":["Карточка видео","Название и автор ролика","Ссылка или ID видео","x84sh87"],"hn":["Популярное","Заголовки, оценки и число комментариев","","all"],
+import {$,el,button,sections,tones,choiceNames,options,normalize,payload,validate,toLines} from './model.js?v=29d';
+import {build,preview,lookup,docs,reference} from './requests.js?v=29d';
+import {show} from './results.js?v=29d';
 
- telegram:['Лента канала','Последние открытые посты, даты и просмотры','Имя канала или ссылка','telegram'],
- channel:['Видео канала','Свежие ролики и просмотры','ID канала YouTube или ссылка /channel/','UC_x5XG1OV2P6uZZ5FSM9Ttw'],
- comments:['Комментарии','До 50 комментариев с оценками и ответами','Ссылка или ID видео','jNQXAC9IVRw'],
- subtitles:['Субтитры','До 5 000 фрагментов с таймкодами. Приоритет у русского языка','Ссылка или ID видео','M7lc1UVf-VE'],
- tiktok:['Плеер для сайта','Предпросмотр и код вставки по ссылке на ролик','Полная ссылка TikTok с /video/','@scout2015/video/6718335390845095173'],
- bluesky:['Публикации','Посты автора, лайки, ответы и репосты','Имя профиля или ссылка','bsky.app'],
- trends:['Популярные теги','Количество публикаций за 7 дней на mastodon.social','','all'],
- file:['Анализ выгрузки','Поиск упоминаний и частые хештеги в ваших CSV']
-};
-const labels={id:'ID',images:'Изображения',views_count:'Просмотры',activity:'Реакции',comments:'Комментарии',followers:'Подписчики',videos:'Видео',text:'Текст',author:'Автор',views:'Просмотры',date:'Дата',url:'Источник',likes:'Лайки',replies:'Ответы',reposts:'Репосты',votes:'Оценки',seconds:'Секунды',language:'Язык',posts:'Посты'};
-const el=(tag,parent,text='')=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n};
-let tool,rows=[],filtered=[],controller,revision=0;
-const endpoint=(t,q)=>location.origin+'/api/v1/social/?'+new URLSearchParams({tool:t,q});
-const statusBox=$('#status'),input=$('#q'),search=$('[type=search]');
-function select(t){
- revision++;controller?.abort();$('#submit').disabled=false;
- tool=t;const tab=tabs.find(x=>x.includes(t));
- $('main').style.setProperty('--tone',tab[1]);
- $('nav').replaceChildren();$('#tools').replaceChildren();
- for(const x of tabs){
-  const button=el('button',$('nav'),x[0]);button.style.setProperty('--tone',x[1]);
-  button.setAttribute('aria-pressed',String(tab===x));button.onclick=()=>go(x[2]);
- }
- for(const key of tab.slice(2)){
-  const b=el('button',$('#tools'));el('b',b,methods[key][0]);el('small',b,methods[key][1]);
-  b.setAttribute('aria-pressed',String(t===key));b.onclick=()=>go(key);
- }
- $('form').hidden=t==='file';$('#importer').hidden=t!=='file';$('#file').value='';
- $('#player').replaceChildren();$('#results').hidden=true;rows=[];filtered=[];statusBox.textContent='';input.value='';search.value='';
- input.disabled=!methods[t][2];input.hidden=input.disabled;
- $('#label').textContent=methods[t][2]||'';input.placeholder=(t==='tiktok'?'https://www.tiktok.com/':'')+(methods[t][3]||'');
+const form=$('#request'),info=$('#status'),search=$('#find'),choices=$('#matches');
+const inputs=['q','option','cursor','country','lines','past'];
+let catalog,tools,tool,section,source,meta,abort,backup;
+let lastRetry=null;
+const remember=new Map();
+
+function setStatus(message='',fail=false,action=null){
+  info.textContent=message;
+  info.className=fail?'error':'';
+  $('#retry').hidden=!action;
+  lastRetry=action;
 }
-function go(t){history.replaceState(null,'','#'+t);select(t)}
-function load(){const key=location.hash.slice(1);if(key==='api'){$('#api').open=true;if(!tool)select('telegram');$('#api').scrollIntoView()}else select(Object.hasOwn(methods,key)?key:'telegram')}
-window.addEventListener('hashchange',load);
-// Нормализуем ссылку до идентификатора. Сервер не принимает произвольные адреса.
-$('form').onsubmit=async e=>{
- e.preventDefault();let q=input.value.trim();
- if(input.disabled)q='all';
- else if(tool==='instagram')q=q.match(/\/(?:p|reels?|tv)\/([\w-]+)/)?.[1]||q;
- else if(tool==='reddit')q=q.match(/(?:^|\/r\/)(\w+\/comments\/[a-z0-9]+)/i)?.[1]||q;
- else if(tool==='redditlinks')q=q.replace(/^.*?r\//,'').split('/')[0];
- else if(tool==='pinterest')q=q.replace(/^https:\/\/[^/]+\//,'').split('/')[0];
- else if(tool==='vimeo')q=q.match(/\/(\d{5,14})(?:[/?]|$)/)?.[1]||q;
- else if(tool==='dailymotion')q=q.match(/\/video\/([a-z0-9]+)/i)?.[1]||q;
- else if(tool==='ttprofile')q=q.split('@').pop().split(/[/?]/)[0];
- else if(tool==='telegram')q=q.replace(/^(?:https?:\/\/)?t\.me\/(?:s\/)?|^@/i,'').split(/[/?]/)[0];
- else if(tool==='bluesky')q=q.replace(/^https:\/\/bsky\.app\/profile\/|^@/i,'').split(/[/?]/)[0];
- else if(tool==='tiktok')q=q.replace(/^https:\/\/(?:www\.)?tiktok\.com\//,'').split('?')[0];
- else q=q.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/channel\/|\/embed\/)([\w-]+)/)?.[1]||q;
- await request(q);
-};
-let next=null,channel='';
-$('#more').onclick=()=>request(channel,next);
-async function request(q,before=null){
- const rev=revision;controller=new AbortController();$('#submit').disabled=true;$('#more').disabled=true;if(!before)$('#results').hidden=true;
- statusBox.textContent='Получаем данные…';
- try{
-  const res=await fetch(endpoint(tool,q)+(before?'&before_id='+before:''),{signal:controller.signal});
-  const data=await res.json();if(rev!==revision)return;
-  if(!res.ok){statusBox.textContent=data.error;return}
+function busy(value){
+  $('#submit').disabled=value;
+  $('#cancel').hidden=!value;
+  $('#history').disabled=value;
+  form.setAttribute('aria-busy',String(value));
+  for(const id of inputs)$('#'+id).disabled=value||$('#'+id).parentElement.hidden;
+  $('#restore').disabled=value;
+}
+function stop(){
+  abort?.abort();
+  abort=null;
+  busy(false);
+}
+function getSection(key,preferred){
+  const valid=sections.filter(s=>s.keys.includes(key));
+  return valid.find(s=>s.key===preferred)||valid[0];
+}
+function nav(){
+  const color=tones[source]||section.color;
+  $('main').style.setProperty('--tone',color);
+  $('#sections').replaceChildren();
+  for(const part of sections){
+    const btn=button($('#sections'),'',()=>go(remember.get(part.key)||part.keys[0],part.key),part===section);
+    btn.style.setProperty('--accent',part.color);
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
+    const path=document.createElementNS(icon.namespaceURI,'path');path.setAttribute('d',part.icon);
+    icon.append(path);btn.append(icon);
+    el('span',btn,part.title);
+  }
+  $('#sources').replaceChildren();
+  const platforms=new Set(section.keys.map(k=>tools[k].platform));
+  $('#sources').hidden=platforms.size===1;
+  for(const label of platforms){
+    const btn=button($('#sources'),label,()=>go(section.keys.find(k=>tools[k].platform===label),section.key),label===source);
+    btn.style.setProperty('--accent',tones[label]||section.color);
+  }
+  $('#tools').replaceChildren();
+  const group=section.keys.filter(k=>tools[k].platform===source);
+  if(group.length>1){
+    for(const k of group)button($('#tools'),tools[k].title,()=>go(k,section.key),k===tool);
+  }
+  $('#selected').textContent=group.length>1?source:meta.title;
+  $('#description').textContent=meta.description;
+  $('#reference').hidden=section.key!=='charts';
+  if($('#reference').hidden)$('#reference').open=false;
+}
+function select(key,preferred){
+  stop();
+  tool=key;meta=tools[tool];source=meta.platform;section=getSection(key,preferred);
+  remember.set(section.key,tool);
+  document.title=meta.title+' · Соцсети · Мультитул';
+  setStatus();
+  nav();
+  const local=tool==='file',post=meta.method==='POST';
+  $('#importer').hidden=!local;
+  $('#file').value='';
+  form.hidden=$('#sample').hidden=local;
+  $('.work').classList.toggle('local',local);
+  $('#results').hidden=true;
+  $('#restore').hidden=true;
+  $('#results table').replaceChildren();
   $('#player').replaceChildren();
-  if(tool==='tiktok'){
-   const preview=el('button',$('#player'),'Показать плеер TikTok');
-   preview.onclick=()=>{
-    preview.remove();
-    const frame=el('iframe',$('#player'));
-    frame.src='https://www.tiktok.com/player/v1/'+q.split('/').pop()+'?autoplay=0';
-    frame.title='TikTok';frame.width=325;frame.height=578;frame.style.maxWidth='100%';
-   };
-   const copy=el('button',$('#player'),'Копировать HTML');
-   copy.onclick=async()=>{try{await navigator.clipboard.writeText(data.items[0].text);copy.textContent='Готово'}catch{copy.textContent='Выделите код в таблице'}};
+  $('#description').hidden=local;
+  $('#qWrap').hidden=local||!meta.label||post||Boolean(meta.choices);
+  $('#label').textContent=meta.label||'';
+  $('#q').value='';
+  $('#q').placeholder=local||post?'':tool==='tiktok'?'https://www.tiktok.com/'+meta.sample:meta.sample;
+  $('#optionWrap').hidden=!meta.choices;
+  $('#optionName').textContent=meta.label||'';
+  options($('#option'),meta.choices);
+  $('#countryWrap').hidden=!meta.country;
+  options($('#country'),meta.country);
+  $('#cursorWrap').hidden=tool!=='telegram';
+  $('#cursor').value='';
+  $('#texts').hidden=$('#privacy').hidden=!post;
+  $('#beforeWrap').hidden=tool!=='growth';
+  $('#linesLabel').textContent=meta.label||'';
+  $('#lines').value=$('#past').value='';
+  $('#lines').required=post;
+  $('#past').required=tool==='growth';
+  $('#lines').placeholder=post?toLines(tool,meta.sample.items):'';
+  $('#example').hidden=$('#qWrap').hidden&&!post;
+  $('#submit').textContent=post?'Анализировать':section.key==='charts'?'Показать':section.key==='ads'?'Найти':'Получить';
+  busy(false);
+  if(!local)sample(true);
+}
+function go(key,preferred,fill=false){
+  if(tool===key&&section?.key===preferred&&!fill)return;
+  history.pushState({section:preferred},'','#'+key);
+  backup=null;
+  select(key,preferred);
+  if(fill)example();
+}
+function load(){
+  const key=location.hash.slice(1);
+  if(key==='api'){
+    if(!tool)select('telegram');
+    $('#api').open=true;$('#api').scrollIntoView();
+    return;
   }
-  next=data.next_before_id;channel=q;
-  if(before){const seen=new Set(rows.map(r=>r.id));rows.push(...data.items.filter(r=>!seen.has(r.id)))}
-  else{rows=data.items;search.value=''}
-  statusBox.textContent='Получено '+new Date(data.fetchedAt).toLocaleString('ru');render();
- }catch{if(rev===revision)statusBox.textContent='Не удалось связаться с сервисом. Повторите запрос.'}
- finally{if(rev===revision){$('#submit').disabled=false;$('#more').disabled=false}}
-};
-$('#file').onchange=async e=>{
- const f=e.target.files[0],rev=++revision;$('#results').hidden=true;
- if(!f||f.size>5242880){statusBox.textContent='Выберите CSV до 5 МБ.';return}
- const parsed=Papa.parse(await f.text(),{header:true,skipEmptyLines:'greedy',preview:10001});
- if(rev!==revision)return;
- if(!parsed.data.length||parsed.data.length>10000||parsed.meta.fields.length>60||parsed.errors.some(e=>e.type==='FieldMismatch')){statusBox.textContent='Проверьте CSV. Лимит — 10 000 строк и 60 столбцов.';return}
- rows=parsed.data;statusBox.textContent=f.name;search.value='';render();
-};
-function render(){
- $('#results').hidden=false;
- const query=search.value.toLowerCase().trim();
- filtered=rows.filter(r=>Object.values(r).some(x=>String(x).toLowerCase().includes(query)));
- const tags=new Map();
- for(const r of filtered)for(const tag of String(r.text||r.caption||r['Текст']||r['Описание']||'').toLowerCase().match(/#[\p{L}\d_]+/gu)||[])tags.set(tag,(tags.get(tag)||0)+1);
- const top=[...tags].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>k+' × '+n).join(' · ');
- $('#stats').textContent='Найдено '+filtered.length+' из '+rows.length+(filtered.length>100&&tool!=='telegram'?' · В таблице первые 100, в файле все найденные':'')+(top?' · '+top:'');
- const table=$('table');table.replaceChildren();const head=el('tr',el('thead',table)),body=el('tbody',table);
- $('#more').hidden=tool!=='telegram'||!next;
- const keys=tool==='telegram'?['id','text','date','views_count','images','url']:Object.keys(rows[0]||{});for(const k of keys)el('th',head,Object.hasOwn(labels,k)?labels[k]:k);
- for(const r of filtered.slice(0,tool==='telegram'?filtered.length:100)){
-  const tr=el('tr',body);for(const k of keys){
-   const td=el('td',tr);
-   if(tool==='telegram'&&k==='images'){
-    for(const [i,url] of r.images.entries()){
-     const link=el('a',td,'Фото '+(i+1)+' ');link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+  backup=null;
+  select(Object.hasOwn(tools,key)?key:'telegram',history.state?.section);
+}
+function example(){
+  if(meta.method==='POST'){
+    $('#lines').value=toLines(tool,meta.sample.items);
+    $('#past').value=tool==='growth'?toLines(tool,meta.sample.previous):'';
+  }else if(meta.choices)$('#option').value=meta.sample;
+  else if(meta.label)$('#q').value=meta.sample;
+  if(meta.country)$('#country').value=meta.country[0];
+  $('#cursor').value='';
+  sample();
+}
+function current(){
+  if(meta.method==='POST')return {body:payload(tool,$('#lines').value,$('#past').value)};
+  return {q:meta.choices?$('#option').value:meta.label?normalize(tool,$('#q').value):'all',
+    country:$('#country').value,before:$('#cursor').value};
+}
+function sample(reset=false){
+  if(tool==='file')return;
+  const fields=current();
+  const useExample=meta.method==='POST'?!fields.body.items.length&&!fields.body.previous?.length:!fields.q;
+  preview(tool,meta,build(tool,meta,useExample&&fields.body?{}:fields),useExample,reset);
+}
+function display(data,state){
+  show(data,{convert,history:earlier,review:(id,region)=>{
+    go(tool==='playsearch'?'playreviews':'applereviews');
+    $('#q').value=id;
+    if(meta.country.includes(region))$('#country').value=region;
+    sample();
+    form.requestSubmit();
+    $('.work').scrollIntoView({block:'start'});
+  }},state);
+}
+function convert(key,items,data,state){
+  const text=toLines(key,items);
+  const fields=Object.fromEntries(inputs.map(id=>[id,$('#'+id).value]));
+  const origin={tool,section:section.key,data,state,fields};
+  go(key);
+  backup=origin;
+  $('#restore').hidden=false;
+  if(key==='growth')$('#past').value=text;
+  else $('#lines').value=text;
+  sample();
+  if(items.length>500)setStatus('В выборке '+items.length+' строк. Для одного запроса оставьте до 500 или вернитесь к фильтру.',true);
+  else if(key==='growth')setStatus('Выдача подставлена в предыдущую выборку. Добавьте тексты для сравнения.');
+  $('.work').scrollIntoView({block:'start'});
+  $('#lines').focus({preventScroll:true});
+}
+function restore(){
+  if(!backup)return;
+  const prev=backup;
+  go(prev.tool,prev.section);
+  for(const id of inputs)$('#'+id).value=prev.fields[id];
+  sample();
+  display(prev.data,prev.state);
+}
+function earlier(data,state){
+  if(!data.next_before_id)return;
+  request({q:data.q,before:data.next_before_id},data,state);
+}
+async function request(fields,data=null,state=null){
+  if(abort)return;
+  if(fields.body){
+    try{validate(fields.body)}catch(error){setStatus(error.message,true);return}
+  }else if(!fields.q){
+    setStatus('Проверьте ссылку или идентификатор.',true);return;
+  }
+  const task=new AbortController();
+  abort=task;
+  const timeout=setTimeout(()=>task.abort(),26000);
+  const {url,body}=build(tool,meta,fields);
+  busy(true);
+  if(!data)$('#results').hidden=true;
+  setStatus(body?'Анализируем выборку…':'Получаем данные…');
+  const retry=()=>data?earlier(data,state):form.requestSubmit();
+  try{
+    const response=await fetch(url,{signal:task.signal,
+      ...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'}:{})});
+    const result=await response.json();
+    if(abort!==task)return;
+    if(!response.ok){
+      const seconds=response.headers.get('Retry-After');
+      const message=response.status===429&&seconds?'Лимит запросов. Повторите через '+seconds+' с.':result.error;
+      setStatus(message||'Источник временно недоступен.',true,response.status>=500||response.status===429?retry:null);
+      return;
     }
-   }else if(tool==='telegram'&&k==='views_count')td.textContent=(r.views_approximate?'≈ ':'')+(r.views_count??'');
-   else if(k==='url'&&/^https:\/\//.test(r[k])){const a=el('a',td,'Открыть ↗');a.href=r[k];a.target='_blank';a.rel='noopener noreferrer'}
-   else{td.textContent=r[k]??'';if(k==='text')td.className='long'}
+    if(!Array.isArray(result.items))throw Error('response');
+    if(data){
+      const ids=new Set(data.items.map(r=>r.id));
+      result.items=[...data.items,...result.items.filter(r=>!ids.has(r.id))];
+      state.limit=Math.max(state.limit,result.items.length);
+    }
+    info.textContent='';
+    display(result,state);
+    setStatus(result.items.length?'':'Для этого запроса нет записей.');
+  }catch(error){
+    if(abort===task)setStatus(task.signal.aborted?'Сервис не ответил за 26 секунд.':'Не удалось получить ответ сервиса.',true,retry);
+  }finally{
+    clearTimeout(timeout);
+    if(abort===task){abort=null;busy(false)}
   }
- }
- $('#csv').disabled=$('#json').disabled=!filtered.length;
 }
-search.oninput=render;
-function save(csv){
- const content=csv?'\ufeff'+Papa.unparse(filtered,{delimiter:';',escapeFormulae:true}):JSON.stringify(filtered,null,2);
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:csv?'text/csv':'application/json'}));a.download=tool+(csv?'.csv':'.json');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+
+// Поиск находит метод по задаче, площадке, описанию или его короткому имени.
+function finder(){
+  function draw(){
+    choices.replaceChildren();
+    choices.hidden=!search.value.trim();
+    if(choices.hidden)return;
+    const matches=lookup(tools,search.value);
+    for(const [key,item] of matches){
+      const b=button(choices,'',()=>{
+        choices.hidden=true;
+        search.value='';
+        go(key);
+        const focus=$('#qWrap').hidden?(meta.method==='POST'?$('#lines'):tool==='file'?$('#file'):$('#submit')):$('#q');
+        focus.focus({preventScroll:true});
+      });
+      el('strong',b,item.title);
+      el('small',b,item.platform+' · '+key);
+    }
+    if(!matches.length)el('p',choices,'Инструмент не найден. Попробуйте название площадки.');
+  }
+  search.oninput=search.onfocus=draw;
+  $('.finder').onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget))choices.hidden=true};
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.matches('input,textarea,select')){
+      e.preventDefault();search.focus();
+    }else if(!choices.hidden){
+      if(e.key==='Escape'){search.value='';search.focus();choices.hidden=true}
+      if(e.key==='Enter'&&e.target===search){e.preventDefault();choices.querySelector('button')?.click()}
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        e.preventDefault();
+        const all=[search,...choices.querySelectorAll('button')];
+        all[(all.indexOf(e.target)+(e.key==='ArrowDown'?1:-1)+all.length)%all.length]?.focus();
+      }
+    }
+  });
 }
-$('#csv').onclick=()=>save(true);$('#json').onclick=()=>save(false);
-for(const [key,[title,,hint,q]] of Object.entries(methods)){
- if(!q)continue;
- const row=el('div',$('#methods')),url=endpoint(key,q);el('a',row,key).href=url;el('code',row,url);
- const b=el('button',row,'Копировать');b.onclick=async()=>{try{await navigator.clipboard.writeText(url);b.textContent='Готово'}catch{b.textContent='Выделите ссылку'}};
+async function importFile(){
+  const file=$('#file').files[0];
+  $('#results').hidden=true;
+  if(!file||file.size>5242880){setStatus('Выберите CSV до 5 МБ.',true);return}
+  try{
+    const text=await file.text();
+    if(tool!=='file'||file!==$('#file').files[0])return;
+    const parsed=Papa.parse(text,{header:true,skipEmptyLines:'greedy',preview:10001});
+    if(!parsed.data.length||parsed.data.length>10000||parsed.meta.fields.length>60||
+       parsed.errors.some(e=>['FieldMismatch','Quotes'].includes(e.type))){
+      setStatus('Проверьте CSV. Максимум 10 000 строк и 60 столбцов с заголовками.',true);
+      return;
+    }
+    setStatus();
+    display({tool:'file',fileName:file.name,items:parsed.data});
+  }catch{setStatus('Не удалось прочитать CSV. Проверьте кодировку и разделители.',true)}
 }
-load();
+
+async function start(){
+  const response=await fetch('/api/v1/social/catalog.json?v=29d');
+  if(!response.ok)throw Error('catalog');
+  catalog=await response.json();
+  tools={...catalog,file:{platform:'CSV',title:'Импорт CSV',description:''}};
+  if(sections.some(part=>part.keys.some(k=>!tools[k])))throw Error('config');
+  finder();
+  $('#toggleCode').onclick=e=>{
+    const expanded=$('#sample').classList.toggle('expanded');
+    e.currentTarget.setAttribute('aria-expanded',String(expanded));
+    e.currentTarget.textContent=expanded?'Свернуть':'Код API';
+  };
+  docs(catalog,go);
+  reference();
+  form.addEventListener('input',()=>sample());
+  form.onsubmit=e=>{e.preventDefault();request(current())};
+  $('#file').onchange=importFile;
+  $('#example').onclick=example;
+  $('#retry').onclick=()=>lastRetry?.();
+  $('#cancel').onclick=()=>{stop();setStatus('Запрос отменён.')};
+  $('#restore').onclick=restore;
+  $('#workspace').hidden=false;
+  window.addEventListener('hashchange',load);
+  $('.api-link').onclick=()=>{$('#api').open=true};
+  load();
+}
+start().catch(()=>{
+  $('#fatal').textContent='Не удалось открыть список инструментов. ';
+  button($('#fatal'),'Обновить',()=>location.reload());
+});

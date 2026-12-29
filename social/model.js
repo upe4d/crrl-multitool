@@ -1,0 +1,125 @@
+// Список задач и раскладка интерфейса. Названия методов и примеры приходят из общего каталога API.
+export const $=s=>document.querySelector(s);
+export function el(tag,parent,text='',cls=''){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  if(cls) node.className=cls;
+  parent.append(node);
+  return node;
+}
+export function button(parent,text,handler,active){
+  const node=el('button',parent,text);
+  node.type='button';
+  if(active!==undefined) node.setAttribute('aria-pressed',String(active));
+  node.onclick=handler;
+  return node;
+}
+export function link(parent,text,url){
+  if(typeof url!=='string'||!/^https:\/\/[^/?#\s]+/i.test(url)) return;
+  try { new URL(url) } catch { return }
+  const node=el('a',parent,text);
+  node.href=url;
+  node.rel='noopener noreferrer';
+  node.target='_blank';
+  return node;
+}
+const timers=new WeakMap();
+export async function clipboard(btn,value){
+  const label=btn.dataset.original||btn.textContent;
+  btn.dataset.original=label;
+  clearTimeout(timers.get(btn));
+  try {
+    await navigator.clipboard.writeText(value);
+    btn.textContent='Готово';
+  }catch{
+    window.prompt('Скопируйте текст',value);
+  }
+  timers.set(btn,setTimeout(()=>{btn.textContent=label},1800));
+}
+export const sections=[
+  ['feeds','Площадки','#bcef85','M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v5H3z M14 15h7v5h-7z',
+    'telegram channel comments subtitles ttprofile ttfeed tiktok instagram reddit redditlinks bluesky trends pinterest vimeo dailymotion hn'],
+  ['charts','Тренды','#64dcbb','M2 18l7-7 4 4 8-10 M14 5h7v7',
+    'googletrends googlenews tttags ttsongs ttsounds ttcreators ytregional ytchart ytcountries xtrends reddittop bskytrends trends mastoposts mastolinks spotifychart wikitop gittrends producthunt apprank podcasts growth'],
+  ['talk','Комментарии','#94c4ff','M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2 M7 9h10 M7 13h6',
+    'comments bskyreplies hnsearch hncomments sentiment'],
+  ['reviews','Отзывы','#ffd07c','M12 2.8l2.8 5.9 6.6.9-4.8 4.7 1.2 6.5-5.8-3.1-5.8 3.1 1.2-6.5-4.8-4.7 6.6-.9Z',
+    'playsearch playreviews applesearch applereviews reviewstats'],
+  ['tags','Хештеги','#c2adff','M10 3 6 21M18 3l-4 18M4 9h17M3 15h17',
+    'hashtags taghistory tagfeed trends tttags growth'],
+  ['ads','Реклама','#ffa4bf','M3 8h6l11-5v17L9 15H3z M9 8v7 M5 15l2 6h4l-2-6',
+    'adsgoogle adslinkedin adstats'],
+  ['files','Импорт CSV','#9fcac3','M5 3h10l4 4v14H5z M14 3v6h5 M12 11v7 M9 15l3 3 3-3','file']
+].map(([key,title,color,icon,keys])=>({key,title,color,icon,keys:keys.split(' ')}));
+
+export const tones={'Telegram':'#89caff','Google':'#8bc2ff','Google Ads':'#ffce87','Google Play':'#63ddbf',
+  'YouTube':'#ff968d','TikTok':'#6de9df','Bluesky':'#94baff','Mastodon':'#bfa7ff','Instagram':'#ffa6d3',
+  'Reddit':'#ffad86','Pinterest':'#ff94a0','Vimeo':'#8ae2ff','Dailymotion':'#97beff','Hacker News':'#ffb380',
+  'X / Twitter':'#d6dbe1','GitHub':'#bdc9ff','Spotify':'#86e39a','Википедия':'#cbd7d1','Product Hunt':'#ffa284',
+  'Apple':'#e0c3ff','App Store':'#86caff','LinkedIn':'#97bfff'};
+export const choiceNames={RU:'Россия',US:'США',GB:'Великобритания',KZ:'Казахстан',DE:'Германия',FR:'Франция',ALL:'Весь мир',
+  daily:'Сегодня',weekly:'Неделя',monthly:'Месяц',ru:'Русский',en:'Английский',de:'Немецкий',fr:'Французский',es:'Испанский'};
+export function options(node,choices=[]){
+  node.replaceChildren();
+  for(const key of choices)el('option',node,choiceNames[key]||key).value=key;
+}
+export function normalize(tool,value){
+  const q=value.trim();
+  switch(tool){
+    case 'instagram':return q.match(/\/(?:p|reels?|tv)\/([\w-]+)/)?.[1]||q;
+    case 'reddit':return q.match(/(?:^|\/r\/)(\w+\/comments\/[a-z0-9]+)/i)?.[1]||q;
+    case 'redditlinks':return q.replace(/^.*?r\//,'').split('/')[0];
+    case 'pinterest':return q.replace(/^https:\/\/[^/]+\//,'').split('/')[0];
+    case 'vimeo':return q.match(/\/(\d{5,14})(?:[/?]|$)/)?.[1]||q;
+    case 'dailymotion':return q.match(/\/video\/([a-z0-9]+)/i)?.[1]||q;
+    case 'ttprofile':return q.split('@').pop().split(/[/?]/)[0];
+    case 'telegram':return q.replace(/^(?:https?:\/\/)?t\.me\/(?:s\/)?|^@/i,'').split(/[/?]/)[0];
+    case 'bluesky':return q.replace(/^https:\/\/bsky\.app\/profile\/|^@/i,'').split(/[/?]/)[0];
+    case 'bskyreplies':return q.replace(/^https:\/\/bsky\.app\/profile\//i,'').replace('/post/','/').split(/[?#]/)[0];
+    case 'tiktok':return q.replace(/^https:\/\/(?:www\.)?tiktok\.com\//,'').split('?')[0];
+    case 'channel':case 'comments':case 'subtitles':return q.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/channel\/|\/embed\/)([\w-]+)/)?.[1]||q;
+    case 'taghistory':case 'tagfeed':return q.replace(/^#/,'');
+    case 'playreviews':return q.match(/[?&]id=([\w.]+)/)?.[1]||q;
+    case 'applereviews':return q.match(/(?:^|\/)id(\d+)/)?.[1]||q;
+    case 'hncomments':return q.match(/[?&]id=(\d+)/)?.[1]||q;
+    default:return q;
+  }
+}
+export const toLines=(tool,items)=>items.map(row=>{
+  if(typeof row==='string')return row;
+  const text=(row.text||'').replace(/[\n\r]+/g,' ');
+  if(tool==='reviewstats')return String(row.rating??'')+' | '+text;
+  if(tool==='adstats')return [row.advertiser,row.format,row.cta,row.status,text].map(v=>String(v||'').replace(/[\r\n|]/g,' ')).join(' | ');
+  return text;
+}).join('\n');
+
+function readRows(tool,value){
+  const lines=value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  return lines.map(line=>{
+    if(tool==='reviewstats'){
+      const [rating,...rest]=line.split('|');
+      return {rating:Number(rating.trim()),text:rest.join('|').trim()};
+    }
+    if(tool==='adstats'){
+      const [advertiser,format='',cta='',status='',...rest]=line.split('|').map(x=>x.trim());
+      return {advertiser,format,cta,status,text:rest.join('|')};
+    }
+    return line;
+  });
+}
+export function payload(tool,value,before){
+  const body={items:readRows(tool,value)};
+  if(tool==='growth')body.previous=readRows(tool,before);
+  return body;
+}
+export function validate(body){
+  for(const rows of Object.values(body)){
+    if(!rows.length)throw Error('Заполните обе выборки.');
+    if(rows.length>500)throw Error('В выборке больше 500 записей. Сузьте выборку или разделите её на части.');
+    for(const [i,row] of rows.entries()){
+      if(typeof row==='object'&&'rating' in row&&(!Number.isInteger(row.rating)||row.rating<1||row.rating>5))throw Error('В строке '+(i+1)+' нужна оценка от 1 до 5 перед символом |.');
+      if([...(row.text??row)].length>4000)throw Error('Строка '+(i+1)+' длиннее 4 000 символов. Сократите текст.');
+    }
+  }
+  if(new Blob([JSON.stringify(body)]).size>524288)throw Error('Размер запроса больше 512 КиБ. Уменьшите выборку.');
+}

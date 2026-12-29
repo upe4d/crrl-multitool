@@ -1,0 +1,4429 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Мультитул · Соцсети",
+    "version": "1.1.0",
+    "description": "Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous. Подробные примеры в catalog.json."
+  },
+  "servers": [
+    {
+      "url": "https://tools.crrl.ru"
+    }
+  ],
+  "externalDocs": {
+    "url": "https://tools.crrl.ru/social/#api"
+  },
+  "paths": {
+    "/api/v1/social/": {
+      "get": {
+        "summary": "Открытые данные",
+        "operationId": "fetchSocial",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tool",
+            "required": false,
+            "description": "Метод. Без параметров GET возвращает список методов.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "telegram",
+                "channel",
+                "comments",
+                "subtitles",
+                "ttprofile",
+                "ttfeed",
+                "tiktok",
+                "instagram",
+                "reddit",
+                "redditlinks",
+                "bluesky",
+                "trends",
+                "pinterest",
+                "vimeo",
+                "dailymotion",
+                "hn",
+                "googletrends",
+                "googlenews",
+                "tttags",
+                "ttsongs",
+                "ttsounds",
+                "ttcreators",
+                "ytregional",
+                "ytchart",
+                "ytcountries",
+                "xtrends",
+                "spotifychart",
+                "wikitop",
+                "bskytrends",
+                "reddittop",
+                "gittrends",
+                "producthunt",
+                "apprank",
+                "podcasts",
+                "mastolinks",
+                "mastoposts",
+                "taghistory",
+                "tagfeed",
+                "bskyreplies",
+                "hnsearch",
+                "hncomments",
+                "playreviews",
+                "applereviews",
+                "adsgoogle",
+                "adslinkedin",
+                "playsearch",
+                "applesearch"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "description": "Идентификатор, ключевые слова, страна, период или all. Формат зависит от tool, см. catalog.json.",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "telegram": {
+                "summary": "telegram",
+                "value": "telegram"
+              },
+              "channel": {
+                "summary": "channel",
+                "value": "UC_x5XG1OV2P6uZZ5FSM9Ttw"
+              },
+              "comments": {
+                "summary": "comments",
+                "value": "jNQXAC9IVRw"
+              },
+              "subtitles": {
+                "summary": "subtitles",
+                "value": "M7lc1UVf-VE"
+              },
+              "ttprofile": {
+                "summary": "ttprofile",
+                "value": "tiktok"
+              },
+              "ttfeed": {
+                "summary": "ttfeed",
+                "value": "all"
+              },
+              "tiktok": {
+                "summary": "tiktok",
+                "value": "@scout2015/video/6718335390845095173"
+              },
+              "instagram": {
+                "summary": "instagram",
+                "value": "CUbHfhpswxt"
+              },
+              "reddit": {
+                "summary": "reddit",
+                "value": "Python/comments/62q2sm"
+              },
+              "redditlinks": {
+                "summary": "redditlinks",
+                "value": "programming"
+              },
+              "bluesky": {
+                "summary": "bluesky",
+                "value": "bsky.app"
+              },
+              "trends": {
+                "summary": "trends",
+                "value": "all"
+              },
+              "pinterest": {
+                "summary": "pinterest",
+                "value": "pinterest"
+              },
+              "vimeo": {
+                "summary": "vimeo",
+                "value": "76979871"
+              },
+              "dailymotion": {
+                "summary": "dailymotion",
+                "value": "x84sh87"
+              },
+              "hn": {
+                "summary": "hn",
+                "value": "all"
+              },
+              "googletrends": {
+                "summary": "googletrends",
+                "value": "RU"
+              },
+              "googlenews": {
+                "summary": "googlenews",
+                "value": "RU"
+              },
+              "tttags": {
+                "summary": "tttags",
+                "value": "all"
+              },
+              "ttsongs": {
+                "summary": "ttsongs",
+                "value": "all"
+              },
+              "ttsounds": {
+                "summary": "ttsounds",
+                "value": "all"
+              },
+              "ttcreators": {
+                "summary": "ttcreators",
+                "value": "RU"
+              },
+              "ytregional": {
+                "summary": "ytregional",
+                "value": "RU"
+              },
+              "ytchart": {
+                "summary": "ytchart",
+                "value": "all"
+              },
+              "ytcountries": {
+                "summary": "ytcountries",
+                "value": "all"
+              },
+              "xtrends": {
+                "summary": "xtrends",
+                "value": "ALL"
+              },
+              "spotifychart": {
+                "summary": "spotifychart",
+                "value": "all"
+              },
+              "wikitop": {
+                "summary": "wikitop",
+                "value": "ru"
+              },
+              "bskytrends": {
+                "summary": "bskytrends",
+                "value": "all"
+              },
+              "reddittop": {
+                "summary": "reddittop",
+                "value": "all"
+              },
+              "gittrends": {
+                "summary": "gittrends",
+                "value": "daily"
+              },
+              "producthunt": {
+                "summary": "producthunt",
+                "value": "all"
+              },
+              "apprank": {
+                "summary": "apprank",
+                "value": "RU"
+              },
+              "podcasts": {
+                "summary": "podcasts",
+                "value": "RU"
+              },
+              "mastolinks": {
+                "summary": "mastolinks",
+                "value": "all"
+              },
+              "mastoposts": {
+                "summary": "mastoposts",
+                "value": "all"
+              },
+              "taghistory": {
+                "summary": "taghistory",
+                "value": "design"
+              },
+              "tagfeed": {
+                "summary": "tagfeed",
+                "value": "design"
+              },
+              "bskyreplies": {
+                "summary": "bskyreplies",
+                "value": "ziibiing.com/3n5rc5uq4yc2o"
+              },
+              "hnsearch": {
+                "summary": "hnsearch",
+                "value": "telegram"
+              },
+              "hncomments": {
+                "summary": "hncomments",
+                "value": "8863"
+              },
+              "playreviews": {
+                "summary": "playreviews",
+                "value": "org.telegram.messenger"
+              },
+              "applereviews": {
+                "summary": "applereviews",
+                "value": "544007664"
+              },
+              "adsgoogle": {
+                "summary": "adsgoogle",
+                "value": "Spotify"
+              },
+              "adslinkedin": {
+                "summary": "adslinkedin",
+                "value": "Nike"
+              },
+              "playsearch": {
+                "summary": "playsearch",
+                "value": "Telegram"
+              },
+              "applesearch": {
+                "summary": "applesearch",
+                "value": "Telegram"
+              }
+            }
+          },
+          {
+            "in": "query",
+            "name": "country",
+            "required": false,
+            "description": "Только отзывы и реклама. По умолчанию RU для отзывов и US для рекламы.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "RU",
+                "US",
+                "DE",
+                "GB",
+                "FR",
+                "KZ"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "before_id",
+            "required": false,
+            "description": "Telegram. Только посты старше заданного ID.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Результат или справочник методов.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Result_telegram"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_channel"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_comments"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_subtitles"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ttprofile"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ttfeed"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_tiktok"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_instagram"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_reddit"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_redditlinks"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_bluesky"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_trends"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_pinterest"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_vimeo"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_dailymotion"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_hn"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_googletrends"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_googlenews"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_tttags"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ttsongs"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ttsounds"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ttcreators"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ytregional"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ytchart"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ytcountries"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_xtrends"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_spotifychart"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_wikitop"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_bskytrends"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_reddittop"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_gittrends"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_producthunt"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_apprank"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_podcasts"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_mastolinks"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_mastoposts"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_taghistory"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_tagfeed"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_bskyreplies"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_hnsearch"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_hncomments"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_playreviews"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_applereviews"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_adsgoogle"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_adslinkedin"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_playsearch"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_applesearch"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Directory"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Параметры или JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "HTTP-метод",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Запрос больше 512 КиБ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Ожидается application/json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Формат записей",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Лимит, см. Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Секунды до повторного запроса."
+              }
+            }
+          },
+          "502": {
+            "description": "Ошибка источника",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Обработчики заняты",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Таймаут",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "**telegram** · Telegram · Посты канала\n\n**channel** · YouTube · Видео канала\n\n**comments** · YouTube · Комментарии к видео\n\n**subtitles** · YouTube · Субтитры\n\n**ttprofile** · TikTok · Профиль\n\n**ttfeed** · TikTok · Рекомендации\n\n**tiktok** · TikTok · Код плеера\n\n**instagram** · Instagram · Публикации и Reels\n\n**reddit** · Reddit · Карточка поста\n\n**redditlinks** · Reddit · Упоминания на Hacker News\n\n**bluesky** · Bluesky · Публикации автора\n\n**trends** · Mastodon · Популярные теги\n\n**pinterest** · Pinterest · Пины профиля\n\n**vimeo** · Vimeo · Карточка видео\n\n**dailymotion** · Dailymotion · Карточка видео\n\n**hn** · Hacker News · Популярные публикации\n\n**googletrends** · Google · Поисковые тренды. q = RU, US, GB, DE, FR, KZ\n\n**googlenews** · Google · Новости. q = RU, US, GB, DE, FR\n\n**tttags** · TikTok · Хештеги недели\n\n**ttsongs** · TikTok · Песни\n\n**ttsounds** · TikTok · Звуки\n\n**ttcreators** · TikTok · Авторы. q = RU, US, ALL\n\n**ytregional** · YouTube · Видео по странам. q = RU, US, GB, DE, FR\n\n**ytchart** · YouTube · Клипы за сутки\n\n**ytcountries** · YouTube · В трендах разных стран\n\n**xtrends** · X / Twitter · Обсуждаемые темы. q = ALL, RU, US\n\n**spotifychart** · Spotify · Мировой чарт\n\n**wikitop** · Википедия · Популярные статьи. q = ru, en, de, fr, es\n\n**bskytrends** · Bluesky · Темы дня\n\n**reddittop** · Reddit · Обсуждаемые посты\n\n**gittrends** · GitHub · Растущие проекты. q = daily, weekly, monthly\n\n**producthunt** · Product Hunt · Запуски продуктов\n\n**apprank** · Apple · Бесплатные приложения. q = RU, US, GB, DE, FR, KZ\n\n**podcasts** · Apple · Подкасты. q = RU, US, GB, DE, FR, KZ\n\n**mastolinks** · Mastodon · Ссылки\n\n**mastoposts** · Mastodon · Посты\n\n**taghistory** · Mastodon · Динамика тега\n\n**tagfeed** · Mastodon · Публикации по тегу\n\n**bskyreplies** · Bluesky · Ответы к посту\n\n**hnsearch** · Hacker News · Поиск по комментариям\n\n**hncomments** · Hacker News · Ветка обсуждения\n\n**playreviews** · Google Play · Отзывы Android\n\n**applereviews** · App Store · Отзывы iOS\n\n**adsgoogle** · Google Ads · Поиск рекламодателя\n\n**adslinkedin** · LinkedIn · Поиск по объявлениям\n\n**playsearch** · Google Play · Найти приложение\n\n**applesearch** · App Store · Найти приложение"
+      },
+      "post": {
+        "summary": "Анализ записей",
+        "operationId": "analyzeSocial",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tool",
+            "required": true,
+            "description": "Метод. Без параметров GET возвращает список методов.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "sentiment",
+                "reviewstats",
+                "hashtags",
+                "growth",
+                "adstats"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Результат или справочник методов.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Result_sentiment"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_reviewstats"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_hashtags"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_growth"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_adstats"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Параметры или JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "HTTP-метод",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Запрос больше 512 КиБ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Ожидается application/json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Формат записей",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Лимит, см. Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Секунды до повторного запроса."
+              }
+            }
+          },
+          "502": {
+            "description": "Ошибка источника",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Обработчики заняты",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Таймаут",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "**sentiment** · Анализ текста · Тон и вопросы\n\n**reviewstats** · Сводка оценок · Оценки и частые слова\n\n**hashtags** · Частота тегов · Частота хештегов\n\n**growth** · Сравнение · Рост тем\n\n**adstats** · Сводка рекламы · Рекламодатели и форматы",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "title": "sentiment",
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                }
+                              },
+                              "required": [
+                                "text"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 500
+                      }
+                    },
+                    "required": [
+                      "items"
+                    ]
+                  },
+                  {
+                    "title": "reviewstats",
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "rating": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 5
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 4000
+                            }
+                          },
+                          "required": [
+                            "rating"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 500
+                      }
+                    },
+                    "required": [
+                      "items"
+                    ]
+                  },
+                  {
+                    "title": "hashtags",
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                }
+                              },
+                              "required": [
+                                "text"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 500
+                      }
+                    },
+                    "required": [
+                      "items"
+                    ]
+                  },
+                  {
+                    "title": "growth",
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                }
+                              },
+                              "required": [
+                                "text"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 500
+                      },
+                      "previous": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                }
+                              },
+                              "required": [
+                                "text"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 500
+                      }
+                    },
+                    "required": [
+                      "items",
+                      "previous"
+                    ]
+                  },
+                  {
+                    "title": "adstats",
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "text": {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            "advertiser": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "cta": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "status": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "format": {
+                              "type": "string",
+                              "maxLength": 256
+                            }
+                          },
+                          "anyOf": [
+                            {
+                              "required": [
+                                "advertiser"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "cta"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "status"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "format"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 500
+                      }
+                    },
+                    "required": [
+                      "items"
+                    ]
+                  }
+                ]
+              },
+              "examples": {
+                "sentiment": {
+                  "summary": "sentiment",
+                  "value": {
+                    "items": [
+                      "Отлично работает!",
+                      "Почему не открывается?",
+                      "Отлично работает!",
+                      "I love it!"
+                    ]
+                  }
+                },
+                "reviewstats": {
+                  "summary": "reviewstats",
+                  "value": {
+                    "items": [
+                      {
+                        "rating": 5,
+                        "text": "Загрузка быстрая"
+                      },
+                      {
+                        "rating": 1,
+                        "text": "Ошибка оплаты"
+                      },
+                      {
+                        "rating": 2,
+                        "text": "Ошибка при оплате"
+                      },
+                      {
+                        "rating": 4,
+                        "text": "Удобный поиск"
+                      }
+                    ]
+                  }
+                },
+                "hashtags": {
+                  "summary": "hashtags",
+                  "value": {
+                    "items": [
+                      "#Дизайн #css #дизайн",
+                      "#Дизайн и #интерфейсы",
+                      "Верстка #CSS"
+                    ]
+                  }
+                },
+                "growth": {
+                  "summary": "growth",
+                  "value": {
+                    "previous": [
+                      "#Дизайн и #видео",
+                      "#Код",
+                      "#Код"
+                    ],
+                    "items": [
+                      "#Дизайн и #видео",
+                      "#Дизайн #Код",
+                      "#Музыка"
+                    ]
+                  }
+                },
+                "adstats": {
+                  "summary": "adstats",
+                  "value": {
+                    "items": [
+                      {
+                        "advertiser": "Студия",
+                        "format": "video",
+                        "cta": "Подробнее",
+                        "status": "active",
+                        "text": "Курс по дизайну"
+                      },
+                      {
+                        "advertiser": "Студия",
+                        "format": "image",
+                        "cta": "Смотреть",
+                        "status": "active",
+                        "text": "Разбор сайта"
+                      },
+                      {
+                        "advertiser": "Школа",
+                        "format": "video",
+                        "cta": "Подробнее",
+                        "status": "inactive",
+                        "text": "Занятия онлайн"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Directory": {
+        "type": "object",
+        "properties": {
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "postTools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "docs": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tools",
+          "postTools"
+        ]
+      },
+      "Result_telegram": {
+        "description": "Публикации, просмотры и ссылки на изображения. Историю можно листать к более ранним постам.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "telegram"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views_count": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views_approximate": {
+                  "type": "boolean",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "before_id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "next_before_id": {
+            "type": "integer",
+            "nullable": true
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_channel": {
+        "description": "Свежие видео из RSS канала, дата публикации и просмотры.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "channel"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "description": "Значение от источника. Возможна числовая строка."
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_comments": {
+        "description": "До 50 открытых комментариев с оценками и числом ответов.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "comments"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "votes": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "replies": {
+                  "description": "Значение от источника. Возможна числовая строка."
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_subtitles": {
+        "description": "До 5 000 фрагментов с таймкодами. Если есть русская дорожка, используем её.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "subtitles"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "seconds": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "language": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ttprofile": {
+        "description": "Описание, подписчики, количество видео и отметок «Нравится».",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ttprofile"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "followers": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "videos": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ttfeed": {
+        "description": "Открытая лента рекомендаций. Дата указывает на публикацию ролика, в ленту попадают и старые видео.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ttfeed"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "replies": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "reposts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_tiktok": {
+        "description": "Предпросмотр видео и HTML для вставки на сайт. Воспроизведение зависит от настроек автора.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "tiktok"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_instagram": {
+        "description": "Подпись и видимые реакции из открытой карточки публикации.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "instagram"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "activity": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_reddit": {
+        "description": "Заголовок и автор публичного поста Reddit.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "reddit"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_redditlinks": {
+        "description": "Обсуждения сообщества, на которые ссылались в Hacker News. Даты относятся к записям на HN.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "redditlinks"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_bluesky": {
+        "description": "До 30 постов из открытой ленты, включая лайки, ответы и репосты.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "bluesky"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "replies": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "reposts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_trends": {
+        "description": "Количество публикаций с каждым тегом за семь дней на mastodon.social.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "trends"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "posts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_pinterest": {
+        "description": "До 40 последних записей из открытой RSS-ленты.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "pinterest"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_vimeo": {
+        "description": "Название, автор и длительность общедоступного видео.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "vimeo"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "seconds": {
+                  "description": "Длительность в секундах, пустая строка при отсутствии данных."
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_dailymotion": {
+        "description": "Название, автор и длительность, если она указана.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "dailymotion"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "seconds": {
+                  "description": "Длительность в секундах, пустая строка при отсутствии данных."
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_hn": {
+        "description": "Первая страница Hacker News с оценками и числом комментариев.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "hn"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "votes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "replies": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_googletrends": {
+        "description": "Что сейчас ищут в Google. Примерный объём запросов и связанная новость по каждой теме.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "googletrends"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "traffic": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "news": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_googlenews": {
+        "description": "Заголовки, издания и время выхода из региональной ленты Google Новостей.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "googlenews"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "publisher": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_tttags": {
+        "description": "Десять тегов из открытой части чарта Tokchart. Рост за неделю в процентах.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "tttags"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "growth": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ttsongs": {
+        "description": "Исполнители, жанры, видео за день и рост за неделю. Десять позиций Tokchart.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ttsongs"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "genre": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "daily": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "growth": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ttsounds": {
+        "description": "Популярные звуки Tokchart. Сколько роликов сняли за сутки и за всё время.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ttsounds"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "daily": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "videos": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ttcreators": {
+        "description": "Рейтинг HypeAuditor, аудитория и средние показатели роликов.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ttcreators"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "followers": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "avgViews": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "avgLikes": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "avgComments": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "avgShares": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ytregional": {
+        "description": "Рейтинг видео в выбранной стране и изменение места по данным Kworb.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ytregional"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "move": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ytchart": {
+        "description": "До 50 музыкальных видео по числу просмотров за последние 24 часа по данным Kworb.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ytchart"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "move": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ytcountries": {
+        "description": "Видео из чарта Kworb и страны, в которых они набрали популярность.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ytcountries"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "countries": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "highlights": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "move": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_xtrends": {
+        "description": "Изменение места относительно предыдущего среза Trends24. Число публикаций указано, когда оно доступно.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "xtrends"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "movement": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "posts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "previous": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_spotifychart": {
+        "description": "Треки и прослушивания за последний опубликованный день по данным Kworb.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "spotifychart"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "streams": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "streamChange": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "weekStreams": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "move": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_wikitop": {
+        "description": "Самые читаемые статьи за завершённые сутки по данным Wikimedia. Служебные страницы скрыты.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "wikitop"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_bskytrends": {
+        "description": "До 20 тем из публичной ленты Bluesky. Дата показывает начало обсуждения.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "bskytrends"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "posts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "stage": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_reddittop": {
+        "description": "Последняя подборка TrendingTopics на GitHub. Дата среза может отставать на несколько дней.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "reddittop"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "community": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "hours": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_gittrends": {
+        "description": "Репозитории GitHub Trending, язык проекта и новые звёзды за выбранный период.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "gittrends"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "project": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "language": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "stars": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_producthunt": {
+        "description": "До 40 новых продуктов и короткое описание каждого из ленты Product Hunt.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "producthunt"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "project": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_apprank": {
+        "description": "Первые 50 приложений App Store в выбранной стране. По ID можно сразу открыть отзывы.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "apprank"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "appId": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_podcasts": {
+        "description": "Популярные шоу Apple Podcasts, авторы и дата обновления чарта.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "podcasts"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "appId": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_mastolinks": {
+        "description": "Статьи, которыми делятся на mastodon.social. Считаем упоминания за семь дней.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "mastolinks"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "publisher": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "posts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_mastoposts": {
+        "description": "Публичные посты в трендах mastodon.social, ответы, лайки и репосты.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "mastoposts"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "replies": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "reposts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_taghistory": {
+        "description": "Публикации и уникальные аккаунты по дням за неделю на mastodon.social. Данные за сегодня неполные.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "taghistory"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "posts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "accounts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_tagfeed": {
+        "description": "До 30 открытых записей с тегом на mastodon.social. Чувствительный контент скрыт.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "tagfeed"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "replies": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "reposts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_bskyreplies": {
+        "description": "До 50 прямых ответов под публичным постом.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "bskyreplies"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "replies": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_hnsearch": {
+        "description": "До 50 свежих совпадений из индекса Algolia по ключевым словам.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "hnsearch"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "story": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_hncomments": {
+        "description": "До 100 комментариев по ссылке на ветку. Первый уровень и ответы в порядке вложенности.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "hncomments"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "depth": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "replies": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_playreviews": {
+        "description": "До 50 свежих отзывов по приложению с оценками, версиями и отметкой об ответе разработчика.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "playreviews"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rating": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "version": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "helpful": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "answered": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "RU",
+              "US",
+              "DE",
+              "GB",
+              "KZ"
+            ]
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_applereviews": {
+        "description": "До 50 свежих отзывов в выбранной стране. Если RSS пуст, покажем подборку со страницы магазина и отметим её отдельно.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "applereviews"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rating": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "version": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "selection": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "RU",
+              "US",
+              "DE",
+              "GB",
+              "KZ"
+            ]
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_adsgoogle": {
+        "description": "До 12 объявлений из центра прозрачности Google. Текст доступен не для всех форматов.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "adsgoogle"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "advertiser": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "format": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "cta": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "status": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "started": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "ended": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "GB",
+              "DE",
+              "FR"
+            ]
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_adslinkedin": {
+        "description": "До 12 совпадений по ключевым словам в библиотеке LinkedIn. Упоминание бренда возможно в тексте объявления.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "adslinkedin"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "advertiser": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "format": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "cta": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "status": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "started": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "ended": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "GB",
+              "DE",
+              "FR"
+            ]
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_sentiment": {
+        "description": "Оценка тона по словам и простым правилам для русского и VADER для английского. Сарказм и контекст могут изменить смысл.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "sentiment"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "tone": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "score": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "question": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "duplicate": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "model": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "negativeTopics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_reviewstats": {
+        "description": "Средняя оценка, доли от одной до пяти звёзд и повторяющиеся слова в отзывах на 1–2 звезды.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "reviewstats"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rating": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "count": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "share": {
+                  "type": "number",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "negativeTopics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_hashtags": {
+        "description": "Сколько раз встречается тег и в какой доле публикаций. Повторы внутри одного поста учитываются отдельно.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "hashtags"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "count": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "occurrences": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "share": {
+                  "type": "number",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "negativeTopics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_growth": {
+        "description": "Сравните доли публикаций с одинаковыми словами и тегами. Разница в процентных пунктах. Один пост учитывается один раз для каждого слова.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "growth"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "previous": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "current": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "beforeShare": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "share": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "delta": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "new": {
+                  "type": "boolean",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "negativeTopics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_adstats": {
+        "description": "Частота рекламодателей, форматов, призывов и статусов в выборке. Доли считаются от общего числа объявлений.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "adstats"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "group": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "count": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "share": {
+                  "type": "number",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "negativeTopics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_playsearch": {
+        "description": "Поиск по названию в магазине Google Play. Нажмите «Отзывы» рядом с нужным приложением.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "playsearch"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "appId": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "RU",
+              "US",
+              "DE",
+              "GB",
+              "KZ"
+            ]
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_applesearch": {
+        "description": "Поиск по названию в App Store. Откройте отзывы напрямую из результатов.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "applesearch"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "appId": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "RU",
+              "US",
+              "DE",
+              "GB",
+              "KZ"
+            ]
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      }
+    }
+  }
+}

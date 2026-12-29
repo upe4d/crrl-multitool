@@ -1,26 +1,146 @@
-<!doctype html><html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Соцсети · Мультитул</title><link rel="stylesheet" href="style.css?v=3">
-<script defer src="lib/papaparse.min.js"></script><script defer src="app.js?v=3"></script></head>
-<body><main>
-<header><a href="/">← Мультитул</a><a href="#api">Документация API ↗</a></header>
-<h1>Соцсети</h1>
-<nav aria-label="Площадки"></nav>
-<section id="tools"></section>
-<section class="box">
-<form><label id="label" for="q"></label><div class="row"><input id="q" required maxlength="300" autocomplete="off"><button id="submit">Получить</button></div></form>
-<div id="importer" hidden><label for="file">Выберите CSV с публикациями или комментариями до 5 МБ</label><input id="file" type="file" accept=".csv,text/csv"><p>Файл остаётся на устройстве. Для анализа хештегов подойдут столбцы text, caption, «Текст» или «Описание».</p></div>
-<p id="status" role="status"></p>
-<div id="results" hidden><div class="row"><input type="search" aria-label="Поиск по результатам" placeholder="Найти слово или упоминание"><button id="csv">Скачать CSV</button><button id="json">JSON</button></div>
-<div class="row" id="player"></div><p id="stats"></p><div class="table"><table></table></div><button hidden id="more">Загрузить ещё</button></div>
-</section>
-<details id="api"><summary>API соцсетей</summary>
-<p>GET без ключа. До 30 запросов в минуту с одного IP. Ответ сохраняется на 10 минут. Нажмите на название метода, чтобы открыть JSON.</p>
-<h2>История Telegram</h2>
-<p>Передайте <code>next_before_id</code> из ответа как <code>before_id</code> следующего запроса. Он вернёт посты со строго меньшим ID. Остановитесь при <code>null</code>. <a href="/api/v1/social/?tool=telegram&amp;q=trydarkside&amp;before_id=7019">Пример страницы</a></p>
-<p>В каждом посте есть <code>id</code>, массив временных ссылок <code>images</code> на фото и превью, строка <code>views</code> и число <code>views_count</code> либо null. Если Telegram округлил счётчик, <code>views_approximate</code> равно true. Для ежедневного мониторинга сохраняйте пару «канал + ID».</p>
-<div id="methods"></div>
-<p>Ответ содержит tool, q, fetchedAt (UTC) и массив items. Для trends параметр q можно опустить. Ошибки возвращают поле error. Коды 400 — параметры, 429 — лимит, 502 — нет данных, 503 — сервис занят.</p>
-<p>Импорт CSV работает локально. Его содержание не передаётся в API.</p>
-</details><footer>Библиотеки · <a href="https://github.com/jdepoix/youtube-transcript-api">YouTube Transcript API</a> · <a href="https://github.com/egbertbouman/youtube-comment-downloader">YouTube Comment Downloader</a> · <a href="https://github.com/mholt/PapaParse">PapaParse</a></footer>
-</main></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Публикации, тренды, комментарии, отзывы и реклама. Поиск по площадкам, анализ текстов и экспорт в CSV или JSON.">
+  <title>Соцсети и аналитика · Мультитул</title>
+  <link rel="stylesheet" href="style.css?v=29d">
+  <script defer src="lib/papaparse.min.js"></script>
+  <script type="module" src="app.js?v=29d"></script>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <a class="home" href="/"><span aria-hidden="true">←</span> Мультитул</a>
+    <div class="row links">
+      <a href="https://github.com/cporter202/social-media-scraping-apis" target="_blank" rel="noopener noreferrer">Каталог на GitHub ↗</a>
+      <a class="api-link" href="#api">Документация API</a>
+    </div>
+  </header>
+  <div class="titlebar">
+    <h1>Соцсети</h1>
+    <div class="finder">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="find" type="search" aria-label="Поиск инструмента" aria-controls="matches" autocomplete="off" placeholder="Найти площадку или задачу">
+      <kbd>/</kbd>
+      <div id="matches" hidden></div>
+    </div>
+  </div>
+
+  <div id="workspace" hidden>
+    <nav id="sections" aria-label="Задачи"></nav>
+    <nav id="sources" aria-label="Площадки и инструменты"></nav>
+    <section class="work" aria-labelledby="selected">
+      <div class="task">
+        <div class="task-head"><h2 id="selected"></h2><div class="row" id="tools"></div></div>
+        <p id="description"></p>
+        <form id="request">
+          <div class="args">
+            <label id="qWrap"><span id="label"></span><input id="q" required maxlength="500" autocomplete="off" spellcheck="false"></label>
+            <label id="optionWrap" hidden><span id="optionName"></span><select id="option"></select></label>
+            <label id="countryWrap" hidden>Страна<select id="country"></select></label>
+            <label id="cursorWrap" hidden>До поста №<input id="cursor" inputmode="numeric" pattern="[1-9][0-9]{0,9}" maxlength="10" title="Положительный ID поста" placeholder="Любой"></label>
+            <div class="pairs" id="texts" hidden>
+              <label id="beforeWrap">Предыдущая выборка<textarea id="past" rows="4" placeholder="Один пост на строку"></textarea></label>
+              <label><span id="linesLabel"></span><textarea rows="4" id="lines"></textarea></label>
+            </div>
+            <button type="submit" class="primary" id="submit">Получить</button>
+          </div>
+          <div class="assist row">
+            <button type="button" class="quiet" id="example">Вставить пример</button>
+            <button type="button" class="quiet" id="restore" hidden>Вернуться к выдаче</button>
+            <button type="button" class="quiet" id="cancel" hidden>Отменить</button>
+          </div>
+          <p id="privacy" hidden>До 500 строк на выборку. Текст уйдёт на сервер Мультитула только после запуска анализа. Результат не кешируется.</p>
+        </form>
+        <div id="importer" hidden>
+          <label for="file">CSV до 5 МБ, до 10 000 строк</label>
+          <input id="file" type="file" accept=".csv,text/csv">
+          <p>Файл читается на устройстве. После импорта можно выбрать столбцы и передать выборку на анализ.</p>
+        </div>
+      </div>
+      <aside class="sample" id="sample" aria-label="Готовый запрос API">
+        <div class="row sample-header">
+          <strong id="verb"></strong><span id="sampleName"></span>
+          <button type="button" class="quiet" id="toggleCode" aria-expanded="false" aria-controls="formats snippet snippetNote">Код API</button>
+          <button type="button" class="copy" id="copy">Копировать</button>
+        </div>
+        <div id="formats" class="row" aria-label="Язык примера"></div>
+        <pre tabindex="0"><code id="snippet"></code></pre>
+        <small id="snippetNote"></small>
+      </aside>
+    </section>
+    <div class="feedback" aria-live="polite">
+      <div id="status" role="status"></div>
+      <button id="retry" hidden>Повторить запрос</button>
+    </div>
+
+    <section id="results" aria-labelledby="resultHeading" hidden>
+      <div class="results-head row">
+        <h2 id="resultHeading">Результаты</h2>
+        <div id="origin" class="row"></div>
+        <div class="row exports">
+          <button id="csv">Скачать CSV</button>
+          <button id="json">JSON</button>
+        </div>
+      </div>
+      <div id="metrics"></div>
+      <div id="topics"></div>
+      <div class="row" id="player"></div>
+      <div class="row" id="mapping"></div>
+      <div class="row filters">
+        <input type="search" id="search" aria-label="Поиск по результатам" placeholder="Найти в результатах">
+        <span id="stats"></span>
+        <div class="row" id="actions"></div>
+      </div>
+      <div class="table" tabindex="0" role="region" aria-label="Таблица результатов">
+        <table aria-labelledby="resultHeading"></table>
+      </div>
+      <div class="row pager">
+        <button id="more" hidden>Показать ещё</button>
+        <button id="history" hidden>Посты раньше</button>
+      </div>
+    </section>
+    <details class="fold" id="reference">
+      <summary>Тренды в исходном каталоге <span>81 позиция</span></summary>
+      <p>В названиях 81 позиции в каталоге встречается trend. Несколько разработчиков предлагают одну и ту же функцию. Это внешние сервисы Apify, часть из них платная.</p>
+      <div id="breakdown" class="row"></div>
+      <div id="actors"></div>
+      <a href="https://github.com/cporter202/social-media-scraping-apis" target="_blank" rel="noopener noreferrer">Весь каталог Social Media Scraping APIs ↗</a>
+    </details>
+  </div>
+
+  <details class="fold" id="api">
+    <summary>Документация API <span id="total"></span></summary>
+    <div class="row docs-links">
+      <a href="/api/v1/social/">Методы JSON</a>
+      <a href="/api/v1/social/openapi.json" download>Скачать OpenAPI</a>
+      <a href="/api/v1/social/social.postman_collection.json" download>Коллекция Postman</a>
+      <a href="https://github.com/upe4d/crrl-multitool/tree/main/server/social" target="_blank" rel="noopener noreferrer">Примеры PHP ↗</a>
+    </div>
+    <div class="docgrid">
+      <section><h3>Открытые данные</h3><p>Ключ не нужен. До 30 запросов в минуту с одного IP. GET возвращает <code>tool</code>, <code>q</code>, <code>fetchedAt</code> в UTC и массив <code>items</code>. Кеш до 10 минут. Время получения может отличаться от даты данных.</p></section>
+      <section><h3>История Telegram</h3><p>Подставьте <code>next_before_id</code> в <code>before_id</code>. Следующая страница содержит посты со строго меньшим ID. Остановитесь при <code>null</code>. Сохраняйте связку канала и ID. <a href="/api/v1/social/?tool=telegram&amp;q=trydarkside&amp;before_id=7019">Пример страницы</a></p></section>
+      <section><h3>Анализ текста</h3><p>POST принимает <code>application/json</code> с массивом <code>items</code>. Для сравнения нужен и <code>previous</code>. До 500 записей на массив, 4 000 символов на текст и 512 КиБ на запрос. Ответ содержит <code>summary</code>. Тон текста определён приблизительно.</p></section>
+      <section><h3>Ограничения</h3><p>В Telegram <code>images</code> содержит временные ссылки, <code>views_count</code> может быть пустым или округлённым при <code>views_approximate=true</code>. Поиск рекламы зависит от открытой части библиотек. Пустая выборка не подтверждает отсутствие кампаний.</p></section>
+    </div>
+    <div class="row"><input type="search" id="apiFilter" aria-label="Найти метод API" placeholder="Метод, площадка или задача"></div>
+    <div id="methods"></div>
+    <p>Ошибки возвращают <code>error</code>. 400 и 422 — проверьте данные, 405 — метод, 413 — размер, 415 — тип содержимого. При 429 подождите указанное в <code>Retry-After</code> число секунд. Коды 502, 503 и 504 означают сбой источника, занятость сервиса или таймаут.</p>
+  </details>
+  <footer>
+    <span>Библиотеки и данные</span>
+    <a href="https://github.com/JoMingyu/google-play-scraper">Google Play Scraper</a>
+    <a href="https://github.com/social-freak-ltd/adscope">Adscope</a>
+    <a href="https://github.com/cjhutto/vaderSentiment">VADER</a>
+    <a href="https://github.com/snowballstem/snowball">Snowball</a>
+    <a href="https://github.com/mzaiger/TrendingTopics">TrendingTopics</a>
+    <a href="https://github.com/jdepoix/youtube-transcript-api">YouTube Transcript API</a>
+    <a href="https://github.com/egbertbouman/youtube-comment-downloader">YouTube Comment Downloader</a>
+    <a href="https://github.com/mholt/PapaParse">PapaParse</a>
+  </footer>
+  <p id="fatal" role="alert"></p>
+  <noscript>Включите JavaScript или откройте <a href="/api/v1/social/">список методов API</a>.</noscript>
+</main>
+</body></html>

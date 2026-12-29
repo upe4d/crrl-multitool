@@ -1,0 +1,99 @@
+{
+  "TikTok": [
+    "bronze_shovel/tiktok-hashtag-trend-analyzer",
+    "mina_safwat/tiktok-hashtags-trends",
+    "novi/tiktok-music-trend-api",
+    "novi/tiktok-trend-api",
+    "scrapio/tiktok-trending-creator-insights-scraper",
+    "simpleapi/tiktok-trending-creator-insights-scraper",
+    "scrapier/tiktok-trending-creator-insights-scraper",
+    "api-empire/tiktok-trending-creator-scraper",
+    "scraper-engine/tiktok-trending-creator-scraper",
+    "codebyte/tiktok-trending-creators-insights",
+    "lexis-solutions/tiktok-trending-creators-scraper",
+    "alien_force/tiktok-trending-creators-tracker",
+    "codebyte/tiktok-trending-hashtags-analytics",
+    "scraper-engine/tiktok-trending-hashtags-analytics",
+    "api-empire/tiktok-trending-hashtags-analytics-scraper",
+    "scrapio/tiktok-trending-hashtags-analytics-scraper",
+    "simpleapi/tiktok-trending-hashtags-analytics-scraper",
+    "scrapier/tiktok-trending-hashtags-analytics-scraper",
+    "lexis-solutions/tiktok-trending-hashtags-scraper",
+    "api-empire/tiktok-trending-hashtags-scraper",
+    "scrapio/tiktok-trending-hashtags-scraper",
+    "scraper-engine/tiktok-trending-hashtags-scraper",
+    "simpleapi/tiktok-trending-hashtags-scraper",
+    "scrapier/tiktok-trending-hashtags-scraper",
+    "thuannguyenit/tiktok-trending-scraper",
+    "codebyte/tiktok-trending-songs-analytics",
+    "lexis-solutions/tiktok-trending-songs-scraper",
+    "alien_force/tiktok-trending-sounds-tracker",
+    "codebyte/tiktok-trending-videos-insights",
+    "scrapier/tiktok-trending-videos-insights",
+    "scrapio/tiktok-trending-videos-insights",
+    "api-empire/tiktok-trending-videos-insights",
+    "simpleapi/tiktok-trending-videos-insights",
+    "lexis-solutions/tiktok-trending-videos-scraper",
+    "api-empire/tiktok-trending-videos-scraper",
+    "scrapio/tiktok-trending-videos-scraper",
+    "scraper-engine/tiktok-trending-videos-scraper",
+    "simpleapi/tiktok-trending-videos-scraper",
+    "alien_force/tiktok-trending-videos-tracker",
+    "igview-owner/tiktok-data-scarper",
+    "scrapier/tiktok-trending-videos-scraper",
+    "fetchly/tiktok-trends-api",
+    "clockworks/tiktok-trends-scraper"
+  ],
+  "X / Twitter": [
+    "easyapi/twitter-trending-topics-scraper",
+    "karamelo/twitter-trends-scraper",
+    "scraper-engine/twitter-trends-scraper",
+    "powerai/twitter-trends-scraper",
+    "simpleapi/getdaytrends-trending-scraper",
+    "api-empire/getdaytrends-trending-scraper",
+    "scrapio/twitter-trends-scraper",
+    "scrapier/getdaytrends-trending-scraper",
+    "karamelo/twitter-trends-scraper-united-states",
+    "yasir-on-apify/twitter-x-trends-scraper-apify-actor",
+    "fastcrawler/x-twitter-trends-scraper-0-5-1k-results-pay-per-result-2025",
+    "fastcrawler/x-twitter-trends-scraper-2025"
+  ],
+  "YouTube": [
+    "apidojo/youtube-trending-scraper",
+    "easyapi/youtube-gaming-trends-scraper",
+    "easyapi/youtube-movies-trending-scraper",
+    "easyapi/youtube-trending-music-scraper",
+    "scraper-engine/youtube-trending-scraper",
+    "api-empire/youtube-trending-scraper",
+    "scrapio/youtube-trending-scraper",
+    "simpleapi/youtube-trending-scraper",
+    "scrapier/youtube-trending-scraper",
+    "easyapi/youtube-trending-videos-shorts-scraper",
+    "enoch.georgemuller/youtube-trending-video-scrapper"
+  ],
+  "Google": [
+    "easyapi/google-realtime-trends-data-scraper",
+    "scraper-engine/google-trends-scraper",
+    "api-empire/google-trends-scraper",
+    "scrapier/google-trends-scraper",
+    "scrapio/google-trends-scraper",
+    "simpleapi/google-trends-scraper"
+  ],
+  "Reddit": [
+    "agentx/reddit-searcher",
+    "scrapestorm/reddit-trends-posts-scraper---cheap",
+    "easyapi/reddit-trends-scraper"
+  ],
+  "Несколько площадок": [
+    "manju4k/social-media-trend-scraper-6-in-1-ai-analysis",
+    "violet_pluto/social-media-trending-post-analyzer",
+    "algorithms-johnson/soctrend-ai"
+  ],
+  "Truth Social": [
+    "igview-owner/truth-social-trending-hashtags-tracker",
+    "muhammetakkurtt/truthsocial-trends-scraper"
+  ],
+  "Авиабилеты": [
+    "scraped/flight-price-trends"
+  ]
+}
