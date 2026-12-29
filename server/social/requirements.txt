@@ -1,3 +1,5 @@
 youtube-comment-downloader==0.1.84
 youtube-transcript-api==1.2.6
 requests>=2.32,<3
+beautifulsoup4==4.15.0
+feedparser==6.0.14

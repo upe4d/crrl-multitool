@@ -8,7 +8,7 @@
       "dev"
     ],
     "title": "Соцсети и аналитика",
-    "description": "Читайте открытые каналы Telegram, выгружайте комментарии и субтитры YouTube, ищите упоминания и сохраняйте результаты в CSV или JSON.",
+    "description": "История Telegram, посты Instagram и Reddit, профили TikTok, комментарии YouTube и другие источники. Выгрузка CSV и JSON, открытый API.",
     "url": "/social/"
   },
   {
