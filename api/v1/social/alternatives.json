@@ -1,0 +1,723 @@
+{
+  "source": "https://github.com/cporter202/social-media-scraping-apis",
+  "actorBase": "https://apify.com/",
+  "asOf": "2026-12-29",
+  "count": 81,
+  "groups": [
+    {
+      "name": "TikTok",
+      "count": 43,
+      "tasks": [
+        {
+          "title": "Видео недели",
+          "scope": "Ролики по темам с просмотрами, лайками и комментариями. В подборку входят десять видео.",
+          "actors": [
+            "codebyte/tiktok-trending-videos-insights",
+            "scrapier/tiktok-trending-videos-insights",
+            "scrapio/tiktok-trending-videos-insights",
+            "api-empire/tiktok-trending-videos-insights",
+            "simpleapi/tiktok-trending-videos-insights",
+            "lexis-solutions/tiktok-trending-videos-scraper",
+            "api-empire/tiktok-trending-videos-scraper",
+            "scrapio/tiktok-trending-videos-scraper",
+            "scraper-engine/tiktok-trending-videos-scraper",
+            "simpleapi/tiktok-trending-videos-scraper",
+            "alien_force/tiktok-trending-videos-tracker",
+            "igview-owner/tiktok-data-scarper",
+            "scrapier/tiktok-trending-videos-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "ttvideos",
+              "method": "GET",
+              "title": "Видео недели",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ttvideos&q=all"
+            },
+            {
+              "tool": "tttagrank",
+              "method": "GET",
+              "title": "Теги в роликах",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=tttagrank&q=all"
+            }
+          ]
+        },
+        {
+          "title": "Хештеги",
+          "scope": "Недельный чарт и частота тегов в популярных роликах. Пары тегов можно посчитать на своих текстах.",
+          "actors": [
+            "bronze_shovel/tiktok-hashtag-trend-analyzer",
+            "mina_safwat/tiktok-hashtags-trends",
+            "codebyte/tiktok-trending-hashtags-analytics",
+            "scraper-engine/tiktok-trending-hashtags-analytics",
+            "api-empire/tiktok-trending-hashtags-analytics-scraper",
+            "scrapio/tiktok-trending-hashtags-analytics-scraper",
+            "simpleapi/tiktok-trending-hashtags-analytics-scraper",
+            "scrapier/tiktok-trending-hashtags-analytics-scraper",
+            "lexis-solutions/tiktok-trending-hashtags-scraper",
+            "api-empire/tiktok-trending-hashtags-scraper",
+            "scrapio/tiktok-trending-hashtags-scraper",
+            "scraper-engine/tiktok-trending-hashtags-scraper",
+            "simpleapi/tiktok-trending-hashtags-scraper",
+            "scrapier/tiktok-trending-hashtags-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "tttags",
+              "method": "GET",
+              "title": "Хештеги недели",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=tttags&q=all"
+            },
+            {
+              "tool": "tttagrank",
+              "method": "GET",
+              "title": "Теги в роликах",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=tttagrank&q=all"
+            },
+            {
+              "tool": "tagpairs",
+              "method": "POST",
+              "title": "Пары хештегов",
+              "body": {
+                "items": [
+                  "#дизайн #интерфейсы #код",
+                  "#Дизайн #код",
+                  "#интерфейсы #макет"
+                ]
+              },
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=tagpairs"
+            }
+          ]
+        },
+        {
+          "title": "Авторы",
+          "scope": "Рейтинги авторов и реакции на 100 просмотров. Доступны Россия, США и мировой топ.",
+          "actors": [
+            "scrapio/tiktok-trending-creator-insights-scraper",
+            "simpleapi/tiktok-trending-creator-insights-scraper",
+            "scrapier/tiktok-trending-creator-insights-scraper",
+            "api-empire/tiktok-trending-creator-scraper",
+            "scraper-engine/tiktok-trending-creator-scraper",
+            "codebyte/tiktok-trending-creators-insights",
+            "lexis-solutions/tiktok-trending-creators-scraper",
+            "alien_force/tiktok-trending-creators-tracker"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "ttcreators",
+              "method": "GET",
+              "title": "Авторы",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ttcreators&q=RU"
+            },
+            {
+              "tool": "ttengagement",
+              "method": "GET",
+              "title": "Вовлечённость",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ttengagement&q=RU"
+            }
+          ]
+        },
+        {
+          "title": "Музыка и звуки",
+          "scope": "Какие треки выбирают для роликов и как меняется их популярность. В выдаче только статистика.",
+          "actors": [
+            "novi/tiktok-music-trend-api",
+            "codebyte/tiktok-trending-songs-analytics",
+            "lexis-solutions/tiktok-trending-songs-scraper",
+            "alien_force/tiktok-trending-sounds-tracker"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "ttsongs",
+              "method": "GET",
+              "title": "Песни",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ttsongs&q=all"
+            },
+            {
+              "tool": "ttsounds",
+              "method": "GET",
+              "title": "Звуки",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ttsounds&q=all"
+            }
+          ]
+        },
+        {
+          "title": "Общий обзор",
+          "scope": "Лента рекомендаций, недельная подборка и сводка по авторам. Лента может содержать старые публикации.",
+          "actors": [
+            "novi/tiktok-trend-api",
+            "thuannguyenit/tiktok-trending-scraper",
+            "fetchly/tiktok-trends-api",
+            "clockworks/tiktok-trends-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "ttfeed",
+              "method": "GET",
+              "title": "Рекомендации",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ttfeed&q=all"
+            },
+            {
+              "tool": "ttvideos",
+              "method": "GET",
+              "title": "Видео недели",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ttvideos&q=all"
+            },
+            {
+              "tool": "ttengagement",
+              "method": "GET",
+              "title": "Вовлечённость",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ttengagement&q=RU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "X / Twitter",
+      "count": 12,
+      "tasks": [
+        {
+          "title": "Хештеги и динамика",
+          "scope": "Считаем баллы по месту тега в каждом срезе. Методика отличается от GetDayTrends.",
+          "actors": [
+            "simpleapi/getdaytrends-trending-scraper",
+            "api-empire/getdaytrends-trending-scraper",
+            "scrapier/getdaytrends-trending-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "xtags",
+              "method": "GET",
+              "title": "Теги за сутки",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xtags&q=ALL"
+            },
+            {
+              "tool": "xhistory",
+              "method": "GET",
+              "title": "История темы",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xhistory&q=top&country=ALL"
+            },
+            {
+              "tool": "xrelated",
+              "method": "GET",
+              "title": "Темы в одно время",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xrelated&q=top&country=ALL"
+            }
+          ]
+        },
+        {
+          "title": "Города США",
+          "scope": "Сравните город со страной или с другим городом. Выбор зависит от наличия городских рейтингов.",
+          "actors": [
+            "karamelo/twitter-trends-scraper-united-states"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "xcompare",
+              "method": "GET",
+              "title": "Сравнение регионов",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xcompare&q=US-new-york&country=US"
+            },
+            {
+              "tool": "xtrends",
+              "method": "GET",
+              "title": "Обсуждаемые темы",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xtrends&q=US"
+            },
+            {
+              "tool": "xday",
+              "method": "GET",
+              "title": "Топ за сутки",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xday&q=US"
+            }
+          ]
+        },
+        {
+          "title": "Темы по регионам",
+          "scope": "Топ-50, перемещения за сутки и темы, которые появлялись вместе. Время срезов приблизительное.",
+          "actors": [
+            "easyapi/twitter-trending-topics-scraper",
+            "karamelo/twitter-trends-scraper",
+            "scraper-engine/twitter-trends-scraper",
+            "powerai/twitter-trends-scraper",
+            "scrapio/twitter-trends-scraper",
+            "yasir-on-apify/twitter-x-trends-scraper-apify-actor",
+            "fastcrawler/x-twitter-trends-scraper-0-5-1k-results-pay-per-result-2025",
+            "fastcrawler/x-twitter-trends-scraper-2025"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "xtrends",
+              "method": "GET",
+              "title": "Обсуждаемые темы",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xtrends&q=ALL"
+            },
+            {
+              "tool": "xday",
+              "method": "GET",
+              "title": "Топ за сутки",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xday&q=ALL"
+            },
+            {
+              "tool": "xhistory",
+              "method": "GET",
+              "title": "История темы",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xhistory&q=top&country=ALL"
+            },
+            {
+              "tool": "xcompare",
+              "method": "GET",
+              "title": "Сравнение регионов",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xcompare&q=RU-moscow&country=RU-saint-petersburg"
+            },
+            {
+              "tool": "xrelated",
+              "method": "GET",
+              "title": "Темы в одно время",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xrelated&q=top&country=ALL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "YouTube",
+      "count": 11,
+      "tasks": [
+        {
+          "title": "Игры",
+          "scope": "Недельная подборка ContentScout по теме игр. В форме уже выбрана нужная категория.",
+          "actors": [
+            "easyapi/youtube-gaming-trends-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "ytvideos",
+              "method": "GET",
+              "title": "По темам",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ytvideos&q=gaming"
+            }
+          ]
+        },
+        {
+          "title": "Трейлеры",
+          "scope": "Сравниваем скорость роста просмотров у недавних публикаций канала Rotten Tomatoes Trailers.",
+          "actors": [
+            "easyapi/youtube-movies-trending-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "yttrailers",
+              "method": "GET",
+              "title": "Трейлеры",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=yttrailers&q=all"
+            }
+          ]
+        },
+        {
+          "title": "Музыкальные клипы",
+          "scope": "Рейтинг Kworb по числу просмотров за сутки. Можно сравнить страны, где популярен клип.",
+          "actors": [
+            "easyapi/youtube-trending-music-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "ytchart",
+              "method": "GET",
+              "title": "Клипы за сутки",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ytchart&q=all"
+            },
+            {
+              "tool": "ytcountries",
+              "method": "GET",
+              "title": "В трендах разных стран",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ytcountries&q=all"
+            }
+          ]
+        },
+        {
+          "title": "Shorts",
+          "scope": "Короткие ролики, их теги и рост каналов по данным ChartsList. Выберите страну или весь мир.",
+          "actors": [
+            "easyapi/youtube-trending-videos-shorts-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "ytshorts",
+              "method": "GET",
+              "title": "Shorts",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ytshorts&q=ALL"
+            },
+            {
+              "tool": "ytshorttags",
+              "method": "GET",
+              "title": "Теги Shorts",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ytshorttags&q=ALL"
+            },
+            {
+              "tool": "ytrising",
+              "method": "GET",
+              "title": "Рост каналов",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ytrising&q=ALL"
+            }
+          ]
+        },
+        {
+          "title": "Видео канала",
+          "scope": "Свежие публикации канала из RSS. Метод выдаёт ссылки и просмотры, без скачивания файлов.",
+          "actors": [
+            "enoch.georgemuller/youtube-trending-video-scrapper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "channel",
+              "method": "GET",
+              "title": "Видео канала",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=channel&q=UC_x5XG1OV2P6uZZ5FSM9Ttw"
+            }
+          ]
+        },
+        {
+          "title": "Популярные видео",
+          "scope": "Сравните региональный рейтинг, суточный прирост и подборки по темам. Списки составляют разные источники.",
+          "actors": [
+            "apidojo/youtube-trending-scraper",
+            "scraper-engine/youtube-trending-scraper",
+            "api-empire/youtube-trending-scraper",
+            "scrapio/youtube-trending-scraper",
+            "simpleapi/youtube-trending-scraper",
+            "scrapier/youtube-trending-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "ytregional",
+              "method": "GET",
+              "title": "Видео по странам",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ytregional&q=RU"
+            },
+            {
+              "tool": "ytdaily",
+              "method": "GET",
+              "title": "Прирост за сутки",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ytdaily&q=all"
+            },
+            {
+              "tool": "ytvideos",
+              "method": "GET",
+              "title": "По темам",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ytvideos&q=all"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Google",
+      "count": 6,
+      "tasks": [
+        {
+          "title": "Растущие запросы",
+          "scope": "Открытая лента Google Trends по странам и новости к каждой теме. Объём запросов примерный.",
+          "actors": [
+            "easyapi/google-realtime-trends-data-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "googletrends",
+              "method": "GET",
+              "title": "Поисковые тренды",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=googletrends&q=RU"
+            },
+            {
+              "tool": "googlestories",
+              "method": "GET",
+              "title": "Новости по запросам",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=googlestories&q=RU"
+            }
+          ]
+        },
+        {
+          "title": "Изменение интереса",
+          "scope": "Архив за 48 часов по США. Можно найти растущие темы в топе. Истории по произвольной фразе нет.",
+          "actors": [
+            "scraper-engine/google-trends-scraper",
+            "api-empire/google-trends-scraper",
+            "scrapier/google-trends-scraper",
+            "scrapio/google-trends-scraper",
+            "simpleapi/google-trends-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "googlehistory",
+              "method": "GET",
+              "title": "История за 48 часов",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=googlehistory&q=rising"
+            },
+            {
+              "tool": "googletrends",
+              "method": "GET",
+              "title": "Поисковые тренды",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=googletrends&q=RU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reddit",
+      "count": 3,
+      "tasks": [
+        {
+          "title": "Поиск постов",
+          "scope": "Ищем в заголовках и названиях сообществ за семь дней. Выборка ограничена дневными топами r/all.",
+          "actors": [
+            "agentx/reddit-searcher"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "redditsearch",
+              "method": "GET",
+              "title": "Поиск за неделю",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=redditsearch&q=r%2Fpics"
+            }
+          ]
+        },
+        {
+          "title": "Посты и сообщества",
+          "scope": "Архив по дням с 2020 года, активные сообщества и недавние обсуждения. Глубина зависит от источника.",
+          "actors": [
+            "scrapestorm/reddit-trends-posts-scraper---cheap",
+            "easyapi/reddit-trends-scraper"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "redditday",
+              "method": "GET",
+              "title": "Архив по дням",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=redditday&q=latest"
+            },
+            {
+              "tool": "redditsubs",
+              "method": "GET",
+              "title": "Сообщества",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=redditsubs&q=week"
+            },
+            {
+              "tool": "reddittop",
+              "method": "GET",
+              "title": "Обсуждаемые посты",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=reddittop&q=all"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Несколько площадок",
+      "count": 3,
+      "tasks": [
+        {
+          "title": "Обзор площадок",
+          "scope": "Отдельные подборки по трём видеоплощадкам и по стране. Для каждой сохраняем её собственный рейтинг.",
+          "actors": [
+            "manju4k/social-media-trend-scraper-6-in-1-ai-analysis"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "videomix",
+              "method": "GET",
+              "title": "Видео на трёх площадках",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=videomix&q=beauty"
+            },
+            {
+              "tool": "crosscharts",
+              "method": "GET",
+              "title": "Топы страны",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=crosscharts&q=RU"
+            }
+          ]
+        },
+        {
+          "title": "Вовлечённость публикаций",
+          "scope": "Сравните ролики или вставьте свои показатели. Для расчёта нужны просмотры, лайки и комментарии.",
+          "actors": [
+            "violet_pluto/social-media-trending-post-analyzer"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "videomix",
+              "method": "GET",
+              "title": "Видео на трёх площадках",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=videomix&q=beauty"
+            },
+            {
+              "tool": "poststats",
+              "method": "POST",
+              "title": "Вовлечённость постов",
+              "body": {
+                "items": [
+                  {
+                    "text": "Обзор",
+                    "views": 12500,
+                    "likes": 800,
+                    "comments": 75
+                  },
+                  {
+                    "text": "Инструкция",
+                    "views": 16000,
+                    "likes": 670,
+                    "comments": 130
+                  },
+                  {
+                    "text": "Анонс",
+                    "views": 1720,
+                    "likes": 105,
+                    "comments": 24
+                  }
+                ]
+              },
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=poststats"
+            },
+            {
+              "tool": "tagpairs",
+              "method": "POST",
+              "title": "Пары хештегов",
+              "body": {
+                "items": [
+                  "#дизайн #интерфейсы #код",
+                  "#Дизайн #код",
+                  "#интерфейсы #макет"
+                ]
+              },
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=tagpairs"
+            }
+          ]
+        },
+        {
+          "title": "Рост тем",
+          "scope": "Изучите обсуждения в X и ролики TikTok. Для сравнения периодов передайте два набора текстов.",
+          "actors": [
+            "algorithms-johnson/soctrend-ai"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "xday",
+              "method": "GET",
+              "title": "Топ за сутки",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=xday&q=ALL"
+            },
+            {
+              "tool": "ttvideos",
+              "method": "GET",
+              "title": "Видео недели",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=ttvideos&q=all"
+            },
+            {
+              "tool": "growth",
+              "method": "POST",
+              "title": "Рост тем",
+              "body": {
+                "previous": [
+                  "#Дизайн и #видео",
+                  "#Код",
+                  "#Код"
+                ],
+                "items": [
+                  "#Дизайн и #видео",
+                  "#Дизайн #Код",
+                  "#Музыка"
+                ]
+              },
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=growth"
+            },
+            {
+              "tool": "topicmatch",
+              "method": "POST",
+              "title": "Похожие заголовки",
+              "body": {
+                "items": [
+                  "Вышла новая версия редактора",
+                  "Новая версия редактора вышла",
+                  "Обзор мобильных игр",
+                  "Игры для смартфона"
+                ]
+              },
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=topicmatch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Truth Social",
+      "count": 2,
+      "tasks": [
+        {
+          "title": "Теги и публикации",
+          "scope": "Источник не возвращает публичный рейтинг с нашего сервера. Для этой группы внутреннего метода пока нет.",
+          "actors": [
+            "igview-owner/truth-social-trending-hashtags-tracker",
+            "muhammetakkurtt/truthsocial-trends-scraper"
+          ],
+          "coverage": "unavailable",
+          "examples": []
+        }
+      ]
+    },
+    {
+      "name": "Авиабилеты",
+      "count": 1,
+      "tasks": [
+        {
+          "title": "Цены по датам",
+          "scope": "Календарь на маршрутах Ryanair и помесячная динамика Авиасейлс. Итоговую цену проверьте у продавца.",
+          "actors": [
+            "scraped/flight-price-trends"
+          ],
+          "coverage": "partial",
+          "examples": [
+            {
+              "tool": "flightdays",
+              "method": "GET",
+              "title": "Календарь Ryanair",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=flightdays&q=STN-DUB-next"
+            },
+            {
+              "tool": "flightyear",
+              "method": "GET",
+              "title": "Цены по месяцам",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=flightyear&q=MOW-LED"
+            },
+            {
+              "tool": "flightoffers",
+              "method": "GET",
+              "title": "Примеры перелётов",
+              "url": "https://tools.crrl.ru/api/v1/social/?tool=flightoffers&q=MOW-LED"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

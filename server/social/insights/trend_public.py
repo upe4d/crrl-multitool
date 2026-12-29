@@ -4,14 +4,8 @@ from email.utils import parsedate_to_datetime
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree
 import json
-import re
-import unicodedata
-
-from sources import document, get, label, num, stamp
-
-
-def normalized(value):
-    return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
+from sources import get
+import trend_x as x
 
 
 def safe_url(url, fallback):
@@ -22,33 +16,6 @@ def safe_url(url, fallback):
         except ValueError:
             pass
     return fallback
-
-
-def region_path(region):
-    from sources import X_REGIONS
-    return X_REGIONS[region]
-
-
-def snapshots(doc):
-    """Снимки могут идти не каждый час. Считаем попадания, а не часы подряд."""
-    result = {}
-    for card in doc.select("ol.trend-card__list")[:24]:
-        header = card.find_previous_sibling("h3")
-        if not header or not header.get("data-timestamp"):
-            continue
-        moment = stamp(header["data-timestamp"])
-        points = {}
-        for pos, entry in enumerate(card.select("li")[:50], 1):
-            name = label(entry.select_one("a.trend-link"))
-            if not name:
-                continue
-            count = entry.select_one(".tweet-count[data-count]")
-            points[normalized(name)] = (name, pos, num(count["data-count"]) if count else None)
-        if points:
-            result[moment] = points
-    if not result:
-        raise ValueError("Нет срезов позиций")
-    return sorted(result.items())
 
 
 def trends_day(history):
@@ -75,9 +42,7 @@ def trends_day(history):
 
 
 def trends_item(history, q):
-    key = normalized(q)
-    if q == "top":
-        key = min(history[-1][1], key=lambda k: history[-1][1][k][1])
+    key = x.target_key(history, q)
     matches = [items[key][0] for _, items in history if key in items]
     if not matches:
         return []
@@ -88,26 +53,6 @@ def trends_item(history, q):
         rows.append(dict(date=moment, text=name, position=position, posts=posts,
                          url="https://x.com/search?q="+quote(name, safe="")))
     return rows
-
-
-def x_tags(region):
-    url = "https://getdaytrends.com/"+region_path(region)
-    doc = document(url)
-    found = {}
-    for table in doc.select("table.ranking.top"):
-        for tr in table.select("tr"):
-            name = label(tr.select_one("td.main a"))
-            if not name.startswith("#"):
-                continue
-            metric = label(tr.select_one("td.details"))
-            match = re.fullmatch(r"([\d,]+)\s+(score|hours?|hrs?)", metric, re.I)
-            if not match:
-                continue
-            item = found.setdefault(normalized(name), dict(text=name, trendScore=None, hours=None,
-                                    url="https://x.com/search?q="+quote(name, safe="")))
-            field = "trendScore" if match[2].lower() == "score" else "hours"
-            item[field] = num(match[1])
-    return list(found.values()), url
 
 
 def google_stories(country):
@@ -176,11 +121,14 @@ def cross_charts(region):
 
 
 def fetch(tool, q, region):
-    if tool == "xtags":
-        return x_tags(q)
-    if tool in {"xday", "xhistory"}:
-        url = "https://trends24.in/"+region_path(region if tool == "xhistory" else q)
-        history = snapshots(document(url))
+    if tool == "xcompare":
+        return x.compare(q, region)
+    if tool in {"xtags", "xday", "xhistory", "xrelated"}:
+        history, url = x.history(region if tool in {"xhistory", "xrelated"} else q)
+        if tool == "xtags":
+            return x.tags(history), url
+        if tool == "xrelated":
+            return x.related(history, q), url
         return (trends_day(history) if tool == "xday" else trends_item(history, q)), url
     if tool == "googlehistory":
         return google_window(q)

@@ -1,4 +1,4 @@
-import {$,el,button,link,clipboard,tones} from './model.js?v=29g';
+import {$,el,button,link,clipboard,tones} from './model.js?v=29h';
 
 const base=location.origin+'/api/v1/social/';
 export function build(tool,meta,fields={}){
@@ -93,70 +93,103 @@ export function docs(catalog,go){
   if(api.open)render();
 }
 
-// В каталоге множество однотипных предложений. Показываем доступные задачи по каждой группе.
-const equivalents={
-  'TikTok':'ttvideos tttagrank tttags ttengagement ttcreators ttsongs ttsounds',
-  'X / Twitter':'xtrends xday xhistory xtags',
-  'YouTube':'ytshorts ytshorttags ytrising ytvideos yttrailers ytdaily ytregional ytchart ytcountries',
-  'Google':'googletrends googlestories googlehistory googlenews',
-  'Reddit':'redditday redditsearch redditsubs reddittop',
-  'Несколько площадок':'crosscharts videomix topicmatch poststats growth tagpairs',
-  'Авиабилеты':'flightyear flightoffers flightdays'
-};
-function alternatives(group,catalog,go){
-  const host=$('#localTools');
-  host.replaceChildren();
-  const keys=equivalents[group]?.split(' ')||[];
-  if(!keys.length){
-    el('p',host,'Общий рейтинг Truth Social с нашего сервера недоступен. Ссылки ниже ведут на внешние сервисы.');
-    return;
+// Каждый внешний сервис относится к одной задаче. Для своих методов используем тот же
+// генератор параметров, что в справочнике API. Поиск выполняется локально.
+function matches(group,words){
+  const tasks=[];
+  for(const item of group.tasks){
+    const labels=[group.name,item.title,item.scope,...item.examples.flatMap(ex=>[ex.title,ex.tool])];
+    const part=labels.join(' ').toLowerCase().replaceAll('ё','е');
+    const actors=item.actors.filter(slug=>words.every(w=>part.includes(w)||slug.toLowerCase().includes(w)));
+    if(actors.length)tasks.push({...item,actors});
   }
-  el('h3',host,'В Мультитуле');
-  const board=el('div',host,'','equivalents');
-  for(const key of keys){
-    const meta=catalog[key];
-    const action=button(board,'',()=>{
-      $('#reference').open=false;
-      go(key,key==='tagpairs'?'tags':'charts',true);
-      $('.work').scrollIntoView({block:'start'});
-      $('#submit').focus({preventScroll:true});
-    });
-    action.style.setProperty('--tone',tones[meta.platform]||'#bcef85');
-    el('b',action,meta.title);
-    el('small',action,key);
+  return {...group,tasks,count:tasks.reduce((n,t)=>n+t.actors.length,0)};
+}
+function exampleRow(host,ex,catalog,go){
+  const key=ex.tool, meta=catalog[key], params=new URL(ex.url).searchParams;
+  const fields={q:params.get('q'),country:params.get('country')};
+  const request=build(key,meta,fields);
+  const row=el('div',host,'','task-method');
+  const open=button(row,'',()=>{
+    $('#reference').open=false;
+    go(key,key==='tagpairs'?'tags':'charts',true);
+    if(key==='redditday'&&fields.q==='latest')$('#q').value='';
+    if(meta.choices&&meta.choices.includes(fields.q))$('#option').value=fields.q;
+    if(meta.country&&meta.country.includes(fields.country))$('#country').value=fields.country;
+    $('#request').dispatchEvent(new Event('input'));
+    $('.work').scrollIntoView({block:'start'});
+    $('#submit').focus({preventScroll:true});
+  });
+  open.className='task-open';
+  open.dataset.tool=key;
+  open.setAttribute('aria-label','Открыть '+meta.title+' с примером');
+  el('span',open,meta.title);
+  el('code',open,key);
+  const lang=meta.method==='GET'?'URL':'cURL';
+  const copy=button(row,lang,()=>clipboard(copy,codeFor(request,lang)));
+  copy.className='task-copy';
+  copy.title='Скопировать '+lang+' для '+key;
+  copy.setAttribute('aria-label',copy.title);
+}
+function displayTask(host,item,catalog,go){
+  const card=el('section',host,'','task-card');
+  el('h3',card,item.title);
+  el('p',card,item.scope);
+  const examples=el('div',card,'','task-examples');
+  for(const ex of item.examples)exampleRow(examples,ex,catalog,go);
+  const details=el('details',card);
+  el('summary',details,'На Apify · '+item.actors.length);
+  const list=el('div',details,'','task-originals');
+  for(const slug of item.actors){
+    const [owner,name]=slug.split('/');
+    const a=link(list,'','https://apify.com/'+slug);
+    el('b',a,name);
+    el('small',a,owner+' ↗');
   }
 }
 
 export function reference(catalog,go){
-  const fold=$('#reference');
-  let ready=false;
-  fold.addEventListener('toggle',async()=>{
-    if(!fold.open||ready)return;
-    const host=$('#actors');
+  const fold=$('#reference'),host=$('#localTools'),tabs=$('#breakdown'),search=$('#lookupActor');
+  let ready=false,busy=false;
+  async function load(){
+    if(!fold.open||ready||busy)return;
+    busy=true;
+    host.textContent='Загружаем справочник…';
     try{
-      const data=await fetch('./references.json?v=29g');
+      const data=await fetch('/api/v1/social/alternatives.json?v=29h');
       if(!data.ok)throw Error();
-      const names=await data.json();
-      ready=true;
+      const {groups}=await data.json();
+      let active=groups[0].name,filtered=groups;
       const draw=group=>{
-        for(const node of $('#breakdown').children)node.setAttribute('aria-pressed',String(node.dataset.group===group));
+        active=group.name;
+        for(const node of tabs.children)node.setAttribute('aria-pressed',String(node.dataset.group===active));
         host.replaceChildren();
-        alternatives(group,catalog,go);
-        $('#outside').textContent='На Apify · '+group+' ('+names[group].length+')';
-        for(const slug of names[group]){
-          const [owner,app]=slug.split('/');
-          const a=link(host,'','https://apify.com/'+slug);
-          el('b',a,app);
-          el('small',a,owner+' ↗');
-        }
-        host.scrollTop=0;
+        host.style.setProperty('--tone',tones[active]||'#bcef85');
+        for(const item of group.tasks)displayTask(host,item,catalog,go);
       };
-      for(const [group,slugs] of Object.entries(names)){
-        const chip=button($('#breakdown'),group+' · '+slugs.length,()=>draw(group));
-        chip.dataset.group=group;
-        chip.style.setProperty('--tone',tones[group]||'#bcef85');
-      }
-      draw(Object.keys(names)[0]);
-    }catch{host.textContent='Не удалось получить список. Откройте каталог на GitHub.'}
-  });
+      const filter=()=>{
+        const words=search.value.toLowerCase().replaceAll('ё','е').trim().split(/\s+/).filter(Boolean);
+        filtered=words.length?groups.map(g=>matches(g,words)).filter(g=>g.count>0):groups;
+        tabs.replaceChildren();
+        if(!filtered.length){
+          host.textContent='Совпадений нет. Введите название площадки, задачи или метода.';
+          return;
+        }
+        for(const group of filtered){
+          const chip=button(tabs,group.name+' · '+group.count,()=>draw(group));
+          chip.dataset.group=group.name;
+          chip.style.setProperty('--tone',tones[group.name]||'#bcef85');
+        }
+        draw(filtered.find(g=>g.name===active)||filtered[0]);
+      };
+      search.oninput=filter;
+      filter();
+      ready=true;
+    }catch{
+      host.textContent='Не удалось загрузить список. ';
+      button(host,'Повторить',load);
+    }finally{busy=false}
+  }
+  fold.addEventListener('toggle',load);
+  if(fold.open)load();
 }

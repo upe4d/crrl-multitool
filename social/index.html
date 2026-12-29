@@ -6,9 +6,9 @@
   <meta name="description" content="Публикации, тренды, комментарии, отзывы и реклама. Поиск по площадкам, анализ текстов и экспорт в CSV или JSON.">
   <title>Соцсети и аналитика · Мультитул</title>
   <link rel="icon" type="image/png" sizes="192x192" href="/pwa/avatar-192.png?v=20261108-1">
-  <link rel="stylesheet" href="style.css?v=29g">
+  <link rel="stylesheet" href="style.css?v=29h">
   <script defer src="lib/papaparse.min.js"></script>
-  <script type="module" src="app.js?v=29g"></script>
+  <script type="module" src="app.js?v=29h"></script>
 </head>
 <body>
 <main>
@@ -46,7 +46,7 @@
               <option value="next" selected>В следующем</option>
               <option value="later">Через два месяца</option>
             </select></label>
-            <label id="countryWrap" hidden>Страна<select id="country"></select></label>
+            <label id="countryWrap" hidden><span id="countryLabel">Страна</span><select id="country"></select></label>
             <label id="cursorWrap" hidden>До поста №<input id="cursor" inputmode="numeric" pattern="[1-9][0-9]{0,9}" maxlength="10" title="Положительный ID поста" placeholder="Любой"></label>
             <div class="pairs" id="texts" hidden>
               <label id="beforeWrap">Предыдущая выборка<textarea id="past" rows="4" placeholder="Один пост на строку"></textarea></label>
@@ -98,7 +98,7 @@
       <div class="row" id="player"></div>
       <div class="row" id="mapping"></div>
       <div class="row filters">
-        <input type="search" id="search" aria-label="Поиск по результатам" placeholder="Найти в выдаче">
+        <input type="search" id="search" aria-label="Поиск по результатам" placeholder="Фильтр">
         <span id="stats"></span>
         <button id="switchView" type="button" aria-controls="compact gridView">Таблица</button>
         <div class="row" id="actions"></div>
@@ -114,13 +114,17 @@
     </section>
     <details class="fold" id="reference">
       <summary>Тренды и бесплатные аналоги <span>81 позиция в каталоге</span></summary>
-      <p>Выберите площадку, чтобы открыть инструменты Мультитула. Ниже собраны внешние сервисы со словом trend в названии. Их функции пересекаются, часть сервисов платная.</p>
-      <p class="breakdown-note">Из них 43 посвящены TikTok. В том числе 14 позиций про хештеги, 13 про видео, 8 про авторов, 4 про музыку и звуки, ещё 4 охватывают сразу несколько форматов.</p>
-      <div id="breakdown" class="row"></div>
-      <div id="localTools"></div>
-      <h3 id="outside"></h3>
-      <div id="actors" tabindex="0" role="region" aria-labelledby="outside"></div>
-      <a href="https://github.com/cporter202/social-media-scraping-apis" target="_blank" rel="noopener noreferrer">Весь каталог Social Media Scraping APIs ↗</a>
+      <div class="ref-line">
+        <p>Выберите задачу или найдите сервис по названию. Откройте инструмент с примером или скопируйте запрос к нашему API.</p>
+        <input type="search" id="lookupActor" placeholder="Например, shorts или авторы" aria-label="Поиск по задачам, сервисам и методам" aria-controls="localTools">
+      </div>
+      <div id="breakdown" class="row" role="group" aria-label="Площадки каталога"></div>
+      <div id="localTools" aria-live="polite"></div>
+      <div class="row docs-links">
+        <a href="/api/v1/social/alternatives.json" download>Скачать соответствия в JSON</a>
+        <a href="https://github.com/cporter202/social-media-scraping-apis" target="_blank" rel="noopener noreferrer">Исходный каталог на GitHub ↗</a>
+      </div>
+      <p class="ref-note">Числа на вкладках показывают количество внешних сервисов. Функции совпадают частично. Некоторые сервисы Apify платные, наши примеры их не вызывают.</p>
     </details>
   </div>
 
@@ -128,6 +132,7 @@
     <summary>Документация API <span id="total"></span></summary>
     <div class="row docs-links">
       <a href="/api/v1/social/">Методы JSON</a>
+      <a href="/api/v1/social/alternatives.json" download>Аналоги в JSON</a>
       <a href="/api/v1/social/openapi.json" download>Скачать OpenAPI</a>
       <a href="/api/v1/social/social.postman_collection.json" download>Коллекция Postman</a>
       <a href="/api/v1/social/multitool-social-php.zip" download>Скачать PHP-клиент и примеры</a>
@@ -137,7 +142,7 @@
       <section><h3>Открытые данные</h3><p>Ключ не нужен. До 30 запросов в минуту с одного IP. GET возвращает <code>tool</code>, <code>q</code>, <code>fetchedAt</code> в UTC и массив <code>items</code>. Кеш до 10 минут. Время получения может отличаться от даты данных.</p></section>
       <section><h3>История Telegram</h3><p>Подставьте <code>next_before_id</code> в <code>before_id</code>. Следующая страница содержит посты со строго меньшим ID. Остановитесь при <code>null</code>. Сохраняйте связку канала и ID. <a href="/api/v1/social/?tool=telegram&amp;q=trydarkside&amp;before_id=7019">Пример страницы</a></p></section>
       <section><h3>Анализ текста</h3><p>POST принимает <code>application/json</code> с массивом <code>items</code>. Для <code>growth</code> нужен и <code>previous</code>. До 500 записей на массив, 4 000 символов на текст и 512 КиБ на запрос. Ответ содержит <code>summary</code>. Тон текста определён приблизительно.</p></section>
-      <section><h3>История трендов</h3><p>Для <code>xhistory</code> параметр <code>country</code> задаёт регион, <code>q</code> задаёт тему. Без темы вернётся история лидера. В <code>redditday</code> передавайте дату <code>YYYY-MM-DD</code> в UTC. Без даты откроется последний выпуск.</p></section>
+      <section><h3>История трендов</h3><p>Для <code>xhistory</code> и <code>xrelated</code> передайте тему в <code>q</code> и регион в <code>country</code>. По умолчанию выбрана тема на первом месте. В <code>xcompare</code> укажите два разных региона, например <a href="/api/v1/social/?tool=xcompare&amp;q=RU-moscow&amp;country=RU-saint-petersburg">Москву и Санкт-Петербург</a>. В <code>redditday</code> передавайте дату <code>YYYY-MM-DD</code> в UTC. Без даты откроется последний выпуск.</p></section>
       <section><h3>Показатели публикаций</h3><p>Метод <code>poststats</code> принимает целые <code>views</code>, <code>likes</code> и <code>comments</code>. Поле <code>text</code> необязательно. Лайки и комментарии делятся на просмотры, результат выражен в процентах. При нуле просмотров он равен <code>null</code>.</p></section>
       <section><h3>Ограничения</h3><p>В Telegram <code>images</code> содержит временные ссылки, <code>views_count</code> может быть пустым или округлённым при <code>views_approximate=true</code>. Поиск рекламы зависит от открытой части библиотек. Пустая выборка не подтверждает отсутствие кампаний.</p></section>
     </div>

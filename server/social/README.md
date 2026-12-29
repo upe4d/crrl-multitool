@@ -2,13 +2,13 @@
 
 [Рабочий интерфейс](https://tools.crrl.ru/social/) · [Тренды](https://tools.crrl.ru/social/#googletrends) · [Документация](https://tools.crrl.ru/social/#api) · [Список методов](https://tools.crrl.ru/api/v1/social/)
 
-В API 70 методов GET для открытых данных и 8 методов POST для анализа. Внешние ключи не нужны. В [каталоге параметров](../../api/v1/social/catalog.json) для каждого метода указаны пример, допустимые параметры выбора, регион и поля результата. Скачайте [OpenAPI 3.0](../../api/v1/social/openapi.json) или импортируйте [коллекцию Postman](../../api/v1/social/social.postman_collection.json). В Postman можно поменять переменную `baseUrl`.
+В API 72 метода GET для открытых данных и 8 методов POST для анализа. Внешние ключи не нужны. В [каталоге параметров](../../api/v1/social/catalog.json) для каждого метода указаны пример, допустимые параметры выбора, регион и поля результата. Скачайте [OpenAPI 3.0](../../api/v1/social/openapi.json) или импортируйте [коллекцию Postman](../../api/v1/social/social.postman_collection.json). В Postman можно поменять переменную `baseUrl`.
 
 ## PHP без Composer
 
 [Скачать комплект PHP](../../api/v1/social/multitool-social-php.zip) · [Пример запуска](insights/example.php)
 
-В архиве есть клиент, восемь примеров в одном файле, справочник, OpenAPI и коллекция Postman. Для готового сайта достаточно подключить `Client.php` через `require`. Для проверки из консоли распакуйте архив и выполните в его папке одну из команд.
+В архиве есть клиент, десять примеров в одном файле, справочник, карта аналогов, OpenAPI и коллекция Postman. Для готового сайта достаточно подключить `Client.php` через `require`. Для проверки из консоли распакуйте архив и выполните в его папке одну из команд.
 
 ```bash
 php example.php trends RU
@@ -19,9 +19,11 @@ php example.php xhistory top RU
 php example.php reddit r/pics
 php example.php flights MOW-LED
 php example.php videos food
+php example.php cities RU-moscow RU-saint-petersburg
+php example.php related top RU
 ```
 
-Первая команда вернёт поисковые тренды. Вторая запросит до двух страниц канала `telegram`. Вместо второго `telegram` можно подставить имя другого открытого канала без `@`. Третья команда получит отзывы из Google Play и рассчитает среднюю оценку по выборке. Четвёртая сравнит частоту тем в двух наборах текстов. Остальные команды покажут историю темы X, найдут посты Reddit, вернут помесячные цены и рассчитают вовлечённость роликов сразу на нескольких площадках. Результат выводится в JSON, ошибки идут в stderr.
+Первая команда вернёт поисковые тренды. Вторая запросит до двух страниц канала `telegram`. Вместо второго `telegram` можно подставить имя другого открытого канала без `@`. Третья команда получит отзывы из Google Play и рассчитает среднюю оценку по выборке. Четвёртая сравнит частоту тем в двух наборах текстов. Остальные команды покажут историю темы X, найдут посты Reddit, вернут помесячные цены и рассчитают вовлечённость роликов сразу на нескольких площадках. Команда `cities` сравнит Москву и Санкт-Петербург, а `related` покажет соседние темы лидера российского топа. Результат выводится в JSON, ошибки идут в stderr.
 
 Для запросов из своего проекта скопируйте один файл [Client.php](insights/Client.php). Нужны PHP 8.1+ и расширение cURL. Не размещайте клиент в общедоступном каталоге.
 
@@ -77,7 +79,7 @@ curl -sS 'https://tools.crrl.ru/api/v1/social/?tool=growth' \
 | Приложения и отзывы | playsearch, applesearch, playreviews, applereviews |
 | Реклама | adsgoogle, adslinkedin |
 | Видео | ttvideos, tttagrank, ttengagement, igvideos, ytvideos, videomix, ytshorts, ytshorttags, ytrising, ytdaily, yttrailers |
-| История и подборки | xday, xhistory, xtags, googlehistory, googlestories, crosscharts, redditday, redditsearch, redditsubs |
+| История и подборки | xday, xhistory, xrelated, xcompare, xtags, googlehistory, googlestories, crosscharts, redditday, redditsearch, redditsubs |
 | Цены перелётов | flightyear, flightoffers, flightdays |
 | Анализ POST | sentiment, reviewstats, hashtags, growth, adstats, topicmatch, tagpairs, poststats |
 
@@ -85,7 +87,7 @@ curl -sS 'https://tools.crrl.ru/api/v1/social/?tool=growth' \
 
 ### Как работать с трендами
 
-[Сопоставление с 81 позицией каталога](https://tools.crrl.ru/social/#reference) группирует похожие задачи по площадкам. Кнопки «В Мультитуле» запускают наши обработчики. Список на Apify нужен для справки. Ни один метод не списывает кредиты Apify. Используем открытые рейтинги и архивы, поэтому выборка, глубина истории и метрики отличаются от коммерческих сервисов.
+[Карта 81 позиции](https://tools.crrl.ru/social/#reference) объединяет похожие задачи по площадкам. В [машиночитаемой версии](../../api/v1/social/alternatives.json) у каждой группы в `groups` есть список `tasks`. Поле `actors` содержит идентификаторы внешних сервисов, `scope` описывает границы замены. В `examples` указаны метод HTTP, адрес и тело для POST. Для поиска по названию переберите `groups[].tasks[].actors`. Значение `coverage: partial` означает пересечение функций, `unavailable` означает отсутствие рабочего аналога. Платные сервисы Apify не вызываются.
 
 | Задача | Метод и параметры | Что возвращается |
 | --- | --- | --- |
@@ -94,7 +96,9 @@ curl -sS 'https://tools.crrl.ru/api/v1/social/?tool=growth' \
 | Теги и авторы TikTok | `tttagrank&q=food`, `ttengagement&q=RU` | Первый метод считает теги в роликах подборки один раз на публикацию. Второй ранжирует авторов по средним показателям роликов. `shareRate` считает репосты отдельно |
 | YouTube Shorts | `ytshorts`, `ytshorttags`, `ytrising`. Передайте `q=ALL` или код из списка стран | Ролики, теги и каналы из [ChartsList](https://chartslist.com/youtube/shorts/). `viewsPerHour` означает скорость просмотров в час |
 | Видео и трейлеры | `ytdaily`, `yttrailers` | Суточный прирост просмотров по ChartsList и свежие трейлеры одного канала [Rotten Tomatoes Trailers](https://www.youtube.com/channel/UCi8e0iOVk1fEOogdfu4YgfA). Для трейлеров просмотры делятся на возраст ролика в часах, минимум один час |
-| Темы X | `xday&q=RU`, `xhistory&q=top&country=RU`, `xtags&q=RU` | До 24 срезов [Trends24](https://trends24.in/). Значение `top` выбирает лидера, другое значение ищет тему целиком. Кодируйте # как %23. Пропуски позиций передаются как null. Хештеги и баллы берутся из [GetDayTrends](https://getdaytrends.com/) |
+| Темы X | `xday&q=RU`, `xhistory&q=top&country=RU`, `xtags&q=RU` | Открытые рейтинги [Vlivetricks](https://twitter-trends.vlivetricks.com/russia) за сутки. Число срезов зависит от региона, время приблизительное. Значение `top` выбирает лидера, другое значение ищет тему целиком. Кодируйте # как %23. Пропуски позиций и недоступное число публикаций передаются как null. В `xtags` суммируем 51 минус место тега за каждый срез, `hours` считает разные часы UTC с наблюдениями |
+| Регионы X | `xcompare&q=RU-moscow&country=RU-saint-petersburg` | Введите два разных региона из справочника с учётом регистра. В ответе `rankA` и `rankB` относятся к первому и второму регионам. Разница равна `rankB - rankA` и отсутствует, если тема попала только в один топ. Срезы могут быть сделаны в разное время |
+| Совпадения в X | `xrelated&q=top&country=RU` | Процент совпадения равен 100 × число срезов с обеими темами / число срезов хотя бы с одной темой. Результат ограничен 100 соседними темами. Совпадение по времени не устанавливает тематическую связь |
 | Google | `googlestories&q=RU`, `googlehistory&q=rising` | [Новости по запросам](https://trends.google.com/trending/rss?geo=RU) и архив США за 48 часов из [TrendingTopics](https://github.com/mzaiger/TrendingTopics). Выберите fresh для новых тем, volume для объёма или rising для роста относительно среза 4 часа назад |
 | Топы страны | `crosscharts&q=RU` | По 10 позиций Google, X и YouTube. В ответе поле `sources` содержит три ссылки. Место относится к одной сети |
 | Reddit | `redditday&q=latest`, `redditsearch&q=r/pics`, `redditsubs&q=week` | [Дневные списки r/all](https://github.com/mgerb/top-of-reddit). Можно передать прошедшую дату YYYY-MM-DD с 2020 года. У архива бывают пропуски. За семь дней поиск находит слова в заголовке и названии сообщества или точное r/имя. Повторные публикации с одним URL считаются один раз по наибольшему баллу. Для сводки за день укажите day |
@@ -138,6 +142,8 @@ npm ci --ignore-scripts --no-audit --no-fund
 runuser -u www-data -- ../bin/python -I test_insights.py
 runuser -u www-data -- ../bin/python -I test_trends.py
 ```
+
+Обработчики X делят обезличенный кеш на регион в файлах `places-*`. Срок действия пять минут. Формулировки поисковых запросов в этот кеш не записываются.
 
 Проверьте пути к PHP-обработчикам, бинарным файлам и права на кеш. Удаляйте файлы `data-*` старше часа в каталоге кеша. Для обновления спецификаций и ZIP после изменения каталога, клиента, примеров или документации запустите в корне проекта `python3 server/social/insights/export_api.py --search`. Параметр `--search` обновляет ссылки методов в общем поиске Мультитула и сохраняет остальные записи. Данные для примеров и пути API не требуют токенов. Компонент рекламы запускается только с провайдером local.
 

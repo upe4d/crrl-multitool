@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Мультитул · Соцсети",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous. Подробные примеры в catalog.json."
   },
   "servers": [
@@ -96,7 +96,9 @@
                 "redditsubs",
                 "flightyear",
                 "flightoffers",
-                "flightdays"
+                "flightdays",
+                "xcompare",
+                "xrelated"
               ]
             }
           },
@@ -388,6 +390,14 @@
               "flightdays": {
                 "summary": "flightdays",
                 "value": "STN-DUB-next"
+              },
+              "xcompare": {
+                "summary": "xcompare",
+                "value": "RU-moscow"
+              },
+              "xrelated": {
+                "summary": "xrelated",
+                "value": "top"
               }
             }
           },
@@ -395,7 +405,7 @@
             "in": "query",
             "name": "country",
             "required": false,
-            "description": "Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US), xhistory (по умолчанию ALL, список в catalog.json).",
+            "description": "Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US), xhistory и xrelated (регион, по умолчанию ALL), xcompare (второй регион). Коды городов чувствительны к регистру, см. catalog.json.",
             "schema": {
               "type": "string",
               "enum": [
@@ -411,8 +421,87 @@
                 "KZ",
                 "PL",
                 "RU",
+                "RU-chelyabinsk",
+                "RU-irkutsk",
+                "RU-kazan",
+                "RU-khabarovsk",
+                "RU-krasnodar",
+                "RU-krasnoyarsk",
+                "RU-moscow",
+                "RU-nizhny-novgorod",
+                "RU-novosibirsk",
+                "RU-omsk",
+                "RU-perm",
+                "RU-saint-petersburg",
+                "RU-samara",
+                "RU-ufa",
+                "RU-vladivostok",
+                "RU-volgograd",
+                "RU-voronezh",
+                "RU-yekaterinburg",
                 "TR",
-                "US"
+                "US",
+                "US-albuquerque",
+                "US-atlanta",
+                "US-austin",
+                "US-baltimore",
+                "US-baton-rouge",
+                "US-birmingham",
+                "US-boston",
+                "US-charlotte",
+                "US-chicago",
+                "US-cincinnati",
+                "US-cleveland",
+                "US-colorado-springs",
+                "US-columbus",
+                "US-denver",
+                "US-detroit",
+                "US-el-paso",
+                "US-fresno",
+                "US-greensboro",
+                "US-harrisburg",
+                "US-honolulu",
+                "US-houston",
+                "US-indianapolis",
+                "US-jackson",
+                "US-jacksonville",
+                "US-kansas-city",
+                "US-las-vegas",
+                "US-long-beach",
+                "US-los-angeles",
+                "US-louisville",
+                "US-memphis",
+                "US-mesa",
+                "US-miami",
+                "US-milwaukee",
+                "US-minneapolis",
+                "US-nashville",
+                "US-new-haven",
+                "US-new-orleans",
+                "US-new-york",
+                "US-norfolk",
+                "US-oklahoma-city",
+                "US-omaha",
+                "US-orlando",
+                "US-philadelphia",
+                "US-phoenix",
+                "US-pittsburgh",
+                "US-portland",
+                "US-providence",
+                "US-raleigh",
+                "US-richmond",
+                "US-sacramento",
+                "US-salt-lake-city",
+                "US-san-antonio",
+                "US-san-diego",
+                "US-san-francisco",
+                "US-san-jose",
+                "US-seattle",
+                "US-tallahassee",
+                "US-tampa",
+                "US-tucson",
+                "US-virginia-beach",
+                "US-washington"
               ]
             }
           },
@@ -646,6 +735,12 @@
                       "$ref": "#/components/schemas/Result_flightdays"
                     },
                     {
+                      "$ref": "#/components/schemas/Result_xcompare"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_xrelated"
+                    },
+                    {
                       "$ref": "#/components/schemas/Directory"
                     }
                   ]
@@ -752,7 +847,7 @@
             }
           }
         },
-        "description": "**telegram** · Telegram · Посты канала\n\n**channel** · YouTube · Видео канала\n\n**comments** · YouTube · Комментарии к видео\n\n**subtitles** · YouTube · Субтитры\n\n**ttprofile** · TikTok · Профиль\n\n**ttfeed** · TikTok · Рекомендации\n\n**tiktok** · TikTok · Код плеера\n\n**instagram** · Instagram · Публикации и Reels\n\n**reddit** · Reddit · Карточка поста\n\n**redditlinks** · Reddit · Упоминания на Hacker News\n\n**bluesky** · Bluesky · Публикации автора\n\n**trends** · Mastodon · Популярные теги\n\n**pinterest** · Pinterest · Пины профиля\n\n**vimeo** · Vimeo · Карточка видео\n\n**dailymotion** · Dailymotion · Карточка видео\n\n**hn** · Hacker News · Популярные публикации\n\n**googletrends** · Google · Поисковые тренды. q = RU, US, GB, KZ, DE, FR, UA, BY, UZ, GE, AM, AZ, KG, IN, JP, KR, BR, CA, AU, IT, ES, TR, PL, NL, CH, SE, PT, ID, MX, AE, AR, AT, BE, CZ, DK, GR, HU, IE, IL, NO, NZ, PH, RO, SG, TH, ZA, FI, CO, EG, SA, VN, TW, MY, PK, NG\n\n**googlenews** · Google · Новости. q = RU, US, GB, DE, FR\n\n**tttags** · TikTok · Хештеги недели\n\n**ttsongs** · TikTok · Песни\n\n**ttsounds** · TikTok · Звуки\n\n**ttcreators** · TikTok · Авторы. q = RU, US, ALL\n\n**ytregional** · YouTube · Видео по странам. q = RU, US, GB, DE, FR\n\n**ytchart** · YouTube · Клипы за сутки\n\n**ytcountries** · YouTube · В трендах разных стран\n\n**xtrends** · X / Twitter · Обсуждаемые темы. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA\n\n**spotifychart** · Spotify · Мировой чарт\n\n**wikitop** · Википедия · Популярные статьи. q = ru, en, de, fr, es\n\n**bskytrends** · Bluesky · Темы дня\n\n**reddittop** · Reddit · Обсуждаемые посты\n\n**gittrends** · GitHub · Растущие проекты. q = daily, weekly, monthly\n\n**producthunt** · Product Hunt · Запуски продуктов\n\n**apprank** · Apple · Бесплатные приложения. q = RU, US, GB, DE, FR, KZ\n\n**podcasts** · Apple · Подкасты. q = RU, US, GB, DE, FR, KZ\n\n**mastolinks** · Mastodon · Ссылки\n\n**mastoposts** · Mastodon · Посты\n\n**taghistory** · Mastodon · Динамика тега\n\n**tagfeed** · Mastodon · Публикации по тегу\n\n**bskyreplies** · Bluesky · Ответы к посту\n\n**hnsearch** · Hacker News · Поиск по комментариям\n\n**hncomments** · Hacker News · Ветка обсуждения\n\n**playreviews** · Google Play · Отзывы Android\n\n**applereviews** · App Store · Отзывы iOS\n\n**adsgoogle** · Google Ads · Поиск рекламодателя\n\n**adslinkedin** · LinkedIn · Поиск по объявлениям\n\n**playsearch** · Google Play · Найти приложение\n\n**applesearch** · App Store · Найти приложение\n\n**ttvideos** · TikTok · Видео недели. q = all, beauty, comedy, education, fashion, finance, fitness, food, gaming, home-decor, music, parenting, pets, small-business, tech-ai, travel\n\n**tttagrank** · TikTok · Теги в роликах. q = all, beauty, comedy, education, fashion, finance, fitness, food, gaming, home-decor, music, parenting, pets, small-business, tech-ai, travel\n\n**ttengagement** · TikTok · Вовлечённость. q = RU, US, ALL\n\n**igvideos** · Instagram · Популярное в Instagram. q = art, beauty, fashion, fitness, food, home-decor, music, parenting, pets, photography, real-estate, small-business, travel, weddings, wellness\n\n**ytvideos** · YouTube · По темам. q = all, beauty, business, cars, diy, education, finance, fitness, food, gaming, health, music, parenting, photography, tech-ai, travel\n\n**videomix** · Сравнение · Видео на трёх площадках. q = beauty, fitness, food, music, parenting, travel\n\n**ytshorts** · YouTube · Shorts. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytshorttags** · YouTube · Теги Shorts. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytrising** · YouTube · Рост каналов. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytdaily** · YouTube · Прирост за сутки\n\n**yttrailers** · YouTube · Трейлеры\n\n**xday** · X / Twitter · Топ за сутки. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA\n\n**xhistory** · X / Twitter · История темы\n\n**xtags** · X / Twitter · Теги за сутки. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA\n\n**googlehistory** · Google · История за 48 часов. q = fresh, volume, rising\n\n**googlestories** · Google · Новости по запросам. q = RU, US, GB, KZ, DE, FR, UA, BY, UZ, GE, AM, AZ, KG, IN, JP, KR, BR, CA, AU, IT, ES, TR, PL, NL, CH, SE, PT, ID, MX, AE, AR, AT, BE, CZ, DK, GR, HU, IE, IL, NO, NZ, PH, RO, SG, TH, ZA, FI, CO, EG, SA, VN, TW, MY, PK, NG\n\n**crosscharts** · Сравнение · Топы страны. q = RU, US, GB, DE, FR\n\n**redditday** · Reddit · Архив по дням\n\n**redditsearch** · Reddit · Поиск за неделю\n\n**redditsubs** · Reddit · Сообщества. q = week, day\n\n**flightyear** · Авиабилеты · Цены по месяцам\n\n**flightoffers** · Авиабилеты · Примеры перелётов\n\n**flightdays** · Авиабилеты · Календарь Ryanair"
+        "description": "**telegram** · Telegram · Посты канала\n\n**channel** · YouTube · Видео канала\n\n**comments** · YouTube · Комментарии к видео\n\n**subtitles** · YouTube · Субтитры\n\n**ttprofile** · TikTok · Профиль\n\n**ttfeed** · TikTok · Рекомендации\n\n**tiktok** · TikTok · Код плеера\n\n**instagram** · Instagram · Публикации и Reels\n\n**reddit** · Reddit · Карточка поста\n\n**redditlinks** · Reddit · Упоминания на Hacker News\n\n**bluesky** · Bluesky · Публикации автора\n\n**trends** · Mastodon · Популярные теги\n\n**pinterest** · Pinterest · Пины профиля\n\n**vimeo** · Vimeo · Карточка видео\n\n**dailymotion** · Dailymotion · Карточка видео\n\n**hn** · Hacker News · Популярные публикации\n\n**googletrends** · Google · Поисковые тренды. q = RU, US, GB, KZ, DE, FR, UA, BY, UZ, GE, AM, AZ, KG, IN, JP, KR, BR, CA, AU, IT, ES, TR, PL, NL, CH, SE, PT, ID, MX, AE, AR, AT, BE, CZ, DK, GR, HU, IE, IL, NO, NZ, PH, RO, SG, TH, ZA, FI, CO, EG, SA, VN, TW, MY, PK, NG\n\n**googlenews** · Google · Новости. q = RU, US, GB, DE, FR\n\n**tttags** · TikTok · Хештеги недели\n\n**ttsongs** · TikTok · Песни\n\n**ttsounds** · TikTok · Звуки\n\n**ttcreators** · TikTok · Авторы. q = RU, US, ALL\n\n**ytregional** · YouTube · Видео по странам. q = RU, US, GB, DE, FR\n\n**ytchart** · YouTube · Клипы за сутки\n\n**ytcountries** · YouTube · В трендах разных стран\n\n**xtrends** · X / Twitter · Обсуждаемые темы. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-moscow, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**spotifychart** · Spotify · Мировой чарт\n\n**wikitop** · Википедия · Популярные статьи. q = ru, en, de, fr, es\n\n**bskytrends** · Bluesky · Темы дня\n\n**reddittop** · Reddit · Обсуждаемые посты\n\n**gittrends** · GitHub · Растущие проекты. q = daily, weekly, monthly\n\n**producthunt** · Product Hunt · Запуски продуктов\n\n**apprank** · Apple · Бесплатные приложения. q = RU, US, GB, DE, FR, KZ\n\n**podcasts** · Apple · Подкасты. q = RU, US, GB, DE, FR, KZ\n\n**mastolinks** · Mastodon · Ссылки\n\n**mastoposts** · Mastodon · Посты\n\n**taghistory** · Mastodon · Динамика тега\n\n**tagfeed** · Mastodon · Публикации по тегу\n\n**bskyreplies** · Bluesky · Ответы к посту\n\n**hnsearch** · Hacker News · Поиск по комментариям\n\n**hncomments** · Hacker News · Ветка обсуждения\n\n**playreviews** · Google Play · Отзывы Android\n\n**applereviews** · App Store · Отзывы iOS\n\n**adsgoogle** · Google Ads · Поиск рекламодателя\n\n**adslinkedin** · LinkedIn · Поиск по объявлениям\n\n**playsearch** · Google Play · Найти приложение\n\n**applesearch** · App Store · Найти приложение\n\n**ttvideos** · TikTok · Видео недели. q = all, beauty, comedy, education, fashion, finance, fitness, food, gaming, home-decor, music, parenting, pets, small-business, tech-ai, travel\n\n**tttagrank** · TikTok · Теги в роликах. q = all, beauty, comedy, education, fashion, finance, fitness, food, gaming, home-decor, music, parenting, pets, small-business, tech-ai, travel\n\n**ttengagement** · TikTok · Вовлечённость. q = RU, US, ALL\n\n**igvideos** · Instagram · Популярное в Instagram. q = art, beauty, fashion, fitness, food, home-decor, music, parenting, pets, photography, real-estate, small-business, travel, weddings, wellness\n\n**ytvideos** · YouTube · По темам. q = all, beauty, business, cars, diy, education, finance, fitness, food, gaming, health, music, parenting, photography, tech-ai, travel\n\n**videomix** · Сравнение · Видео на трёх площадках. q = beauty, fitness, food, music, parenting, travel\n\n**ytshorts** · YouTube · Shorts. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytshorttags** · YouTube · Теги Shorts. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytrising** · YouTube · Рост каналов. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytdaily** · YouTube · Прирост за сутки\n\n**yttrailers** · YouTube · Трейлеры\n\n**xday** · X / Twitter · Топ за сутки. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-moscow, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**xhistory** · X / Twitter · История темы\n\n**xtags** · X / Twitter · Теги за сутки. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-moscow, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**googlehistory** · Google · История за 48 часов. q = fresh, volume, rising\n\n**googlestories** · Google · Новости по запросам. q = RU, US, GB, KZ, DE, FR, UA, BY, UZ, GE, AM, AZ, KG, IN, JP, KR, BR, CA, AU, IT, ES, TR, PL, NL, CH, SE, PT, ID, MX, AE, AR, AT, BE, CZ, DK, GR, HU, IE, IL, NO, NZ, PH, RO, SG, TH, ZA, FI, CO, EG, SA, VN, TW, MY, PK, NG\n\n**crosscharts** · Сравнение · Топы страны. q = RU, US, GB, DE, FR\n\n**redditday** · Reddit · Архив по дням\n\n**redditsearch** · Reddit · Поиск за неделю\n\n**redditsubs** · Reddit · Сообщества. q = week, day\n\n**flightyear** · Авиабилеты · Цены по месяцам\n\n**flightoffers** · Авиабилеты · Примеры перелётов\n\n**flightdays** · Авиабилеты · Календарь Ryanair\n\n**xcompare** · X / Twitter · Сравнение регионов. q = RU-moscow, ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**xrelated** · X / Twitter · Темы в одно время"
       },
       "post": {
         "summary": "Анализ записей",
@@ -1442,6 +1537,10 @@
             "format": "uri"
           },
           "phpKit": {
+            "type": "string",
+            "format": "uri"
+          },
+          "alternatives": {
             "type": "string",
             "format": "uri"
           }
@@ -2929,7 +3028,7 @@
         ]
       },
       "Result_xtrends": {
-        "description": "Изменение места относительно предыдущего среза Trends24. Число публикаций указано, когда оно доступно.",
+        "description": "Топ-50 с изменением места с прошлого среза. Нажмите на тему, чтобы увидеть её позиции за сутки. Время срезов приблизительное.",
         "type": "object",
         "properties": {
           "tool": {
@@ -5569,7 +5668,7 @@
         ]
       },
       "Result_xday": {
-        "description": "Темы из 24 срезов Trends24. Вверху те, что чаще попадали в топ-50. Нажмите на тему, чтобы увидеть историю.",
+        "description": "Какие темы чаще попадали в топ-50 за сутки. Число срезов зависит от региона. Нажмите на тему, чтобы увидеть историю.",
         "type": "object",
         "properties": {
           "tool": {
@@ -5643,7 +5742,7 @@
         ]
       },
       "Result_xhistory": {
-        "description": "Место темы или хештега за сутки. Оставьте поле пустым для текущего лидера. Прочерк означает, что тема не попала в топ-50 или число постов неизвестно.",
+        "description": "Место темы или хештега за сутки. Оставьте поле пустым для лидера. Прочерк означает, что тема отсутствовала в топ-50. Время срезов приблизительное.",
         "type": "object",
         "properties": {
           "tool": {
@@ -5707,7 +5806,86 @@
               "BR",
               "ES",
               "PL",
-              "CA"
+              "CA",
+              "RU-vladivostok",
+              "RU-volgograd",
+              "RU-voronezh",
+              "RU-yekaterinburg",
+              "RU-irkutsk",
+              "RU-kazan",
+              "RU-krasnodar",
+              "RU-krasnoyarsk",
+              "RU-moscow",
+              "RU-nizhny-novgorod",
+              "RU-novosibirsk",
+              "RU-omsk",
+              "RU-perm",
+              "RU-samara",
+              "RU-saint-petersburg",
+              "RU-ufa",
+              "RU-khabarovsk",
+              "RU-chelyabinsk",
+              "US-albuquerque",
+              "US-atlanta",
+              "US-baltimore",
+              "US-baton-rouge",
+              "US-birmingham",
+              "US-boston",
+              "US-washington",
+              "US-virginia-beach",
+              "US-harrisburg",
+              "US-honolulu",
+              "US-greensboro",
+              "US-denver",
+              "US-detroit",
+              "US-jackson",
+              "US-jacksonville",
+              "US-indianapolis",
+              "US-kansas-city",
+              "US-cleveland",
+              "US-colorado-springs",
+              "US-columbus",
+              "US-las-vegas",
+              "US-long-beach",
+              "US-los-angeles",
+              "US-louisville",
+              "US-miami",
+              "US-memphis",
+              "US-mesa",
+              "US-milwaukee",
+              "US-minneapolis",
+              "US-nashville",
+              "US-new-orleans",
+              "US-norfolk",
+              "US-new-york",
+              "US-new-haven",
+              "US-oklahoma-city",
+              "US-omaha",
+              "US-orlando",
+              "US-austin",
+              "US-pittsburgh",
+              "US-portland",
+              "US-providence",
+              "US-richmond",
+              "US-raleigh",
+              "US-sacramento",
+              "US-san-antonio",
+              "US-san-diego",
+              "US-san-francisco",
+              "US-san-jose",
+              "US-seattle",
+              "US-salt-lake-city",
+              "US-tallahassee",
+              "US-tampa",
+              "US-tucson",
+              "US-philadelphia",
+              "US-phoenix",
+              "US-fresno",
+              "US-houston",
+              "US-cincinnati",
+              "US-chicago",
+              "US-charlotte",
+              "US-el-paso"
             ]
           }
         },
@@ -5719,7 +5897,7 @@
         ]
       },
       "Result_xtags": {
-        "description": "Лучшие хештеги по баллам GetDayTrends и по времени в трендах. Показатель доступен, если тег попал в соответствующий список.",
+        "description": "Теги из топ-50 за сутки. Первое место даёт 50 баллов за срез, второе 49 и так до одного. Часы учитываем только при наличии наблюдений.",
         "type": "object",
         "properties": {
           "tool": {
@@ -6640,6 +6818,339 @@
                 }
               }
             }
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_xcompare": {
+        "description": "Общие темы идут первыми. Разница показывает, на сколько мест тема выше в первом регионе. Прочерк означает, что темы нет в одном из топов. Время срезов приблизительное.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "xcompare"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "rankA": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "rankB": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "difference": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "timeA": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "timeB": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sources": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "RU-saint-petersburg",
+              "ALL",
+              "RU",
+              "US",
+              "GB",
+              "DE",
+              "FR",
+              "TR",
+              "IN",
+              "JP",
+              "BR",
+              "ES",
+              "PL",
+              "CA",
+              "RU-vladivostok",
+              "RU-volgograd",
+              "RU-voronezh",
+              "RU-yekaterinburg",
+              "RU-irkutsk",
+              "RU-kazan",
+              "RU-krasnodar",
+              "RU-krasnoyarsk",
+              "RU-moscow",
+              "RU-nizhny-novgorod",
+              "RU-novosibirsk",
+              "RU-omsk",
+              "RU-perm",
+              "RU-samara",
+              "RU-ufa",
+              "RU-khabarovsk",
+              "RU-chelyabinsk",
+              "US-albuquerque",
+              "US-atlanta",
+              "US-baltimore",
+              "US-baton-rouge",
+              "US-birmingham",
+              "US-boston",
+              "US-washington",
+              "US-virginia-beach",
+              "US-harrisburg",
+              "US-honolulu",
+              "US-greensboro",
+              "US-denver",
+              "US-detroit",
+              "US-jackson",
+              "US-jacksonville",
+              "US-indianapolis",
+              "US-kansas-city",
+              "US-cleveland",
+              "US-colorado-springs",
+              "US-columbus",
+              "US-las-vegas",
+              "US-long-beach",
+              "US-los-angeles",
+              "US-louisville",
+              "US-miami",
+              "US-memphis",
+              "US-mesa",
+              "US-milwaukee",
+              "US-minneapolis",
+              "US-nashville",
+              "US-new-orleans",
+              "US-norfolk",
+              "US-new-york",
+              "US-new-haven",
+              "US-oklahoma-city",
+              "US-omaha",
+              "US-orlando",
+              "US-austin",
+              "US-pittsburgh",
+              "US-portland",
+              "US-providence",
+              "US-richmond",
+              "US-raleigh",
+              "US-sacramento",
+              "US-san-antonio",
+              "US-san-diego",
+              "US-san-francisco",
+              "US-san-jose",
+              "US-seattle",
+              "US-salt-lake-city",
+              "US-tallahassee",
+              "US-tampa",
+              "US-tucson",
+              "US-philadelphia",
+              "US-phoenix",
+              "US-fresno",
+              "US-houston",
+              "US-cincinnati",
+              "US-chicago",
+              "US-charlotte",
+              "US-el-paso"
+            ]
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_xrelated": {
+        "description": "Какие темы попадали в топ-50 одновременно с выбранной за сутки. Процент совпадения показывает долю общих срезов среди всех, где была хотя бы одна из двух тем.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "xrelated"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "topic": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "together": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "observed": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "appearances": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "overlap": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "RU",
+              "US",
+              "GB",
+              "DE",
+              "FR",
+              "TR",
+              "IN",
+              "JP",
+              "BR",
+              "ES",
+              "PL",
+              "CA",
+              "RU-vladivostok",
+              "RU-volgograd",
+              "RU-voronezh",
+              "RU-yekaterinburg",
+              "RU-irkutsk",
+              "RU-kazan",
+              "RU-krasnodar",
+              "RU-krasnoyarsk",
+              "RU-moscow",
+              "RU-nizhny-novgorod",
+              "RU-novosibirsk",
+              "RU-omsk",
+              "RU-perm",
+              "RU-samara",
+              "RU-saint-petersburg",
+              "RU-ufa",
+              "RU-khabarovsk",
+              "RU-chelyabinsk",
+              "US-albuquerque",
+              "US-atlanta",
+              "US-baltimore",
+              "US-baton-rouge",
+              "US-birmingham",
+              "US-boston",
+              "US-washington",
+              "US-virginia-beach",
+              "US-harrisburg",
+              "US-honolulu",
+              "US-greensboro",
+              "US-denver",
+              "US-detroit",
+              "US-jackson",
+              "US-jacksonville",
+              "US-indianapolis",
+              "US-kansas-city",
+              "US-cleveland",
+              "US-colorado-springs",
+              "US-columbus",
+              "US-las-vegas",
+              "US-long-beach",
+              "US-los-angeles",
+              "US-louisville",
+              "US-miami",
+              "US-memphis",
+              "US-mesa",
+              "US-milwaukee",
+              "US-minneapolis",
+              "US-nashville",
+              "US-new-orleans",
+              "US-norfolk",
+              "US-new-york",
+              "US-new-haven",
+              "US-oklahoma-city",
+              "US-omaha",
+              "US-orlando",
+              "US-austin",
+              "US-pittsburgh",
+              "US-portland",
+              "US-providence",
+              "US-richmond",
+              "US-raleigh",
+              "US-sacramento",
+              "US-san-antonio",
+              "US-san-diego",
+              "US-san-francisco",
+              "US-san-jose",
+              "US-seattle",
+              "US-salt-lake-city",
+              "US-tallahassee",
+              "US-tampa",
+              "US-tucson",
+              "US-philadelphia",
+              "US-phoenix",
+              "US-fresno",
+              "US-houston",
+              "US-cincinnati",
+              "US-chicago",
+              "US-charlotte",
+              "US-el-paso"
+            ]
           }
         },
         "required": [

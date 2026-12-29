@@ -1,6 +1,6 @@
-import {$,el,button,sections,tones,options,normalize,payload,validate,toLines} from './model.js?v=29g';
-import {build,preview,lookup,docs,reference} from './requests.js?v=29g';
-import {show} from './results.js?v=29g';
+import {$,el,button,sections,tones,options,normalize,payload,validate,toLines} from './model.js?v=29h';
+import {build,preview,lookup,docs,reference} from './requests.js?v=29h';
+import {show} from './results.js?v=29h';
 
 const form=$('#request'),info=$('#status'),search=$('#find'),choices=$('#matches');
 const inputs=['q','option','cursor','country','month','lines','past'];
@@ -118,10 +118,10 @@ function select(key,preferred){
   q.type=key==='redditday'?'date':'text';
   q.min=key==='redditday'?'2020-01-01':'';
   q.max=key==='redditday'?new Date(Date.now()-86400000).toISOString().slice(0,10):'';
-  q.required=!['xhistory','redditday'].includes(key);
-  q.maxLength=key==='xhistory'?110:500;
+  q.required=!['xhistory','xrelated','redditday'].includes(key);
+  q.maxLength=['xhistory','xrelated'].includes(key)?110:500;
   q.placeholder=local||post?'':key==='tiktok'?'https://www.tiktok.com/'+meta.sample:
-    key==='xhistory'?'Лидер рейтинга':route?meta.sample.slice(0,7):meta.sample;
+    ['xhistory','xrelated'].includes(key)?'Лидер рейтинга':route?meta.sample.slice(0,7):meta.sample;
   $('#monthWrap').hidden=key!=='flightdays';
   $('#month').value='next';
   if(route)$('#label').textContent='Откуда — куда, IATA';
@@ -132,6 +132,9 @@ function select(key,preferred){
   options($('#option'),meta.choices);
   $('#countryWrap').hidden=!meta.country;
   options($('#country'),meta.country);
+  $('#countryLabel').textContent=key==='xcompare'?'Второй регион':
+    ['xhistory','xrelated'].includes(key)?'Страна или город':'Страна';
+  form.classList.toggle('compare',key==='xcompare');
   $('#cursorWrap').hidden=tool!=='telegram';
   $('#cursor').value='';
   $('#texts').hidden=$('#privacy').hidden=!post;
@@ -178,7 +181,7 @@ function example(){
     $('#q').value=meta.sample.slice(0,7);
     $('#month').value=meta.sample.slice(8);
   }else if(tool==='redditday')$('#q').value=$('#q').max;
-  else if(tool==='xhistory')$('#q').value='';
+  else if(['xhistory','xrelated'].includes(tool))$('#q').value='';
   else if(meta.label)$('#q').value=meta.sample;
   if(meta.country)$('#country').value=meta.country[0];
   $('#cursor').value='';
@@ -253,6 +256,11 @@ async function request(fields,data=null,state=null){
     try{validate(fields.body)}catch(error){setStatus(error.message,true);return}
   }else if(!fields.q){
     setStatus(tool.startsWith('flight')?'Введите два кода IATA, например MOW-LED.':'Проверьте ссылку или идентификатор.',true);return;
+  }
+  if(tool==='xcompare'&&fields.q===fields.country){
+    setStatus('Выберите два разных региона.',true);
+    $('#country').focus();
+    return;
   }
   const task=new AbortController();
   abort=task;
@@ -349,7 +357,7 @@ async function importFile(){
 }
 
 async function start(){
-  const response=await fetch('/api/v1/social/catalog.json?v=29g');
+  const response=await fetch('/api/v1/social/catalog.json?v=29h');
   if(!response.ok)throw Error('catalog');
   catalog=await response.json();
   tools={...catalog,file:{platform:'CSV',title:'Импорт CSV',description:''}};

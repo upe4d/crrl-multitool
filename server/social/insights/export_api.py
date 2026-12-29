@@ -1,5 +1,6 @@
 """Формирует OpenAPI и коллекцию Postman из того же каталога, который читает интерфейс."""
 from pathlib import Path
+import alternatives
 import argparse
 import json
 from urllib.parse import urlencode
@@ -38,7 +39,7 @@ def field(name, tool):
     kind = "string"
     if name in "rank views_count posts accounts likes replies reposts videos followers avgViews avgLikes avgComments avgShares daily streams streamChange weekStreams countries stars movement previous current depth rating helpful count occurrences id".split():
         kind = "integer"
-    if name in "dailyViews viewsPerHour sourceRank appearances peak latestRank maxPosts trendScore queriesMin fourHoursAgo position rowNumber".split():
+    if name in "dailyViews viewsPerHour sourceRank appearances peak latestRank maxPosts trendScore queriesMin fourHoursAgo position rowNumber rankA rankB difference together observed".split():
         kind = "integer"
     if name=="comments" and tool in {"ttvideos","tttagrank","igvideos","ytvideos","videomix","redditday","redditsearch","redditsubs","poststats"}:
         kind = "integer"
@@ -66,7 +67,7 @@ def envelope(tool, meta):
     props = {"tool":{"type":"string","enum":[tool]},"q":{"type":"string","nullable":True},
              "fetchedAt":{"type":"string","format":"date-time"},"items":array(obj(fields)),
              "source":{"type":"string","format":"uri"}}
-    if tool=="crosscharts":
+    if tool in {"crosscharts","xcompare"}:
         props["sources"] = {"type":"object","additionalProperties":{"type":"string","format":"uri"}}
     if tool in POST:
         props["summary"]={"type":"object","additionalProperties":{"type":"number"}}
@@ -109,7 +110,7 @@ def operation(post):
         params += [
             parameter("q","Идентификатор, ключевые слова, страна, период или all. Формат зависит от tool, см. catalog.json.",
                       {"type":"string"},examples={k:{"summary":k,"value":m["sample"]} for k,m in group.items()}),
-            parameter("country","Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US), xhistory (по умолчанию ALL, список в catalog.json).",
+            parameter("country","Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US), xhistory и xrelated (регион, по умолчанию ALL), xcompare (второй регион). Коды городов чувствительны к регистру, см. catalog.json.",
                       {"type":"string","enum":sorted({v for m in GET.values() for v in m.get("country",[])})}),
             parameter("before_id","Telegram. Только посты старше заданного ID.",
                       {"type":"integer","minimum":1,"maximum":2147483647})]
@@ -138,9 +139,9 @@ def spec():
     schemas = {"Error":obj({"error":{"type":"string"}},"error"),
                "Directory":obj({"tools":array({"type":"string"}),"postTools":array({"type":"string"}),
                                 "total":{"type":"integer"},
-                                **{key:{"type":"string","format":"uri"} for key in ("docs","catalog","openapi","postman","phpKit")}}, "tools","postTools")}
+                                **{key:{"type":"string","format":"uri"} for key in ("docs","catalog","openapi","postman","phpKit","alternatives")}}, "tools","postTools")}
     schemas.update({"Result_"+k:envelope(k,m) for k,m in CATALOG.items()})
-    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.2.0",
+    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.3.0",
             "description":"Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous. Подробные примеры в catalog.json."},
             "servers":[{"url":BASE}],"externalDocs":{"url":BASE+"/social/#api"},
             "paths":{PATH:{"get":operation(False),"post":operation(True)}},"components":{"schemas":schemas}}
@@ -177,7 +178,7 @@ def write_php_kit():
     intro = intro.replace("../../api/v1/social/", "").replace("](insights/", "](")
     intro = intro.replace("[Скачать комплект PHP](multitool-social-php.zip)", "[Обновить комплект PHP]("+BASE+PATH+"multitool-social-php.zip)")
     files = {"README.md": intro.rstrip()+"\n"}
-    for path in (source/"Client.php", source/"example.php", ROOT/"catalog.json",
+    for path in (source/"Client.php", source/"example.php", ROOT/"catalog.json", ROOT/"alternatives.json",
                  ROOT/"openapi.json", ROOT/"social.postman_collection.json"):
         files[path.name] = path.read_text(encoding="utf-8")
     # Фиксированная дата версии и порядок записей позволяют повторить сборку архива.
@@ -211,6 +212,10 @@ def update_search():
         if platform.casefold() not in title.casefold():
             title = platform+" · "+title
         words = ["соцсети", "api", "апи", key, aliases.get(platform, "")]
+        if key=="xcompare":
+            words += ["город города сравнить города Москва Петербург Нью-Йорк регионы"]
+        if key=="xrelated":
+            words += ["совпадения темы рядом топ"]
         if key in {"ytshorts","ytshorttags","ytrising"}:
             words += ["шортс", "shorts"]
         if key in {"ttvideos","igvideos","ytvideos","videomix","tttagrank"}:
@@ -227,6 +232,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--search", action="store_true", help="Обновить общий поиск сайта")
     args = parser.parse_args()
+    write("alternatives.json", alternatives.build(ROOT.parents[2]/"social/references.json", CATALOG, BASE+PATH))
     write("openapi.json",spec())
     write("social.postman_collection.json",collection())
     write_php_kit()

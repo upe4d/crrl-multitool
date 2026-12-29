@@ -13,6 +13,8 @@ if (PHP_VERSION_ID < 80100 || !extension_loaded('curl')) {
 require __DIR__.'/Client.php';
 
 $client = new Multitool\Social\Client();
+// Регистр кода страны нормализуем отдельно от названия города.
+$place = static fn(string $id): string => str_contains($id, '-') ? strtoupper(substr($id, 0, 2)).strtolower(substr($id, 2)) : strtoupper($id);
 $mode = $argv[1] ?? '';
 try {
     switch ($mode) {
@@ -22,7 +24,14 @@ try {
             break;
         case 'xhistory':
             // Тема с пробелами или # передаётся параметром. top выбирает лидера последнего среза.
-            $data = $client->fetch('xhistory', $argv[2] ?? 'top', strtoupper($argv[3] ?? 'ALL'));
+            $data = $client->fetch('xhistory', $argv[2] ?? 'top', $place($argv[3] ?? 'ALL'));
+            break;
+        case 'cities':
+            // При одинаковых параметрах API вернёт ошибку 400.
+            $data = $client->fetch('xcompare', $place($argv[2] ?? 'RU-moscow'), $place($argv[3] ?? 'RU-saint-petersburg'));
+            break;
+        case 'related':
+            $data = $client->fetch('xrelated', $argv[2] ?? 'top', $place($argv[3] ?? 'RU'));
             break;
         case 'reddit':
             $data = $client->fetch('redditsearch', $argv[2] ?? 'r/pics');
@@ -65,7 +74,7 @@ try {
             );
             break;
         default:
-            fwrite(STDERR, "php example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\nphp example.php xhistory top RU\nphp example.php reddit r/pics\nphp example.php flights MOW-LED\nphp example.php videos food\n");
+            fwrite(STDERR, "php example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\nphp example.php xhistory top RU\nphp example.php cities RU-moscow RU-saint-petersburg\nphp example.php related top RU\nphp example.php reddit r/pics\nphp example.php flights MOW-LED\nphp example.php videos food\n");
             exit($mode === '' ? 0 : 1);
     }
     echo json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), PHP_EOL;

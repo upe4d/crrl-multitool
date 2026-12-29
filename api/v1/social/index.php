@@ -46,6 +46,7 @@ if ($tool==='' && $verb==='GET') {
         'postman'=>'https://tools.crrl.ru/api/v1/social/social.postman_collection.json',
         'phpKit'=>'https://tools.crrl.ru/api/v1/social/multitool-social-php.zip',
         'catalog'=>'https://tools.crrl.ru/api/v1/social/catalog.json',
+        'alternatives'=>'https://tools.crrl.ru/api/v1/social/alternatives.json',
     ]);
 }
 $post = in_array($tool,ANALYZERS,true);
@@ -57,11 +58,12 @@ if ($verb!==($post?'POST':'GET')) {
     send(405,['error'=>'Для этого метода используйте '.$expected.'.']);
 }
 $q = $_GET['q'] ?? TREND_DEFAULTS[$tool] ?? (in_array($tool,array_merge(['trends','ttfeed','hn'],GLOBAL_FEEDS),true)?'all':'');
-if (!is_string($q) || strlen($q)>($tool==='xhistory'?440:280) || ($post ? $q!=='' : !preg_match('~^(?:'.$rules[$tool].')$~'.(isset($insights[$tool])?'uD':'D'),$q))) {
+if (!is_string($q) || strlen($q)>(in_array($tool,['xhistory','xrelated'],true)?440:280) || ($post ? $q!=='' : !preg_match('~^(?:'.$rules[$tool].')$~'.(isset($insights[$tool])?'uD':'D'),$q))) {
     send(400,['error'=>'Проверьте площадку и формат q. Пример запроса есть в документации API.']);
 }
 checkTrendQuery($tool, $q);
 $country=insightCountry($tool);
+if ($tool==='xcompare' && $q===$country) send(400,['error'=>'Выберите два разных региона.']);
 $before=$_GET['before_id']??null;
 if($before!==null && ($tool!=='telegram'||!is_string($before)||!preg_match('/^[1-9][0-9]{0,9}$/D',$before)||(int)$before>2147483647))send(400,['error'=>'before_id должен быть положительным ID поста Telegram.']);
 $before=(int)$before;
@@ -86,9 +88,11 @@ rewind($rate);
 ftruncate($rate,0);
 fwrite($rate,json_encode($state,JSON_THROW_ON_ERROR));
 fclose($rate);
-$key=hash('sha256',json_encode(['v3',$tool,$q,$country,$before],JSON_THROW_ON_ERROR));
+// Для X используем один кеш срезов на регион внутри обработчика, без копий по каждой теме.
+$regional=in_array($tool,['xtrends','xday','xtags','xhistory','xrelated','xcompare'],true);
+$key=hash('sha256',json_encode([$tool==='crosscharts'?'v4':'v3',$tool,$q,$country,$before],JSON_THROW_ON_ERROR));
 $file=$dir.'data-'.$key;
-if(!$post && is_file($file)&&filemtime($file)>time()-600){readfile($file);exit;}
+if(!$post && !$regional && is_file($file)&&filemtime($file)>time()-600){readfile($file);exit;}
 // Не запускаем больше трёх обработчиков одновременно.
 for($i=0;$i<3;$i++){
     $slot=fopen($dir.'slot'.$i,'c+');
@@ -99,7 +103,7 @@ if ($post || isset($insights[$tool])) {
     $answer = runInsight($tool, $q, $country, $post ? analysisInput($tool) : null, $dir);
     $response = ['tool'=>$tool,'q'=>$post?null:$q,'fetchedAt'=>gmdate('c')] + $answer;
     if ($country!=='') $response['country']=$country;
-    if (!$post && $answer['items']) cacheResult($file, $response);
+    if (!$post && !$regional && $answer['items']) cacheResult($file, $response);
     send(200,$response);
 }
 if($tool==='tiktok'){

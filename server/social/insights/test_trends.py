@@ -2,7 +2,7 @@
 import json
 import sys
 import unittest
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -12,6 +12,7 @@ import trend_analysis as analysis
 import trend_flights as flights
 import trend_media as media
 import trend_public as public
+import trend_x as x
 import trend_reddit as reddit
 
 
@@ -72,6 +73,67 @@ class Video(unittest.TestCase):
         videos.side_effect = lambda network, topic: ([dict(platform=network, rank=rank) for rank in [1, 2]], "")
         rows, _ = media.compare_videos("travel")
         self.assertEqual([r["rank"] for r in rows], [1, 1, 1, 2, 2, 2])
+
+
+class LocalCharts(unittest.TestCase):
+    def setUp(self):
+        self.rows = [("2026-03-02T03:21:00+00:00", {"c": ("C", 1, None), "#b": ("#B", 2, None)}),
+                     ("2026-03-02T05:30:00+00:00", {"a": ("A", 1, None), "#b": ("#b", 2, None)}),
+                     ("2026-03-02T05:52:00+00:00", {"#b": ("#B", 1, None), "a": ("a", 2, None)})]
+
+    def test_only_recent_snapshots(self):
+        def card(when, name):
+            return ('<h3 class="title">'+when+'</h3><ol class="trend-card__list"><li>'
+                    '<a class="trend-link">'+name+'</a></li></ol>')
+        html = (card("40 minutes ago", "A &amp; B")+card("40 minutes ago", "D")+
+                card("2 hours ago", "C")+card("1 hours ago", "#b")+
+                card("24 hours ago", "ignored")+card("01-01-2024", "ignored"))
+        rows = x.parse(html, datetime.fromisoformat("2026-03-04T11:40:00+00:00"))
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[-1][0], "2026-03-04T11:00:00+00:00")
+        self.assertEqual(rows[-1][1]["a & b"], ("A & B", 1, None))
+        self.assertRaises(ValueError, x.parse, "<html></html>", datetime.now())
+
+    def test_pair_delta_and_missing(self):
+        result = x.compare_rows(self.rows[:1], self.rows)
+        self.assertEqual((result[0]["text"], result[0]["difference"]), ("#B", -1))
+        self.assertEqual(len(result), 3)
+        self.assertIsNone(result[1]["rankB"])
+        self.assertIsNone(result[2]["rankA"])
+        self.assertRaises(ValueError, x.compare, "RU", "RU")
+
+    def test_overlap_counts_and_default(self):
+        result = x.related(self.rows, "top")
+        self.assertEqual(result[0]["together"], 2)
+        self.assertEqual(result[0]["overlap"], 66.67)
+        self.assertEqual(result, x.related(self.rows, " #B "))
+        self.assertEqual(x.related(self.rows, "absent"), [])
+
+    def test_hashtags_rank_points(self):
+        tags = x.tags(self.rows)
+        self.assertEqual(tags[0]["trendScore"], 49+49+50)
+        self.assertEqual(tags[0]["hours"], 2)
+        self.assertEqual(len(tags), 1)
+        self.assertTrue(tags[0]["url"].endswith("%23B"))
+
+    @patch("trend_x.history")
+    def test_latest_rank(self, mocked):
+        mocked.return_value = (self.rows, "url")
+        result, _ = x.current("RU")
+        self.assertEqual([r["movement"] for r in result], [1, -1])
+        self.assertIsNone(result[0]["posts"])
+
+    @patch("trend_x.get")
+    def test_region_cache_and_unknown_path(self, get):
+        from tempfile import TemporaryDirectory
+        get.return_value = b'<h3 class="title">0 seconds ago</h3><ol class="trend-card__list"><a class="trend-link">A</a></ol>'
+        with TemporaryDirectory() as temp, patch("trend_x.CACHE", Path(temp)):
+            self.assertRaises(KeyError, x.history, "../out")
+            self.assertEqual(x.current("RU"), x.current("RU"))
+            get.assert_called_once_with(x.BASE+"russia")
+            (Path(temp)/"places-RU").write_text("unfinished", encoding="utf-8")
+            self.assertTrue(x.current("RU")[0])
+            self.assertEqual(get.call_count, 2)
 
 
 class PublicCharts(unittest.TestCase):

@@ -31,16 +31,17 @@ export async function clipboard(btn,value){
   try {
     await navigator.clipboard.writeText(value);
     btn.textContent='Готово';
+    btn.classList.add('copied');
   }catch{
     window.prompt('Скопируйте текст',value);
   }
-  timers.set(btn,setTimeout(()=>{btn.textContent=label},1800));
+  timers.set(btn,setTimeout(()=>{btn.textContent=label;btn.classList.remove('copied')},1800));
 }
 export const sections=[
   ['feeds','Площадки','#bcef85','M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v5H3z M14 15h7v5h-7z',
     'telegram channel comments subtitles ttprofile ttfeed tiktok instagram reddit redditlinks bluesky trends pinterest vimeo dailymotion hn'],
   ['charts','Тренды','#64dcbb','M2 18l7-7 4 4 8-10 M14 5h7v7',
-    'googletrends googlestories googlehistory googlenews ttvideos tttagrank tttags ttengagement ttcreators ttsongs ttsounds ytshorts ytshorttags ytrising ytvideos ytdaily yttrailers ytregional ytchart ytcountries xtrends xday xhistory xtags igvideos redditday redditsearch redditsubs reddittop crosscharts videomix topicmatch poststats growth flightyear flightoffers flightdays bskytrends trends mastoposts mastolinks spotifychart wikitop gittrends producthunt apprank podcasts'],
+    'googletrends googlestories googlehistory googlenews ttvideos tttagrank tttags ttengagement ttcreators ttsongs ttsounds ytshorts ytshorttags ytrising ytvideos ytdaily yttrailers ytregional ytchart ytcountries xtrends xday xhistory xcompare xrelated xtags igvideos redditday redditsearch redditsubs reddittop crosscharts videomix topicmatch poststats growth flightyear flightoffers flightdays bskytrends trends mastoposts mastolinks spotifychart wikitop gittrends producthunt apprank podcasts'],
   ['talk','Комментарии','#94c4ff','M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2 M7 9h10 M7 13h6',
     'comments bskyreplies hnsearch hncomments sentiment'],
   ['reviews','Отзывы','#ffd07c','M12 2.8l2.8 5.9 6.6.9-4.8 4.7 1.2 6.5-5.8-3.1-5.8 3.1 1.2-6.5-4.8-4.7 6.6-.9Z',
@@ -66,18 +67,111 @@ export const choiceNames={RU:'Россия',US:'США',GB:'Великобрит
   day:'Последний день',week:'За семь дней',now:'Этот месяц',next:'Следующий месяц',later:'Через два месяца',
   daily:'Сегодня',weekly:'Неделя',monthly:'Месяц',ru:'Русский',en:'Английский',de:'Немецкий',fr:'Французский',es:'Испанский'};
 const countryNames=Intl.DisplayNames?new Intl.DisplayNames(['ru'],{type:'region'}):null;
+const cityNames = {
+  "RU-vladivostok": "Владивосток",
+  "RU-volgograd": "Волгоград",
+  "RU-voronezh": "Воронеж",
+  "RU-yekaterinburg": "Екатеринбург",
+  "RU-irkutsk": "Иркутск",
+  "RU-kazan": "Казань",
+  "RU-krasnodar": "Краснодар",
+  "RU-krasnoyarsk": "Красноярск",
+  "RU-moscow": "Москва",
+  "RU-nizhny-novgorod": "Нижний Новгород",
+  "RU-novosibirsk": "Новосибирск",
+  "RU-omsk": "Омск",
+  "RU-perm": "Пермь",
+  "RU-samara": "Самара",
+  "RU-saint-petersburg": "Санкт-Петербург",
+  "RU-ufa": "Уфа",
+  "RU-khabarovsk": "Хабаровск",
+  "RU-chelyabinsk": "Челябинск",
+  "US-albuquerque": "Альбукерке",
+  "US-atlanta": "Атланта",
+  "US-baltimore": "Балтимор",
+  "US-baton-rouge": "Батон-Руж",
+  "US-birmingham": "Бирмингем",
+  "US-boston": "Бостон",
+  "US-washington": "Вашингтон",
+  "US-virginia-beach": "Вирджиния-Бич",
+  "US-harrisburg": "Гаррисберг",
+  "US-honolulu": "Гонолулу",
+  "US-greensboro": "Гринсборо",
+  "US-denver": "Денвер",
+  "US-detroit": "Детройт",
+  "US-jackson": "Джексон",
+  "US-jacksonville": "Джэксонвилл",
+  "US-indianapolis": "Индианаполис",
+  "US-kansas-city": "Канзас-Сити",
+  "US-cleveland": "Кливленд",
+  "US-colorado-springs": "Колорадо-Спрингс",
+  "US-columbus": "Колумбус",
+  "US-las-vegas": "Лас-Вегас",
+  "US-long-beach": "Лонг-Бич",
+  "US-los-angeles": "Лос-Анджелес",
+  "US-louisville": "Луисвилл",
+  "US-miami": "Майами",
+  "US-memphis": "Мемфис",
+  "US-mesa": "Меса",
+  "US-milwaukee": "Милуоки",
+  "US-minneapolis": "Миннеаполис",
+  "US-nashville": "Нашвилл",
+  "US-new-orleans": "Новый Орлеан",
+  "US-norfolk": "Норфолк",
+  "US-new-york": "Нью-Йорк",
+  "US-new-haven": "Нью-Хейвен",
+  "US-oklahoma-city": "Оклахома-Сити",
+  "US-omaha": "Омаха",
+  "US-orlando": "Орландо",
+  "US-austin": "Остин",
+  "US-pittsburgh": "Питтсбург",
+  "US-portland": "Портленд",
+  "US-providence": "Провиденс",
+  "US-richmond": "Ричмонд",
+  "US-raleigh": "Роли",
+  "US-sacramento": "Сакраменто",
+  "US-san-antonio": "Сан-Антонио",
+  "US-san-diego": "Сан-Диего",
+  "US-san-francisco": "Сан-Франциско",
+  "US-san-jose": "Сан-Хосе",
+  "US-seattle": "Сиэтл",
+  "US-salt-lake-city": "Солт-Лейк-Сити",
+  "US-tallahassee": "Таллахасси",
+  "US-tampa": "Тампа",
+  "US-tucson": "Тусон",
+  "US-philadelphia": "Филадельфия",
+  "US-phoenix": "Финикс",
+  "US-fresno": "Фресно",
+  "US-houston": "Хьюстон",
+  "US-cincinnati": "Цинциннати",
+  "US-chicago": "Чикаго",
+  "US-charlotte": "Шарлотт",
+  "US-el-paso": "Эль-Пасо"
+};
 export function choiceName(key){
-  return choiceNames[key]||(/^[A-Z]{2}$/.test(key)&&countryNames?.of(key))||key;
+  return cityNames[key]||choiceNames[key]||(/^[A-Z]{2}$/.test(key)&&countryNames?.of(key))||key;
 }
 export function options(node,choices=[]){
   node.replaceChildren();
-  for(const key of choices)el('option',node,choiceName(key)).value=key;
+  // На мобильном остаётся нативный выбор с группами по странам.
+  if(!choices.some(k=>Object.hasOwn(cityNames,k))){
+    for(const key of choices)el('option',node,choiceName(key)).value=key;
+    return;
+  }
+  for(const [code,label] of [['','Страны и мир'],['RU','Города России'],['US','Города США']]){
+    const group=el('optgroup',node);
+    group.label=label;
+    const keys=choices.filter(k=>code?k.startsWith(code+'-'):!k.includes('-'));
+    if(code)keys.sort((a,b)=>choiceName(a).localeCompare(choiceName(b),'ru'));
+    for(const key of keys)el('option',group,choiceName(key)).value=key;
+  }
+  node.value=choices[0];
 }
 export function normalize(tool,value){
   const q=value.trim();
   switch(tool){
     case 'redditday':return q||'latest';
-    case 'xhistory':return q||'top';
+    case 'xhistory':case 'xrelated':return q||'top';
     case 'flightyear':case 'flightoffers':case 'flightdays':
       return q.toUpperCase().replace(/^([A-Z]{3})[\s→–—-]+([A-Z]{3})$/,'$1-$2');
     case 'instagram':return q.match(/\/(?:p|reels?|tv)\/([\w-]+)/)?.[1]||q;

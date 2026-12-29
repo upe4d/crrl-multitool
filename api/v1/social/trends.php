@@ -6,7 +6,7 @@ if (!defined('MT_SOCIAL_API')) {
     exit;
 }
 
-const TREND_DEFAULTS = ['xhistory'=>'top', 'redditday'=>'latest'];
+const TREND_DEFAULTS = ['xhistory'=>'top', 'xrelated'=>'top', 'redditday'=>'latest'];
 
 // Один справочник для формы, OpenAPI и разрешённых стран и тематик.
 function trendCatalog(): array
@@ -26,9 +26,10 @@ function trendPatterns(string $query): array
         'flightoffers' => $pair,
         'flightdays' => $pair.'-(?:now|next|later)',
     ];
+    $patterns['xrelated'] = $patterns['xhistory'];
     $catalog = trendCatalog();
     foreach ([
-        'googletrends', 'googlestories', 'googlehistory', 'xtrends', 'xday', 'xtags',
+        'googletrends', 'googlestories', 'googlehistory', 'xtrends', 'xday', 'xtags', 'xcompare',
         'ttvideos', 'tttagrank', 'ttengagement', 'igvideos', 'ytvideos', 'videomix',
         'ytshorts', 'ytshorttags', 'ytrising', 'crosscharts', 'redditsubs',
     ] as $key) {

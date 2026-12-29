@@ -25,7 +25,7 @@ def main():
         from trend_flights import fetch
         rows, source = fetch(tool, q)
     else:
-        if tool in {"xday", "xhistory", "xtags", "googlehistory", "googlestories", "crosscharts"}:
+        if tool in {"xday", "xhistory", "xtags", "xcompare", "xrelated", "googlehistory", "googlestories", "crosscharts"}:
             from trend_public import fetch
         else:
             from sources import fetch

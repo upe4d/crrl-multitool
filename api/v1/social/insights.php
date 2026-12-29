@@ -37,8 +37,8 @@ function insightCountry(string $tool): string
 {
     $allowed = in_array($tool, STORES, true) ? ['RU','US','DE','GB','KZ'] :
         (in_array($tool, AD_LIBRARIES, true) ? ['US','GB','DE','FR'] : []);
-    if ($tool === 'xhistory') {
-        $allowed = trendCatalog()['xhistory']['country'];
+    if (in_array($tool,['xhistory','xrelated','xcompare'],true)) {
+        $allowed = trendCatalog()[$tool]['country'];
     }
     $country = $_GET['country'] ?? ($allowed[0] ?? '');
     if ($allowed ? !in_array($country, $allowed, true) : $country !== '') {
@@ -162,7 +162,7 @@ function runInsight(string $tool, string $q, string $region, ?string $input, str
     }
     if (!$answer['items'] && $input===null && !$isAds &&
         !in_array($tool,['playreviews','applereviews','playsearch','applesearch','tagfeed','taghistory','hncomments','hnsearch','bskyreplies',
-            'redditday','redditsearch','xhistory','tttagrank','xtags','googlehistory','flightyear','flightoffers','flightdays'],true)) {
+            'redditday','redditsearch','xhistory','xrelated','tttagrank','xtags','googlehistory','flightyear','flightoffers','flightdays'],true)) {
         send(502,['error'=>'Источник не вернул рейтинг. Повторите запрос позже.']);
     }
     return $answer;

@@ -126,42 +126,9 @@ def creators(region):
     return data[:50], url
 
 
-X_REGIONS = {
-    "ALL": "",
-    "RU": "russia/",
-    "US": "united-states/",
-    "GB": "united-kingdom/",
-    "DE": "germany/",
-    "FR": "france/",
-    "TR": "turkey/",
-    "IN": "india/",
-    "JP": "japan/",
-    "BR": "brazil/",
-    "ES": "spain/",
-    "PL": "poland/",
-    "CA": "canada/"
-}
-
-
 def xtrends(region):
-    url = "https://trends24.in/" + X_REGIONS[region]
-    lists = document(url).select("ol.trend-card__list")
-    if not lists:
-        return [], url
-    current = lists[0]
-    prev = {label(x): i for i, x in enumerate(lists[1].select("a.trend-link"), 1)} if len(lists) > 1 else {}
-    title = current.find_previous_sibling("h3")
-    timestamp = stamp(title["data-timestamp"]) if title and title.has_attr("data-timestamp") else None
-    data = []
-    for i, li in enumerate(current.select("li")[:50], 1):
-        name = label(li.select_one("a.trend-link"))
-        if not name:
-            continue
-        count = li.select_one(".tweet-count[data-count]")
-        data.append(dict(rank=i, text=name, previous=prev.get(name), movement=prev[name]-i if name in prev else None,
-                         posts=num(count["data-count"]) if count else None, date=timestamp,
-                         url="https://x.com/search?q=" + quote(name)))
-    return data, url
+    from trend_x import current
+    return current(region)
 
 
 def music(tool):
