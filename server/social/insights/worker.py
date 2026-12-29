@@ -10,9 +10,29 @@ def main():
     if tool in {"sentiment","reviewstats","hashtags","growth","adstats"}:
         from analyze import analyze
         return analyze(tool,json.load(sys.stdin))
-    from sources import fetch
-    rows, source = fetch(tool,q,region)
-    return {"items":rows,"source":source}
+    if tool in {"tagpairs", "topicmatch", "poststats"}:
+        from trend_analysis import analyze
+        return analyze(tool, json.load(sys.stdin))
+    # Разрешаем только известные адаптеры. Значения из запроса не используются как пути.
+    if tool in {"ttvideos", "tttagrank", "ttengagement", "igvideos", "ytvideos", "videomix",
+                "ytshorts", "ytshorttags", "ytrising", "ytdaily", "yttrailers"}:
+        from trend_media import fetch
+        rows, source = fetch(tool, q)
+    elif tool in {"redditday", "redditsearch", "redditsubs"}:
+        from trend_reddit import fetch
+        rows, source = fetch(tool, q)
+    elif tool in {"flightyear", "flightdays", "flightoffers"}:
+        from trend_flights import fetch
+        rows, source = fetch(tool, q)
+    else:
+        if tool in {"xday", "xhistory", "xtags", "googlehistory", "googlestories", "crosscharts"}:
+            from trend_public import fetch
+        else:
+            from sources import fetch
+        rows, source = fetch(tool, q, region)
+    if isinstance(source, dict):
+        return {"items": rows, "sources": source}
+    return {"items": rows, "source": source}
 
 if __name__=="__main__":
     try:

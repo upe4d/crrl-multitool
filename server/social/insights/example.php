@@ -20,6 +20,30 @@ try {
             // Список актуальных запросов по коду страны.
             $data = $client->fetch('googletrends', strtoupper($argv[2] ?? 'RU'));
             break;
+        case 'xhistory':
+            // Тема с пробелами или # передаётся параметром. top выбирает лидера последнего среза.
+            $data = $client->fetch('xhistory', $argv[2] ?? 'top', strtoupper($argv[3] ?? 'ALL'));
+            break;
+        case 'reddit':
+            $data = $client->fetch('redditsearch', $argv[2] ?? 'r/pics');
+            break;
+        case 'flights':
+            $data = $client->fetch('flightyear', strtoupper($argv[2] ?? 'MOW-LED'));
+            break;
+        case 'videos':
+            // У части источников нет лайков или комментариев. Не подменяем пропуски нулями.
+            $videos = $client->fetch('videomix', $argv[2] ?? 'food');
+            $rows = [];
+            foreach ($videos['items'] as $video) {
+                if (!isset($video['views'], $video['likes'], $video['comments'])) continue;
+                $rows[] = [
+                    'text'=>$video['platform'].' · '.$video['text'], 'views'=>$video['views'],
+                    'likes'=>$video['likes'], 'comments'=>$video['comments'],
+                ];
+            }
+            if (!$rows) throw new RuntimeException('Для этого списка нет полных показателей.');
+            $data = $client->analyze('poststats', $rows);
+            break;
         case 'telegram':
             // Две страницы публичного канала. Сохраняйте связку канала и id для дедупликации.
             $data = iterator_to_array($client->telegram($argv[2] ?? 'telegram', maxPages: 2), false);
@@ -41,7 +65,7 @@ try {
             );
             break;
         default:
-            fwrite(STDERR, "php example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\n");
+            fwrite(STDERR, "php example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\nphp example.php xhistory top RU\nphp example.php reddit r/pics\nphp example.php flights MOW-LED\nphp example.php videos food\n");
             exit($mode === '' ? 0 : 1);
     }
     echo json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), PHP_EOL;

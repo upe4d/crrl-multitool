@@ -6,9 +6,9 @@
   <meta name="description" content="Публикации, тренды, комментарии, отзывы и реклама. Поиск по площадкам, анализ текстов и экспорт в CSV или JSON.">
   <title>Соцсети и аналитика · Мультитул</title>
   <link rel="icon" type="image/png" sizes="192x192" href="/pwa/avatar-192.png?v=20261108-1">
-  <link rel="stylesheet" href="style.css?v=29f">
+  <link rel="stylesheet" href="style.css?v=29g">
   <script defer src="lib/papaparse.min.js"></script>
-  <script type="module" src="app.js?v=29f"></script>
+  <script type="module" src="app.js?v=29g"></script>
 </head>
 <body>
 <main>
@@ -16,6 +16,7 @@
     <a class="home" href="/"><span aria-hidden="true">←</span> Мультитул</a>
     <div class="row links">
       <a href="https://github.com/cporter202/social-media-scraping-apis" target="_blank" rel="noopener noreferrer">Каталог на GitHub ↗</a>
+      <a class="source-link" href="#reference">81 сервис и аналоги</a>
       <a class="api-link" href="#api">Документация API</a>
     </div>
   </header>
@@ -23,7 +24,7 @@
     <h1>Соцсети</h1>
     <div class="finder">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
-      <input id="find" type="search" aria-label="Поиск инструмента" aria-controls="matches" autocomplete="off" placeholder="Найти площадку или задачу">
+      <input id="find" type="search" aria-label="Поиск инструмента" aria-controls="matches" autocomplete="off" placeholder="Площадка или задача">
       <kbd>/</kbd>
       <div id="matches" hidden></div>
     </div>
@@ -40,6 +41,11 @@
           <div class="args">
             <label id="qWrap"><span id="label"></span><input id="q" required maxlength="500" autocomplete="off" spellcheck="false"></label>
             <label id="optionWrap" hidden><span id="optionName"></span><select id="option"></select></label>
+            <label id="monthWrap" hidden>Когда лететь<select id="month">
+              <option value="now">В этом месяце</option>
+              <option value="next" selected>В следующем</option>
+              <option value="later">Через два месяца</option>
+            </select></label>
             <label id="countryWrap" hidden>Страна<select id="country"></select></label>
             <label id="cursorWrap" hidden>До поста №<input id="cursor" inputmode="numeric" pattern="[1-9][0-9]{0,9}" maxlength="10" title="Положительный ID поста" placeholder="Любой"></label>
             <div class="pairs" id="texts" hidden>
@@ -86,6 +92,7 @@
           <button id="json">JSON</button>
         </div>
       </div>
+      <div id="timeline"></div>
       <div id="metrics"></div>
       <div id="topics"></div>
       <div class="row" id="player"></div>
@@ -106,11 +113,13 @@
       </div>
     </section>
     <details class="fold" id="reference">
-      <summary>Тренды в исходном каталоге <span>81 позиция</span></summary>
-      <p>В каталоге на GitHub нашлась 81 позиция со словом trend в названии. У разных авторов функции повторяются. Ссылки ведут на внешние сервисы Apify, часть из них платная.</p>
+      <summary>Тренды и бесплатные аналоги <span>81 позиция в каталоге</span></summary>
+      <p>Выберите площадку, чтобы открыть инструменты Мультитула. Ниже собраны внешние сервисы со словом trend в названии. Их функции пересекаются, часть сервисов платная.</p>
       <p class="breakdown-note">Из них 43 посвящены TikTok. В том числе 14 позиций про хештеги, 13 про видео, 8 про авторов, 4 про музыку и звуки, ещё 4 охватывают сразу несколько форматов.</p>
       <div id="breakdown" class="row"></div>
-      <div id="actors"></div>
+      <div id="localTools"></div>
+      <h3 id="outside"></h3>
+      <div id="actors" tabindex="0" role="region" aria-labelledby="outside"></div>
       <a href="https://github.com/cporter202/social-media-scraping-apis" target="_blank" rel="noopener noreferrer">Весь каталог Social Media Scraping APIs ↗</a>
     </details>
   </div>
@@ -127,7 +136,9 @@
     <div class="docgrid">
       <section><h3>Открытые данные</h3><p>Ключ не нужен. До 30 запросов в минуту с одного IP. GET возвращает <code>tool</code>, <code>q</code>, <code>fetchedAt</code> в UTC и массив <code>items</code>. Кеш до 10 минут. Время получения может отличаться от даты данных.</p></section>
       <section><h3>История Telegram</h3><p>Подставьте <code>next_before_id</code> в <code>before_id</code>. Следующая страница содержит посты со строго меньшим ID. Остановитесь при <code>null</code>. Сохраняйте связку канала и ID. <a href="/api/v1/social/?tool=telegram&amp;q=trydarkside&amp;before_id=7019">Пример страницы</a></p></section>
-      <section><h3>Анализ текста</h3><p>POST принимает <code>application/json</code> с массивом <code>items</code>. Для сравнения нужен и <code>previous</code>. До 500 записей на массив, 4 000 символов на текст и 512 КиБ на запрос. Ответ содержит <code>summary</code>. Тон текста определён приблизительно.</p></section>
+      <section><h3>Анализ текста</h3><p>POST принимает <code>application/json</code> с массивом <code>items</code>. Для <code>growth</code> нужен и <code>previous</code>. До 500 записей на массив, 4 000 символов на текст и 512 КиБ на запрос. Ответ содержит <code>summary</code>. Тон текста определён приблизительно.</p></section>
+      <section><h3>История трендов</h3><p>Для <code>xhistory</code> параметр <code>country</code> задаёт регион, <code>q</code> задаёт тему. Без темы вернётся история лидера. В <code>redditday</code> передавайте дату <code>YYYY-MM-DD</code> в UTC. Без даты откроется последний выпуск.</p></section>
+      <section><h3>Показатели публикаций</h3><p>Метод <code>poststats</code> принимает целые <code>views</code>, <code>likes</code> и <code>comments</code>. Поле <code>text</code> необязательно. Лайки и комментарии делятся на просмотры, результат выражен в процентах. При нуле просмотров он равен <code>null</code>.</p></section>
       <section><h3>Ограничения</h3><p>В Telegram <code>images</code> содержит временные ссылки, <code>views_count</code> может быть пустым или округлённым при <code>views_approximate=true</code>. Поиск рекламы зависит от открытой части библиотек. Пустая выборка не подтверждает отсутствие кампаний.</p></section>
     </div>
     <div class="row"><input type="search" id="apiFilter" aria-label="Найти метод API" placeholder="Метод, площадка или задача"></div>
@@ -140,6 +151,9 @@
     <a href="https://github.com/social-freak-ltd/adscope">Adscope</a>
     <a href="https://github.com/cjhutto/vaderSentiment">VADER</a>
     <a href="https://github.com/snowballstem/snowball">Snowball</a>
+    <a href="https://github.com/mgerb/top-of-reddit">Top of Reddit</a>
+    <a href="https://github.com/rapidfuzz/RapidFuzz">RapidFuzz</a>
+    <a href="https://github.com/2BAD/ryanair/blob/master/docs/fares.md">Тарифы Ryanair</a>
     <a href="https://github.com/mzaiger/TrendingTopics">TrendingTopics</a>
     <a href="https://github.com/jdepoix/youtube-transcript-api">YouTube Transcript API</a>
     <a href="https://github.com/egbertbouman/youtube-comment-downloader">YouTube Comment Downloader</a>

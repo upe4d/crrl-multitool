@@ -8,7 +8,7 @@
       "dev"
     ],
     "title": "Соцсети и аналитика",
-    "description": "Посты Telegram, Instagram и Reddit, профили TikTok, комментарии YouTube, отзывы приложений и библиотеки рекламы. Выгрузка CSV и JSON, 52 метода API.",
+    "description": "Публикации, комментарии, отзывы и рекламные объявления. Сравнение тем и вовлечённости, экспорт CSV и JSON, 78 методов API.",
     "url": "/social/"
   },
   {
@@ -20,8 +20,30 @@
       "dev"
     ],
     "title": "Тренды по площадкам",
-    "description": "Запросы Google, теги и звуки TikTok, видео YouTube, темы X и Reddit. Сравните популярность слов и хештегов в двух выборках.",
+    "description": "Сравните видео TikTok, Instagram и YouTube, проверьте динамику тем X и Google или найдите публикации в архиве Reddit.",
     "url": "/social/#googletrends"
+  },
+  {
+    "category": "catalog",
+    "label": "ВИДЕО",
+    "groups": [
+      "social",
+      "work"
+    ],
+    "title": "Видео недели по темам",
+    "description": "Три подборки TikTok, Instagram и YouTube по общей теме. Сравните просмотры, лайки и комментарии.",
+    "url": "/social/#videomix"
+  },
+  {
+    "category": "catalog",
+    "label": "АВИАБИЛЕТЫ",
+    "groups": [
+      "social",
+      "work"
+    ],
+    "title": "Цены на авиабилеты",
+    "description": "Цены по месяцам и примеры билетов из Авиасейлс. Календарь тарифов Ryanair по дням на три месяца.",
+    "url": "/social/#flightyear"
   },
   {
     "title": "TANCN — конструктор форм и таблиц",

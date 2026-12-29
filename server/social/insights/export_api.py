@@ -1,5 +1,6 @@
 """Формирует OpenAPI и коллекцию Postman из того же каталога, который читает интерфейс."""
 from pathlib import Path
+import argparse
 import json
 from urllib.parse import urlencode
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -37,7 +38,11 @@ def field(name, tool):
     kind = "string"
     if name in "rank views_count posts accounts likes replies reposts videos followers avgViews avgLikes avgComments avgShares daily streams streamChange weekStreams countries stars movement previous current depth rating helpful count occurrences id".split():
         kind = "integer"
-    if name in "score share beforeShare delta hours seconds".split():
+    if name in "dailyViews viewsPerHour sourceRank appearances peak latestRank maxPosts trendScore queriesMin fourHoursAgo position rowNumber".split():
+        kind = "integer"
+    if name=="comments" and tool in {"ttvideos","tttagrank","igvideos","ytvideos","videomix","redditday","redditsearch","redditsubs","poststats"}:
+        kind = "integer"
+    if name in "engagement shareRate price changePct similarity overlap score share beforeShare delta hours seconds".split():
         kind = "number"
     if name in "answered views_approximate question duplicate new".split():
         kind = "boolean"
@@ -61,6 +66,8 @@ def envelope(tool, meta):
     props = {"tool":{"type":"string","enum":[tool]},"q":{"type":"string","nullable":True},
              "fetchedAt":{"type":"string","format":"date-time"},"items":array(obj(fields)),
              "source":{"type":"string","format":"uri"}}
+    if tool=="crosscharts":
+        props["sources"] = {"type":"object","additionalProperties":{"type":"string","format":"uri"}}
     if tool in POST:
         props["summary"]={"type":"object","additionalProperties":{"type":"number"}}
         for name in ("topics","negativeTopics"):
@@ -75,6 +82,9 @@ def envelope(tool, meta):
 def request_schema(tool):
     text = {"type":"string","maxLength":4000}
     row = {"oneOf":[text,obj({"text":text},"text")]}
+    if tool=="poststats":
+        fields = {k:{"type":"integer","minimum":0,"maximum":10**12} for k in ("views","likes","comments")}
+        row = obj({**fields,"text":text}, *fields)
     if tool=="reviewstats":
         row = obj({"rating":{"type":"integer","minimum":1,"maximum":5},"text":text},"rating")
     if tool=="adstats":
@@ -99,8 +109,8 @@ def operation(post):
         params += [
             parameter("q","Идентификатор, ключевые слова, страна, период или all. Формат зависит от tool, см. catalog.json.",
                       {"type":"string"},examples={k:{"summary":k,"value":m["sample"]} for k,m in group.items()}),
-            parameter("country","Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US).",
-                      {"type":"string","enum":["RU","US","DE","GB","FR","KZ"]}),
+            parameter("country","Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US), xhistory (по умолчанию ALL, список в catalog.json).",
+                      {"type":"string","enum":sorted({v for m in GET.values() for v in m.get("country",[])})}),
             parameter("before_id","Telegram. Только посты старше заданного ID.",
                       {"type":"integer","minimum":1,"maximum":2147483647})]
     result = [ref("Result_"+k) for k in group]
@@ -130,7 +140,7 @@ def spec():
                                 "total":{"type":"integer"},
                                 **{key:{"type":"string","format":"uri"} for key in ("docs","catalog","openapi","postman","phpKit")}}, "tools","postTools")}
     schemas.update({"Result_"+k:envelope(k,m) for k,m in CATALOG.items()})
-    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.1.0",
+    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.2.0",
             "description":"Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous. Подробные примеры в catalog.json."},
             "servers":[{"url":BASE}],"externalDocs":{"url":BASE+"/social/#api"},
             "paths":{PATH:{"get":operation(False),"post":operation(True)}},"components":{"schemas":schemas}}
@@ -178,7 +188,47 @@ def write_php_kit():
             archive.writestr(entry, content.encode("utf-8"), compress_type=ZIP_DEFLATED, compresslevel=9)
 
 
+def update_search():
+    """В индексе заменяем только созданные здесь записи. Карточки других разделов сохраняем."""
+    search = ROOT.parents[2] / "pwa/search-tools.json"
+    previous = search.read_bytes()
+    entries = json.loads(previous)
+    if not isinstance(entries, list):
+        raise ValueError("Ожидался список инструментов")
+    entries = [e for e in entries if e.get("source") != "multitool-social"]
+    existing = {row["url"] for row in entries}
+    aliases = {
+        "X / Twitter": "твиттер икс", "YouTube": "ютуб ютюб", "TikTok": "тикток тик ток",
+        "Telegram": "телеграм телега тг", "Instagram": "инстаграм инста", "Reddit": "реддит",
+        "Авиабилеты": "билеты перелет рейсы iata", "Google": "гугл", "Сравнение": "аналитика",
+    }
+    for key, meta in CATALOG.items():
+        url = "/social/#"+key
+        if url in existing:
+            continue
+        platform = meta["platform"]
+        title = meta["title"]
+        if platform.casefold() not in title.casefold():
+            title = platform+" · "+title
+        words = ["соцсети", "api", "апи", key, aliases.get(platform, "")]
+        if key in {"ytshorts","ytshorttags","ytrising"}:
+            words += ["шортс", "shorts"]
+        if key in {"ttvideos","igvideos","ytvideos","videomix","tttagrank"}:
+            words += ["ролики", "видео"]
+        entries.append(dict(title=title, description=meta["description"], url=url,
+                            keywords=" ".join(words).strip(), source="multitool-social"))
+    content = json.dumps(entries, ensure_ascii=False, indent=2)+"\n"
+    if b"\r\n" in previous:
+        content = content.replace("\n", "\r\n")
+    search.write_bytes(content.encode("utf-8"))
+
+
 if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--search", action="store_true", help="Обновить общий поиск сайта")
+    args = parser.parse_args()
     write("openapi.json",spec())
     write("social.postman_collection.json",collection())
     write_php_kit()
+    if args.search:
+        update_search()

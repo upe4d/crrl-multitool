@@ -251,9 +251,58 @@
       "RU",
       "US",
       "GB",
+      "KZ",
       "DE",
       "FR",
-      "KZ"
+      "UA",
+      "BY",
+      "UZ",
+      "GE",
+      "AM",
+      "AZ",
+      "KG",
+      "IN",
+      "JP",
+      "KR",
+      "BR",
+      "CA",
+      "AU",
+      "IT",
+      "ES",
+      "TR",
+      "PL",
+      "NL",
+      "CH",
+      "SE",
+      "PT",
+      "ID",
+      "MX",
+      "AE",
+      "AR",
+      "AT",
+      "BE",
+      "CZ",
+      "DK",
+      "GR",
+      "HU",
+      "IE",
+      "IL",
+      "NO",
+      "NZ",
+      "PH",
+      "RO",
+      "SG",
+      "TH",
+      "ZA",
+      "FI",
+      "CO",
+      "EG",
+      "SA",
+      "VN",
+      "TW",
+      "MY",
+      "PK",
+      "NG"
     ]
   },
   "googlenews": {
@@ -425,7 +474,17 @@
     "choices": [
       "ALL",
       "RU",
-      "US"
+      "US",
+      "GB",
+      "DE",
+      "FR",
+      "TR",
+      "IN",
+      "JP",
+      "BR",
+      "ES",
+      "PL",
+      "CA"
     ]
   },
   "spotifychart": {
@@ -969,6 +1028,760 @@
       "DE",
       "GB",
       "KZ"
+    ]
+  },
+  "ttvideos": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Видео недели",
+    "description": "Десять роликов из недельной подборки ContentScout. Выберите тему, чтобы сравнить просмотры, лайки и комментарии.",
+    "label": "Тематика",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "platform",
+      "text",
+      "author",
+      "views",
+      "likes",
+      "comments",
+      "engagement",
+      "snapshot",
+      "url"
+    ],
+    "choices": [
+      "all",
+      "beauty",
+      "comedy",
+      "education",
+      "fashion",
+      "finance",
+      "fitness",
+      "food",
+      "gaming",
+      "home-decor",
+      "music",
+      "parenting",
+      "pets",
+      "small-business",
+      "tech-ai",
+      "travel"
+    ]
+  },
+  "tttagrank": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Теги в роликах",
+    "description": "Хештеги из описаний десяти роликов по теме. Для каждого тега считаем число видео и сумму их показателей.",
+    "label": "Тематика",
+    "sample": "all",
+    "fields": [
+      "text",
+      "videos",
+      "views",
+      "likes",
+      "comments",
+      "url"
+    ],
+    "choices": [
+      "all",
+      "beauty",
+      "comedy",
+      "education",
+      "fashion",
+      "finance",
+      "fitness",
+      "food",
+      "gaming",
+      "home-decor",
+      "music",
+      "parenting",
+      "pets",
+      "small-business",
+      "tech-ai",
+      "travel"
+    ]
+  },
+  "ttengagement": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Вовлечённость",
+    "description": "Сравните первых 50 авторов HypeAuditor по лайкам и комментариям на 100 просмотров. Отдельно показана доля репостов.",
+    "label": "Регион",
+    "sample": "RU",
+    "fields": [
+      "rank",
+      "author",
+      "engagement",
+      "shareRate",
+      "avgViews",
+      "followers",
+      "sourceRank",
+      "url"
+    ],
+    "choices": [
+      "RU",
+      "US",
+      "ALL"
+    ]
+  },
+  "igvideos": {
+    "method": "GET",
+    "platform": "Instagram",
+    "title": "Популярное в Instagram",
+    "description": "Публичные ролики и публикации из тематических подборок ContentScout за неделю. Дата относится к обновлению списка.",
+    "label": "Тематика",
+    "sample": "art",
+    "fields": [
+      "rank",
+      "platform",
+      "text",
+      "author",
+      "views",
+      "likes",
+      "comments",
+      "engagement",
+      "snapshot",
+      "url"
+    ],
+    "choices": [
+      "art",
+      "beauty",
+      "fashion",
+      "fitness",
+      "food",
+      "home-decor",
+      "music",
+      "parenting",
+      "pets",
+      "photography",
+      "real-estate",
+      "small-business",
+      "travel",
+      "weddings",
+      "wellness"
+    ]
+  },
+  "ytvideos": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "По темам",
+    "description": "Подборки ContentScout за неделю. Здесь есть игры, технологии, образование и ещё 12 направлений.",
+    "label": "Тематика",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "platform",
+      "text",
+      "author",
+      "views",
+      "likes",
+      "comments",
+      "engagement",
+      "snapshot",
+      "url"
+    ],
+    "choices": [
+      "all",
+      "beauty",
+      "business",
+      "cars",
+      "diy",
+      "education",
+      "finance",
+      "fitness",
+      "food",
+      "gaming",
+      "health",
+      "music",
+      "parenting",
+      "photography",
+      "tech-ai",
+      "travel"
+    ]
+  },
+  "videomix": {
+    "method": "GET",
+    "platform": "Сравнение",
+    "title": "Видео на трёх площадках",
+    "description": "Сопоставьте TikTok, Instagram и YouTube по одной теме. Место относится к своей площадке, даты подборок могут различаться.",
+    "label": "Общая тема",
+    "sample": "beauty",
+    "fields": [
+      "rank",
+      "platform",
+      "text",
+      "author",
+      "views",
+      "likes",
+      "comments",
+      "engagement",
+      "snapshot",
+      "url"
+    ],
+    "choices": [
+      "beauty",
+      "fitness",
+      "food",
+      "music",
+      "parenting",
+      "travel"
+    ]
+  },
+  "ytshorts": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Shorts",
+    "description": "Самые просматриваемые короткие ролики за последние семь дней по данным ChartsList. Доступны 22 страны и общий список.",
+    "label": "Регион",
+    "sample": "ALL",
+    "fields": [
+      "rank",
+      "text",
+      "author",
+      "views",
+      "duration",
+      "snapshot",
+      "url"
+    ],
+    "choices": [
+      "ALL",
+      "US",
+      "IN",
+      "BR",
+      "ID",
+      "MX",
+      "GB",
+      "JP",
+      "KR",
+      "TR",
+      "DE",
+      "FR",
+      "PH",
+      "VN",
+      "TH",
+      "SA",
+      "AE",
+      "EG",
+      "NG",
+      "CA",
+      "AU",
+      "HK",
+      "TW"
+    ]
+  },
+  "ytshorttags": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Теги Shorts",
+    "description": "Хештеги популярных Shorts и число роликов с каждым тегом в чарте выбранного региона.",
+    "label": "Регион",
+    "sample": "ALL",
+    "fields": [
+      "rank",
+      "text",
+      "videos",
+      "snapshot",
+      "url"
+    ],
+    "choices": [
+      "ALL",
+      "US",
+      "IN",
+      "BR",
+      "ID",
+      "MX",
+      "GB",
+      "JP",
+      "KR",
+      "TR",
+      "DE",
+      "FR",
+      "PH",
+      "VN",
+      "TH",
+      "SA",
+      "AE",
+      "EG",
+      "NG",
+      "CA",
+      "AU",
+      "HK",
+      "TW"
+    ]
+  },
+  "ytrising": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Рост каналов",
+    "description": "Какие каналы набирают просмотры быстрее. Средняя скорость просмотров с момента публикации Shorts в чарте. Ссылка ведёт на ролик канала.",
+    "label": "Регион",
+    "sample": "ALL",
+    "fields": [
+      "rank",
+      "text",
+      "videos",
+      "viewsPerHour",
+      "snapshot",
+      "url"
+    ],
+    "choices": [
+      "ALL",
+      "US",
+      "IN",
+      "BR",
+      "ID",
+      "MX",
+      "GB",
+      "JP",
+      "KR",
+      "TR",
+      "DE",
+      "FR",
+      "PH",
+      "VN",
+      "TH",
+      "SA",
+      "AE",
+      "EG",
+      "NG",
+      "CA",
+      "AU",
+      "HK",
+      "TW"
+    ]
+  },
+  "ytdaily": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Прирост за сутки",
+    "description": "100 видео с наибольшим суточным приростом просмотров среди роликов, которые отслеживает ChartsList.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "text",
+      "author",
+      "dailyViews",
+      "views",
+      "likes",
+      "move",
+      "snapshot",
+      "url"
+    ]
+  },
+  "yttrailers": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Трейлеры",
+    "description": "Трейлеры и тизеры из последних 15 публикаций Rotten Tomatoes Trailers. Рейтинг по среднему числу просмотров в час с выхода ролика.",
+    "label": "",
+    "sample": "all",
+    "fields": [
+      "rank",
+      "text",
+      "viewsPerHour",
+      "views",
+      "date",
+      "url"
+    ]
+  },
+  "xday": {
+    "method": "GET",
+    "platform": "X / Twitter",
+    "title": "Топ за сутки",
+    "description": "Темы из 24 срезов Trends24. Вверху те, что чаще попадали в топ-50. Нажмите на тему, чтобы увидеть историю.",
+    "label": "Регион",
+    "sample": "ALL",
+    "fields": [
+      "rank",
+      "text",
+      "appearances",
+      "peak",
+      "latestRank",
+      "maxPosts",
+      "firstSeen",
+      "lastSeen",
+      "url"
+    ],
+    "choices": [
+      "ALL",
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR",
+      "TR",
+      "IN",
+      "JP",
+      "BR",
+      "ES",
+      "PL",
+      "CA"
+    ]
+  },
+  "xhistory": {
+    "method": "GET",
+    "platform": "X / Twitter",
+    "title": "История темы",
+    "description": "Место темы или хештега за сутки. Оставьте поле пустым для текущего лидера. Прочерк означает, что тема не попала в топ-50 или число постов неизвестно.",
+    "label": "Тема или хештег",
+    "sample": "top",
+    "fields": [
+      "date",
+      "text",
+      "position",
+      "posts",
+      "url"
+    ],
+    "country": [
+      "ALL",
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR",
+      "TR",
+      "IN",
+      "JP",
+      "BR",
+      "ES",
+      "PL",
+      "CA"
+    ]
+  },
+  "xtags": {
+    "method": "GET",
+    "platform": "X / Twitter",
+    "title": "Теги за сутки",
+    "description": "Лучшие хештеги по баллам GetDayTrends и по времени в трендах. Показатель доступен, если тег попал в соответствующий список.",
+    "label": "Регион",
+    "sample": "ALL",
+    "fields": [
+      "text",
+      "trendScore",
+      "hours",
+      "url"
+    ],
+    "choices": [
+      "ALL",
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR",
+      "TR",
+      "IN",
+      "JP",
+      "BR",
+      "ES",
+      "PL",
+      "CA"
+    ]
+  },
+  "googlehistory": {
+    "method": "GET",
+    "platform": "Google",
+    "title": "История за 48 часов",
+    "description": "Архив поисковых трендов США от TrendingTopics. До 150 запросов, их минимальный объём поиска и изменение позиции за четыре часа.",
+    "label": "Порядок",
+    "sample": "fresh",
+    "fields": [
+      "rank",
+      "text",
+      "queriesMin",
+      "fourHoursAgo",
+      "movement",
+      "started",
+      "lastSeen",
+      "snapshot",
+      "url"
+    ],
+    "choices": [
+      "fresh",
+      "volume",
+      "rising"
+    ]
+  },
+  "googlestories": {
+    "method": "GET",
+    "platform": "Google",
+    "title": "Новости по запросам",
+    "description": "С чем связан рост интереса к запросу. До трёх материалов из Google Trends по каждой теме. Объём поиска указан для запроса.",
+    "label": "Страна",
+    "sample": "RU",
+    "fields": [
+      "topic",
+      "text",
+      "publisher",
+      "traffic",
+      "started",
+      "url"
+    ],
+    "choices": [
+      "RU",
+      "US",
+      "GB",
+      "KZ",
+      "DE",
+      "FR",
+      "UA",
+      "BY",
+      "UZ",
+      "GE",
+      "AM",
+      "AZ",
+      "KG",
+      "IN",
+      "JP",
+      "KR",
+      "BR",
+      "CA",
+      "AU",
+      "IT",
+      "ES",
+      "TR",
+      "PL",
+      "NL",
+      "CH",
+      "SE",
+      "PT",
+      "ID",
+      "MX",
+      "AE",
+      "AR",
+      "AT",
+      "BE",
+      "CZ",
+      "DK",
+      "GR",
+      "HU",
+      "IE",
+      "IL",
+      "NO",
+      "NZ",
+      "PH",
+      "RO",
+      "SG",
+      "TH",
+      "ZA",
+      "FI",
+      "CO",
+      "EG",
+      "SA",
+      "VN",
+      "TW",
+      "MY",
+      "PK",
+      "NG"
+    ]
+  },
+  "crosscharts": {
+    "method": "GET",
+    "platform": "Сравнение",
+    "title": "Топы страны",
+    "description": "Первые десять позиций Google Trends, X и YouTube в одной таблице. Каждая площадка ранжирует темы по своим правилам.",
+    "label": "Страна",
+    "sample": "RU",
+    "fields": [
+      "rank",
+      "platform",
+      "text",
+      "date",
+      "url"
+    ],
+    "choices": [
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR"
+    ]
+  },
+  "redditday": {
+    "method": "GET",
+    "platform": "Reddit",
+    "title": "Архив по дням",
+    "description": "Публикации, которые за день попадали на главную r/all. Архив Top of Reddit с 2020 года. Без даты откроется последний доступный день.",
+    "label": "Дата архива",
+    "sample": "latest",
+    "fields": [
+      "rank",
+      "text",
+      "community",
+      "score",
+      "comments",
+      "peak",
+      "date",
+      "url"
+    ]
+  },
+  "redditsearch": {
+    "method": "GET",
+    "platform": "Reddit",
+    "title": "Поиск за неделю",
+    "description": "Поиск по заголовкам и названиям сообществ в семи дневных топах r/all. Для одного сообщества введите r/pics. До 200 совпадений.",
+    "label": "Слова или сообщество",
+    "sample": "r/pics",
+    "fields": [
+      "rank",
+      "text",
+      "community",
+      "score",
+      "comments",
+      "peak",
+      "date",
+      "url"
+    ]
+  },
+  "redditsubs": {
+    "method": "GET",
+    "platform": "Reddit",
+    "title": "Сообщества",
+    "description": "Какие сообщества чаще попадали в дневные топы r/all. Для каждого показаны сумма баллов, комментарии и самый популярный пост.",
+    "label": "Период",
+    "sample": "week",
+    "fields": [
+      "rank",
+      "community",
+      "posts",
+      "score",
+      "comments",
+      "text",
+      "url"
+    ],
+    "choices": [
+      "week",
+      "day"
+    ]
+  },
+  "flightyear": {
+    "method": "GET",
+    "platform": "Авиабилеты",
+    "title": "Цены по месяцам",
+    "description": "Динамика цен за год по данным Авиасейлс. Введите коды городов или аэропортов, например MOW и LED. Сравнение с предыдущим месяцем в процентах.",
+    "label": "Маршрут",
+    "sample": "MOW-LED",
+    "fields": [
+      "month",
+      "price",
+      "currency",
+      "changePct",
+      "text",
+      "url"
+    ]
+  },
+  "flightoffers": {
+    "method": "GET",
+    "platform": "Авиабилеты",
+    "title": "Примеры перелётов",
+    "description": "Подборка билетов Авиасейлс в одну сторону и с возвращением. Перед покупкой проверьте актуальную цену на сайте перевозчика.",
+    "label": "Маршрут",
+    "sample": "MOW-LED",
+    "fields": [
+      "text",
+      "date",
+      "returnDate",
+      "price",
+      "currency",
+      "route",
+      "url"
+    ]
+  },
+  "flightdays": {
+    "method": "GET",
+    "platform": "Авиабилеты",
+    "title": "Календарь Ryanair",
+    "description": "Минимальные цены в одну сторону по дням. Введите коды аэропортов Ryanair, например STN и DUB. Багаж и другие услуги могут оплачиваться отдельно.",
+    "label": "Маршрут и месяц",
+    "sample": "STN-DUB-next",
+    "fields": [
+      "date",
+      "price",
+      "currency",
+      "text",
+      "url"
+    ]
+  },
+  "topicmatch": {
+    "method": "POST",
+    "platform": "Сравнение",
+    "title": "Похожие заголовки",
+    "description": "Ищите повторы и близкие формулировки в одной выборке. RapidFuzz сравнивает слова без учёта их порядка. Похожесть текста не гарантирует совпадения смысла.",
+    "label": "Один заголовок на строку",
+    "sample": {
+      "items": [
+        "Вышла новая версия редактора",
+        "Новая версия редактора вышла",
+        "Обзор мобильных игр",
+        "Игры для смартфона"
+      ]
+    },
+    "fields": [
+      "text",
+      "other",
+      "count",
+      "similarity",
+      "rowIds"
+    ]
+  },
+  "tagpairs": {
+    "method": "POST",
+    "platform": "Частота тегов",
+    "title": "Пары хештегов",
+    "description": "Какие теги часто встречаются вместе. Повтор тега в одном посте не влияет на результат. Учитываются первые 24 разных тега в каждой записи.",
+    "label": "Одна публикация на строку",
+    "sample": {
+      "items": [
+        "#дизайн #интерфейсы #код",
+        "#Дизайн #код",
+        "#интерфейсы #макет"
+      ]
+    },
+    "fields": [
+      "text",
+      "partner",
+      "count",
+      "share",
+      "overlap"
+    ]
+  },
+  "poststats": {
+    "method": "POST",
+    "platform": "Сравнение",
+    "title": "Вовлечённость постов",
+    "description": "Сравните записи по числу лайков и комментариев на 100 просмотров. Строки без просмотров в общий расчёт не входят.",
+    "label": "Просмотры | лайки | комментарии | подпись",
+    "sample": {
+      "items": [
+        {
+          "text": "Обзор",
+          "views": 12500,
+          "likes": 800,
+          "comments": 75
+        },
+        {
+          "text": "Инструкция",
+          "views": 16000,
+          "likes": 670,
+          "comments": 130
+        },
+        {
+          "text": "Анонс",
+          "views": 1720,
+          "likes": 105,
+          "comments": 24
+        }
+      ]
+    },
+    "fields": [
+      "rank",
+      "text",
+      "views",
+      "likes",
+      "comments",
+      "engagement",
+      "rowNumber"
     ]
   }
 }

@@ -1,9 +1,9 @@
-import {$,el,button,sections,tones,choiceNames,options,normalize,payload,validate,toLines} from './model.js?v=29f';
-import {build,preview,lookup,docs,reference} from './requests.js?v=29f';
-import {show} from './results.js?v=29f';
+import {$,el,button,sections,tones,options,normalize,payload,validate,toLines} from './model.js?v=29g';
+import {build,preview,lookup,docs,reference} from './requests.js?v=29g';
+import {show} from './results.js?v=29g';
 
 const form=$('#request'),info=$('#status'),search=$('#find'),choices=$('#matches');
-const inputs=['q','option','cursor','country','lines','past'];
+const inputs=['q','option','cursor','country','month','lines','past'];
 let catalog,tools,tool,section,source,meta,abort,backup;
 let lastRetry=null;
 const remember=new Map();
@@ -31,12 +31,35 @@ function getSection(key,preferred){
   const valid=sections.filter(s=>s.keys.includes(key));
   return valid.find(s=>s.key===preferred)||valid[0];
 }
+// На телефоне выбранная вкладка остаётся видна даже после сворачивания.
+function compactNav(host,limit){
+  const entries=[...host.children];
+  if(entries.length<=limit+1)return;
+  const active=entries.find(x=>x.getAttribute('aria-pressed')==='true');
+  const visible=new Set([active,...entries.filter(b=>b!==active).slice(0,limit-1)]);
+  const extra=entries.filter(b=>!visible.has(b));
+  for(const node of extra)node.classList.add('optional');
+  host.classList.remove('unfold');
+  const label='Ещё '+extra.length;
+  const toggle=button(host,label,()=>{
+    const open=host.classList.toggle('unfold');
+    toggle.textContent=open?'Свернуть':label;
+    toggle.setAttribute('aria-expanded',String(open));
+    if(open)extra[0].focus({preventScroll:true});
+  });
+  toggle.className='expand-list';
+  toggle.setAttribute('aria-label',host.id==='tools'?'Другие инструменты':'Другие площадки');
+  toggle.setAttribute('aria-expanded','false');
+}
 function nav(){
   const color=tones[source]||section.color;
   $('main').style.setProperty('--tone',color);
   $('#sections').replaceChildren();
   for(const part of sections){
-    const btn=button($('#sections'),'',()=>go(remember.get(part.key)||part.keys[0],part.key),part===section);
+    const btn=button($('#sections'),'',()=>{
+      go(remember.get(part.key)||part.keys[0],part.key);
+      $('#sections [aria-pressed=true]').focus({preventScroll:true});
+    },part===section);
     btn.style.setProperty('--accent',part.color);
     const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
     icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');
@@ -48,14 +71,22 @@ function nav(){
   const platforms=new Set(section.keys.map(k=>tools[k].platform));
   $('#sources').hidden=platforms.size===1;
   for(const label of platforms){
-    const btn=button($('#sources'),label,()=>go(section.keys.find(k=>tools[k].platform===label),section.key),label===source);
+    const btn=button($('#sources'),label,()=>{
+      go(section.keys.find(k=>tools[k].platform===label),section.key);
+      $('#sources [aria-pressed=true]').focus({preventScroll:true});
+    },label===source);
     btn.style.setProperty('--accent',tones[label]||section.color);
   }
+  compactNav($('#sources'),5);
   $('#tools').replaceChildren();
   const group=section.keys.filter(k=>tools[k].platform===source);
   if(group.length>1){
-    for(const k of group)button($('#tools'),tools[k].title,()=>go(k,section.key),k===tool);
+    for(const k of group)button($('#tools'),tools[k].title,()=>{
+      go(k,section.key);
+      $('#tools [aria-pressed=true]').focus({preventScroll:true});
+    },k===tool);
   }
+  compactNav($('#tools'),3);
   $('#selected').textContent=group.length>1?source:meta.title;
   $('#description').textContent=meta.description;
   $('#reference').hidden=section.key!=='charts';
@@ -76,12 +107,26 @@ function select(key,preferred){
   $('#results').hidden=true;
   $('#restore').hidden=true;
   $('#results table').replaceChildren();
+  $('#timeline').replaceChildren();
   $('#player').replaceChildren();
   $('#description').hidden=local;
   $('#qWrap').hidden=local||!meta.label||post||Boolean(meta.choices);
   $('#label').textContent=meta.label||'';
-  $('#q').value='';
-  $('#q').placeholder=local||post?'':tool==='tiktok'?'https://www.tiktok.com/'+meta.sample:meta.sample;
+  const route=tool.startsWith('flight');
+  const q=$('#q');
+  q.value='';
+  q.type=key==='redditday'?'date':'text';
+  q.min=key==='redditday'?'2020-01-01':'';
+  q.max=key==='redditday'?new Date(Date.now()-86400000).toISOString().slice(0,10):'';
+  q.required=!['xhistory','redditday'].includes(key);
+  q.maxLength=key==='xhistory'?110:500;
+  q.placeholder=local||post?'':key==='tiktok'?'https://www.tiktok.com/'+meta.sample:
+    key==='xhistory'?'Лидер рейтинга':route?meta.sample.slice(0,7):meta.sample;
+  $('#monthWrap').hidden=key!=='flightdays';
+  $('#month').value='next';
+  if(route)$('#label').textContent='Откуда — куда, IATA';
+  if(key==='redditday')$('#label').textContent='День в UTC (необязательно)';
+  form.classList.toggle('route',route);
   $('#optionWrap').hidden=!meta.choices;
   $('#optionName').textContent=meta.label||'';
   options($('#option'),meta.choices);
@@ -129,6 +174,11 @@ function example(){
     $('#lines').value=toLines(tool,meta.sample.items);
     $('#past').value=tool==='growth'?toLines(tool,meta.sample.previous):'';
   }else if(meta.choices)$('#option').value=meta.sample;
+  else if(tool==='flightdays'){
+    $('#q').value=meta.sample.slice(0,7);
+    $('#month').value=meta.sample.slice(8);
+  }else if(tool==='redditday')$('#q').value=$('#q').max;
+  else if(tool==='xhistory')$('#q').value='';
   else if(meta.label)$('#q').value=meta.sample;
   if(meta.country)$('#country').value=meta.country[0];
   $('#cursor').value='';
@@ -136,7 +186,8 @@ function example(){
 }
 function current(){
   if(meta.method==='POST')return {body:payload(tool,$('#lines').value,$('#past').value)};
-  return {q:meta.choices?$('#option').value:meta.label?normalize(tool,$('#q').value):'all',
+  const value=meta.choices?$('#option').value:meta.label?normalize(tool,$('#q').value):'all';
+  return {q:tool==='flightdays'&&value?value+'-'+$('#month').value:value,
     country:$('#country').value,before:$('#cursor').value};
 }
 function sample(reset=false){
@@ -146,7 +197,18 @@ function sample(reset=false){
   preview(tool,meta,build(tool,meta,useExample&&fields.body?{}:fields),useExample,reset);
 }
 function display(data,state){
-  show(data,{convert,history:earlier,review:(id,region)=>{
+  show(data,{convert,history:earlier,drill:(title,region,view)=>{
+    const origin={tool,section:section.key,data,state:view,
+      fields:Object.fromEntries(inputs.map(id=>[id,$('#'+id).value]))};
+    go('xhistory','charts');
+    backup=origin;
+    $('#restore').hidden=false;
+    $('#q').value=title;
+    $('#country').value=region;
+    sample();
+    form.requestSubmit();
+    $('.work').scrollIntoView({block:'start'});
+  },review:(id,region)=>{
     go(tool==='playsearch'?'playreviews':'applereviews');
     $('#q').value=id;
     if(meta.country.includes(region))$('#country').value=region;
@@ -155,7 +217,7 @@ function display(data,state){
     $('.work').scrollIntoView({block:'start'});
   }},state);
 }
-function convert(key,items,data,state){
+function convert(key,items,data,state,skipped=0){
   const text=toLines(key,items);
   const fields=Object.fromEntries(inputs.map(id=>[id,$('#'+id).value]));
   const origin={tool,section:section.key,data,state,fields};
@@ -166,6 +228,7 @@ function convert(key,items,data,state){
   else $('#lines').value=text;
   sample();
   if(items.length>500)setStatus('В выборке '+items.length+' строк. Для одного запроса оставьте до 500 или вернитесь к фильтру.',true);
+  else if(skipped)setStatus('Пропущено строк без полных числовых данных: '+skipped+'.');
   else if(key==='growth')setStatus('Выдача подставлена в предыдущую выборку. Добавьте тексты для сравнения.');
   $('.work').scrollIntoView({block:'start'});
   $('#lines').focus({preventScroll:true});
@@ -177,6 +240,8 @@ function restore(){
   for(const id of inputs)$('#'+id).value=prev.fields[id];
   sample();
   display(prev.data,prev.state);
+  $('#results').scrollIntoView({block:'start'});
+  $('#resultHeading').focus({preventScroll:true});
 }
 function earlier(data,state){
   if(!data.next_before_id)return;
@@ -187,7 +252,7 @@ async function request(fields,data=null,state=null){
   if(fields.body){
     try{validate(fields.body)}catch(error){setStatus(error.message,true);return}
   }else if(!fields.q){
-    setStatus('Проверьте ссылку или идентификатор.',true);return;
+    setStatus(tool.startsWith('flight')?'Введите два кода IATA, например MOW-LED.':'Проверьте ссылку или идентификатор.',true);return;
   }
   const task=new AbortController();
   abort=task;
@@ -284,7 +349,7 @@ async function importFile(){
 }
 
 async function start(){
-  const response=await fetch('/api/v1/social/catalog.json?v=29f');
+  const response=await fetch('/api/v1/social/catalog.json?v=29g');
   if(!response.ok)throw Error('catalog');
   catalog=await response.json();
   tools={...catalog,file:{platform:'CSV',title:'Импорт CSV',description:''}};
@@ -296,7 +361,7 @@ async function start(){
     e.currentTarget.textContent=expanded?'Свернуть':'Код API';
   };
   docs(catalog,go);
-  reference();
+  reference(catalog,go);
   form.addEventListener('input',()=>sample());
   form.onsubmit=e=>{e.preventDefault();request(current())};
   $('#file').onchange=importFile;
@@ -311,6 +376,7 @@ async function start(){
   });
   window.addEventListener('hashchange',load);
   $('.api-link').onclick=()=>{$('#api').open=true};
+  $('.source-link').onclick=()=>{if(location.hash==='#reference')load()};
   load();
 }
 start().catch(()=>{

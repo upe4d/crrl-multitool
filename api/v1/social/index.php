@@ -56,10 +56,11 @@ if ($verb!==($post?'POST':'GET')) {
     header('Allow: '.$expected.', OPTIONS');
     send(405,['error'=>'Для этого метода используйте '.$expected.'.']);
 }
-$q = $_GET['q'] ?? (in_array($tool,array_merge(['trends','ttfeed','hn'],GLOBAL_FEEDS),true)?'all':'');
-if (!is_string($q) || strlen($q)>240 || ($post ? $q!=='' : !preg_match('~^(?:'.$rules[$tool].')$~'.(isset($insights[$tool])?'uD':'D'),$q))) {
+$q = $_GET['q'] ?? TREND_DEFAULTS[$tool] ?? (in_array($tool,array_merge(['trends','ttfeed','hn'],GLOBAL_FEEDS),true)?'all':'');
+if (!is_string($q) || strlen($q)>($tool==='xhistory'?440:280) || ($post ? $q!=='' : !preg_match('~^(?:'.$rules[$tool].')$~'.(isset($insights[$tool])?'uD':'D'),$q))) {
     send(400,['error'=>'Проверьте площадку и формат q. Пример запроса есть в документации API.']);
 }
+checkTrendQuery($tool, $q);
 $country=insightCountry($tool);
 $before=$_GET['before_id']??null;
 if($before!==null && ($tool!=='telegram'||!is_string($before)||!preg_match('/^[1-9][0-9]{0,9}$/D',$before)||(int)$before>2147483647))send(400,['error'=>'before_id должен быть положительным ID поста Telegram.']);

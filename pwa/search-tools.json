@@ -208,5 +208,551 @@
     "description": "Поиск публичных профилей по имени пользователя с экспортом результатов.",
     "url": "/resources/#aliens-eye",
     "keywords": "Поиск и данные aliens-eye"
+  },
+  {
+    "title": "Telegram · Посты канала",
+    "description": "Публикации, просмотры и ссылки на изображения. Историю можно листать к более ранним постам.",
+    "url": "/social/#telegram",
+    "keywords": "соцсети api апи telegram телеграм телега тг",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · Видео канала",
+    "description": "Свежие видео из RSS канала, дата публикации и просмотры.",
+    "url": "/social/#channel",
+    "keywords": "соцсети api апи channel ютуб ютюб",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · Комментарии к видео",
+    "description": "До 50 открытых комментариев с оценками и числом ответов.",
+    "url": "/social/#comments",
+    "keywords": "соцсети api апи comments ютуб ютюб",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · Субтитры",
+    "description": "До 5 000 фрагментов с таймкодами. Если есть русская дорожка, используем её.",
+    "url": "/social/#subtitles",
+    "keywords": "соцсети api апи subtitles ютуб ютюб",
+    "source": "multitool-social"
+  },
+  {
+    "title": "TikTok · Профиль",
+    "description": "Описание, подписчики, количество видео и отметок «Нравится».",
+    "url": "/social/#ttprofile",
+    "keywords": "соцсети api апи ttprofile тикток тик ток",
+    "source": "multitool-social"
+  },
+  {
+    "title": "TikTok · Рекомендации",
+    "description": "Открытая лента рекомендаций. Дата указывает на публикацию ролика, в ленту попадают и старые видео.",
+    "url": "/social/#ttfeed",
+    "keywords": "соцсети api апи ttfeed тикток тик ток",
+    "source": "multitool-social"
+  },
+  {
+    "title": "TikTok · Код плеера",
+    "description": "Предпросмотр видео и HTML для вставки на сайт. Воспроизведение зависит от настроек автора.",
+    "url": "/social/#tiktok",
+    "keywords": "соцсети api апи tiktok тикток тик ток",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Instagram · Публикации и Reels",
+    "description": "Подпись и видимые реакции из открытой карточки публикации.",
+    "url": "/social/#instagram",
+    "keywords": "соцсети api апи instagram инстаграм инста",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Reddit · Карточка поста",
+    "description": "Заголовок и автор публичного поста Reddit.",
+    "url": "/social/#reddit",
+    "keywords": "соцсети api апи reddit реддит",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Reddit · Упоминания на Hacker News",
+    "description": "Обсуждения сообщества, на которые ссылались в Hacker News. Даты относятся к записям на HN.",
+    "url": "/social/#redditlinks",
+    "keywords": "соцсети api апи redditlinks реддит",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Bluesky · Публикации автора",
+    "description": "До 30 постов из открытой ленты, включая лайки, ответы и репосты.",
+    "url": "/social/#bluesky",
+    "keywords": "соцсети api апи bluesky",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Mastodon · Популярные теги",
+    "description": "Количество публикаций с каждым тегом за семь дней на mastodon.social.",
+    "url": "/social/#trends",
+    "keywords": "соцсети api апи trends",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Pinterest · Пины профиля",
+    "description": "До 40 последних записей из открытой RSS-ленты.",
+    "url": "/social/#pinterest",
+    "keywords": "соцсети api апи pinterest",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Vimeo · Карточка видео",
+    "description": "Название, автор и длительность общедоступного видео.",
+    "url": "/social/#vimeo",
+    "keywords": "соцсети api апи vimeo",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Dailymotion · Карточка видео",
+    "description": "Название, автор и длительность, если она указана.",
+    "url": "/social/#dailymotion",
+    "keywords": "соцсети api апи dailymotion",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Hacker News · Популярные публикации",
+    "description": "Первая страница Hacker News с оценками и числом комментариев.",
+    "url": "/social/#hn",
+    "keywords": "соцсети api апи hn",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Google · Поисковые тренды",
+    "description": "Что сейчас ищут в Google. Примерный объём запросов и связанная новость по каждой теме.",
+    "url": "/social/#googletrends",
+    "keywords": "соцсети api апи googletrends гугл",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Google · Новости",
+    "description": "Заголовки, издания и время выхода из региональной ленты Google Новостей.",
+    "url": "/social/#googlenews",
+    "keywords": "соцсети api апи googlenews гугл",
+    "source": "multitool-social"
+  },
+  {
+    "title": "TikTok · Хештеги недели",
+    "description": "Десять тегов из открытой части чарта Tokchart. Рост за неделю в процентах.",
+    "url": "/social/#tttags",
+    "keywords": "соцсети api апи tttags тикток тик ток",
+    "source": "multitool-social"
+  },
+  {
+    "title": "TikTok · Песни",
+    "description": "Исполнители, жанры, видео за день и рост за неделю. Десять позиций Tokchart.",
+    "url": "/social/#ttsongs",
+    "keywords": "соцсети api апи ttsongs тикток тик ток",
+    "source": "multitool-social"
+  },
+  {
+    "title": "TikTok · Звуки",
+    "description": "Популярные звуки Tokchart. Сколько роликов сняли за сутки и за всё время.",
+    "url": "/social/#ttsounds",
+    "keywords": "соцсети api апи ttsounds тикток тик ток",
+    "source": "multitool-social"
+  },
+  {
+    "title": "TikTok · Авторы",
+    "description": "Рейтинг HypeAuditor, аудитория и средние показатели роликов.",
+    "url": "/social/#ttcreators",
+    "keywords": "соцсети api апи ttcreators тикток тик ток",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · Видео по странам",
+    "description": "Рейтинг видео в выбранной стране и изменение места по данным Kworb.",
+    "url": "/social/#ytregional",
+    "keywords": "соцсети api апи ytregional ютуб ютюб",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · Клипы за сутки",
+    "description": "До 50 музыкальных видео по числу просмотров за последние 24 часа по данным Kworb.",
+    "url": "/social/#ytchart",
+    "keywords": "соцсети api апи ytchart ютуб ютюб",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · В трендах разных стран",
+    "description": "Видео из чарта Kworb и страны, в которых они набрали популярность.",
+    "url": "/social/#ytcountries",
+    "keywords": "соцсети api апи ytcountries ютуб ютюб",
+    "source": "multitool-social"
+  },
+  {
+    "title": "X / Twitter · Обсуждаемые темы",
+    "description": "Изменение места относительно предыдущего среза Trends24. Число публикаций указано, когда оно доступно.",
+    "url": "/social/#xtrends",
+    "keywords": "соцсети api апи xtrends твиттер икс",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Spotify · Мировой чарт",
+    "description": "Треки и прослушивания за последний опубликованный день по данным Kworb.",
+    "url": "/social/#spotifychart",
+    "keywords": "соцсети api апи spotifychart",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Википедия · Популярные статьи",
+    "description": "Самые читаемые статьи за завершённые сутки по данным Wikimedia. Служебные страницы скрыты.",
+    "url": "/social/#wikitop",
+    "keywords": "соцсети api апи wikitop",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Bluesky · Темы дня",
+    "description": "До 20 тем из публичной ленты Bluesky. Дата показывает начало обсуждения.",
+    "url": "/social/#bskytrends",
+    "keywords": "соцсети api апи bskytrends",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Reddit · Обсуждаемые посты",
+    "description": "Последняя подборка TrendingTopics на GitHub. Дата среза может отставать на несколько дней.",
+    "url": "/social/#reddittop",
+    "keywords": "соцсети api апи reddittop реддит",
+    "source": "multitool-social"
+  },
+  {
+    "title": "GitHub · Растущие проекты",
+    "description": "Репозитории GitHub Trending, язык проекта и новые звёзды за выбранный период.",
+    "url": "/social/#gittrends",
+    "keywords": "соцсети api апи gittrends",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Product Hunt · Запуски продуктов",
+    "description": "До 40 новых продуктов и короткое описание каждого из ленты Product Hunt.",
+    "url": "/social/#producthunt",
+    "keywords": "соцсети api апи producthunt",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Apple · Бесплатные приложения",
+    "description": "Первые 50 приложений App Store в выбранной стране. По ID можно сразу открыть отзывы.",
+    "url": "/social/#apprank",
+    "keywords": "соцсети api апи apprank",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Apple · Подкасты",
+    "description": "Популярные шоу Apple Podcasts, авторы и дата обновления чарта.",
+    "url": "/social/#podcasts",
+    "keywords": "соцсети api апи podcasts",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Mastodon · Ссылки",
+    "description": "Статьи, которыми делятся на mastodon.social. Считаем упоминания за семь дней.",
+    "url": "/social/#mastolinks",
+    "keywords": "соцсети api апи mastolinks",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Mastodon · Посты",
+    "description": "Публичные посты в трендах mastodon.social, ответы, лайки и репосты.",
+    "url": "/social/#mastoposts",
+    "keywords": "соцсети api апи mastoposts",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Mastodon · Динамика тега",
+    "description": "Публикации и уникальные аккаунты по дням за неделю на mastodon.social. Данные за сегодня неполные.",
+    "url": "/social/#taghistory",
+    "keywords": "соцсети api апи taghistory",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Mastodon · Публикации по тегу",
+    "description": "До 30 открытых записей с тегом на mastodon.social. Чувствительный контент скрыт.",
+    "url": "/social/#tagfeed",
+    "keywords": "соцсети api апи tagfeed",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Bluesky · Ответы к посту",
+    "description": "До 50 прямых ответов под публичным постом.",
+    "url": "/social/#bskyreplies",
+    "keywords": "соцсети api апи bskyreplies",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Hacker News · Поиск по комментариям",
+    "description": "До 50 свежих совпадений из индекса Algolia по ключевым словам.",
+    "url": "/social/#hnsearch",
+    "keywords": "соцсети api апи hnsearch",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Hacker News · Ветка обсуждения",
+    "description": "До 100 комментариев по ссылке на ветку. Первый уровень и ответы в порядке вложенности.",
+    "url": "/social/#hncomments",
+    "keywords": "соцсети api апи hncomments",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Google Play · Отзывы Android",
+    "description": "До 50 свежих отзывов по приложению с оценками, версиями и отметкой об ответе разработчика.",
+    "url": "/social/#playreviews",
+    "keywords": "соцсети api апи playreviews",
+    "source": "multitool-social"
+  },
+  {
+    "title": "App Store · Отзывы iOS",
+    "description": "До 50 свежих отзывов в выбранной стране. Если RSS пуст, покажем подборку со страницы магазина и отметим её отдельно.",
+    "url": "/social/#applereviews",
+    "keywords": "соцсети api апи applereviews",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Google Ads · Поиск рекламодателя",
+    "description": "До 12 объявлений из центра прозрачности Google. Текст доступен не для всех форматов.",
+    "url": "/social/#adsgoogle",
+    "keywords": "соцсети api апи adsgoogle",
+    "source": "multitool-social"
+  },
+  {
+    "title": "LinkedIn · Поиск по объявлениям",
+    "description": "До 12 совпадений по ключевым словам в библиотеке LinkedIn. Упоминание бренда возможно в тексте объявления.",
+    "url": "/social/#adslinkedin",
+    "keywords": "соцсети api апи adslinkedin",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Анализ текста · Тон и вопросы",
+    "description": "Оценка тона по словам и простым правилам для русского и VADER для английского. Сарказм и контекст могут изменить смысл.",
+    "url": "/social/#sentiment",
+    "keywords": "соцсети api апи sentiment",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Сводка оценок · Оценки и частые слова",
+    "description": "Средняя оценка, доли от одной до пяти звёзд и повторяющиеся слова в отзывах на 1–2 звезды.",
+    "url": "/social/#reviewstats",
+    "keywords": "соцсети api апи reviewstats",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Частота тегов · Частота хештегов",
+    "description": "Сколько раз встречается тег и в какой доле публикаций. Повторы внутри одного поста учитываются отдельно.",
+    "url": "/social/#hashtags",
+    "keywords": "соцсети api апи hashtags",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Сравнение · Рост тем",
+    "description": "Сравните доли публикаций с одинаковыми словами и тегами. Разница в процентных пунктах. Один пост учитывается один раз для каждого слова.",
+    "url": "/social/#growth",
+    "keywords": "соцсети api апи growth аналитика",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Сводка рекламы · Рекламодатели и форматы",
+    "description": "Частота рекламодателей, форматов, призывов и статусов в выборке. Доли считаются от общего числа объявлений.",
+    "url": "/social/#adstats",
+    "keywords": "соцсети api апи adstats",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Google Play · Найти приложение",
+    "description": "Поиск по названию в магазине Google Play. Нажмите «Отзывы» рядом с нужным приложением.",
+    "url": "/social/#playsearch",
+    "keywords": "соцсети api апи playsearch",
+    "source": "multitool-social"
+  },
+  {
+    "title": "App Store · Найти приложение",
+    "description": "Поиск по названию в App Store. Откройте отзывы напрямую из результатов.",
+    "url": "/social/#applesearch",
+    "keywords": "соцсети api апи applesearch",
+    "source": "multitool-social"
+  },
+  {
+    "title": "TikTok · Видео недели",
+    "description": "Десять роликов из недельной подборки ContentScout. Выберите тему, чтобы сравнить просмотры, лайки и комментарии.",
+    "url": "/social/#ttvideos",
+    "keywords": "соцсети api апи ttvideos тикток тик ток ролики видео",
+    "source": "multitool-social"
+  },
+  {
+    "title": "TikTok · Теги в роликах",
+    "description": "Хештеги из описаний десяти роликов по теме. Для каждого тега считаем число видео и сумму их показателей.",
+    "url": "/social/#tttagrank",
+    "keywords": "соцсети api апи tttagrank тикток тик ток ролики видео",
+    "source": "multitool-social"
+  },
+  {
+    "title": "TikTok · Вовлечённость",
+    "description": "Сравните первых 50 авторов HypeAuditor по лайкам и комментариям на 100 просмотров. Отдельно показана доля репостов.",
+    "url": "/social/#ttengagement",
+    "keywords": "соцсети api апи ttengagement тикток тик ток",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Популярное в Instagram",
+    "description": "Публичные ролики и публикации из тематических подборок ContentScout за неделю. Дата относится к обновлению списка.",
+    "url": "/social/#igvideos",
+    "keywords": "соцсети api апи igvideos инстаграм инста ролики видео",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · По темам",
+    "description": "Подборки ContentScout за неделю. Здесь есть игры, технологии, образование и ещё 12 направлений.",
+    "url": "/social/#ytvideos",
+    "keywords": "соцсети api апи ytvideos ютуб ютюб ролики видео",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Сравнение · Видео на трёх площадках",
+    "description": "Сопоставьте TikTok, Instagram и YouTube по одной теме. Место относится к своей площадке, даты подборок могут различаться.",
+    "url": "/social/#videomix",
+    "keywords": "соцсети api апи videomix аналитика ролики видео",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · Shorts",
+    "description": "Самые просматриваемые короткие ролики за последние семь дней по данным ChartsList. Доступны 22 страны и общий список.",
+    "url": "/social/#ytshorts",
+    "keywords": "соцсети api апи ytshorts ютуб ютюб шортс shorts",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · Теги Shorts",
+    "description": "Хештеги популярных Shorts и число роликов с каждым тегом в чарте выбранного региона.",
+    "url": "/social/#ytshorttags",
+    "keywords": "соцсети api апи ytshorttags ютуб ютюб шортс shorts",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · Рост каналов",
+    "description": "Какие каналы набирают просмотры быстрее. Средняя скорость просмотров с момента публикации Shorts в чарте. Ссылка ведёт на ролик канала.",
+    "url": "/social/#ytrising",
+    "keywords": "соцсети api апи ytrising ютуб ютюб шортс shorts",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · Прирост за сутки",
+    "description": "100 видео с наибольшим суточным приростом просмотров среди роликов, которые отслеживает ChartsList.",
+    "url": "/social/#ytdaily",
+    "keywords": "соцсети api апи ytdaily ютуб ютюб",
+    "source": "multitool-social"
+  },
+  {
+    "title": "YouTube · Трейлеры",
+    "description": "Трейлеры и тизеры из последних 15 публикаций Rotten Tomatoes Trailers. Рейтинг по среднему числу просмотров в час с выхода ролика.",
+    "url": "/social/#yttrailers",
+    "keywords": "соцсети api апи yttrailers ютуб ютюб",
+    "source": "multitool-social"
+  },
+  {
+    "title": "X / Twitter · Топ за сутки",
+    "description": "Темы из 24 срезов Trends24. Вверху те, что чаще попадали в топ-50. Нажмите на тему, чтобы увидеть историю.",
+    "url": "/social/#xday",
+    "keywords": "соцсети api апи xday твиттер икс",
+    "source": "multitool-social"
+  },
+  {
+    "title": "X / Twitter · История темы",
+    "description": "Место темы или хештега за сутки. Оставьте поле пустым для текущего лидера. Прочерк означает, что тема не попала в топ-50 или число постов неизвестно.",
+    "url": "/social/#xhistory",
+    "keywords": "соцсети api апи xhistory твиттер икс",
+    "source": "multitool-social"
+  },
+  {
+    "title": "X / Twitter · Теги за сутки",
+    "description": "Лучшие хештеги по баллам GetDayTrends и по времени в трендах. Показатель доступен, если тег попал в соответствующий список.",
+    "url": "/social/#xtags",
+    "keywords": "соцсети api апи xtags твиттер икс",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Google · История за 48 часов",
+    "description": "Архив поисковых трендов США от TrendingTopics. До 150 запросов, их минимальный объём поиска и изменение позиции за четыре часа.",
+    "url": "/social/#googlehistory",
+    "keywords": "соцсети api апи googlehistory гугл",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Google · Новости по запросам",
+    "description": "С чем связан рост интереса к запросу. До трёх материалов из Google Trends по каждой теме. Объём поиска указан для запроса.",
+    "url": "/social/#googlestories",
+    "keywords": "соцсети api апи googlestories гугл",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Сравнение · Топы страны",
+    "description": "Первые десять позиций Google Trends, X и YouTube в одной таблице. Каждая площадка ранжирует темы по своим правилам.",
+    "url": "/social/#crosscharts",
+    "keywords": "соцсети api апи crosscharts аналитика",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Reddit · Архив по дням",
+    "description": "Публикации, которые за день попадали на главную r/all. Архив Top of Reddit с 2020 года. Без даты откроется последний доступный день.",
+    "url": "/social/#redditday",
+    "keywords": "соцсети api апи redditday реддит",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Reddit · Поиск за неделю",
+    "description": "Поиск по заголовкам и названиям сообществ в семи дневных топах r/all. Для одного сообщества введите r/pics. До 200 совпадений.",
+    "url": "/social/#redditsearch",
+    "keywords": "соцсети api апи redditsearch реддит",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Reddit · Сообщества",
+    "description": "Какие сообщества чаще попадали в дневные топы r/all. Для каждого показаны сумма баллов, комментарии и самый популярный пост.",
+    "url": "/social/#redditsubs",
+    "keywords": "соцсети api апи redditsubs реддит",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Авиабилеты · Цены по месяцам",
+    "description": "Динамика цен за год по данным Авиасейлс. Введите коды городов или аэропортов, например MOW и LED. Сравнение с предыдущим месяцем в процентах.",
+    "url": "/social/#flightyear",
+    "keywords": "соцсети api апи flightyear билеты перелет рейсы iata",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Авиабилеты · Примеры перелётов",
+    "description": "Подборка билетов Авиасейлс в одну сторону и с возвращением. Перед покупкой проверьте актуальную цену на сайте перевозчика.",
+    "url": "/social/#flightoffers",
+    "keywords": "соцсети api апи flightoffers билеты перелет рейсы iata",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Авиабилеты · Календарь Ryanair",
+    "description": "Минимальные цены в одну сторону по дням. Введите коды аэропортов Ryanair, например STN и DUB. Багаж и другие услуги могут оплачиваться отдельно.",
+    "url": "/social/#flightdays",
+    "keywords": "соцсети api апи flightdays билеты перелет рейсы iata",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Сравнение · Похожие заголовки",
+    "description": "Ищите повторы и близкие формулировки в одной выборке. RapidFuzz сравнивает слова без учёта их порядка. Похожесть текста не гарантирует совпадения смысла.",
+    "url": "/social/#topicmatch",
+    "keywords": "соцсети api апи topicmatch аналитика",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Частота тегов · Пары хештегов",
+    "description": "Какие теги часто встречаются вместе. Повтор тега в одном посте не влияет на результат. Учитываются первые 24 разных тега в каждой записи.",
+    "url": "/social/#tagpairs",
+    "keywords": "соцсети api апи tagpairs",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Сравнение · Вовлечённость постов",
+    "description": "Сравните записи по числу лайков и комментариев на 100 просмотров. Строки без просмотров в общий расчёт не входят.",
+    "url": "/social/#poststats",
+    "keywords": "соцсети api апи poststats аналитика",
+    "source": "multitool-social"
   }
 ]

@@ -1,4 +1,4 @@
-import {$,el,button,link,clipboard} from './model.js?v=29f';
+import {$,el,button,link,clipboard,tones} from './model.js?v=29g';
 
 const base=location.origin+'/api/v1/social/';
 export function build(tool,meta,fields={}){
@@ -93,20 +93,56 @@ export function docs(catalog,go){
   if(api.open)render();
 }
 
-export function reference(){
+// В каталоге множество однотипных предложений. Показываем доступные задачи по каждой группе.
+const equivalents={
+  'TikTok':'ttvideos tttagrank tttags ttengagement ttcreators ttsongs ttsounds',
+  'X / Twitter':'xtrends xday xhistory xtags',
+  'YouTube':'ytshorts ytshorttags ytrising ytvideos yttrailers ytdaily ytregional ytchart ytcountries',
+  'Google':'googletrends googlestories googlehistory googlenews',
+  'Reddit':'redditday redditsearch redditsubs reddittop',
+  'Несколько площадок':'crosscharts videomix topicmatch poststats growth tagpairs',
+  'Авиабилеты':'flightyear flightoffers flightdays'
+};
+function alternatives(group,catalog,go){
+  const host=$('#localTools');
+  host.replaceChildren();
+  const keys=equivalents[group]?.split(' ')||[];
+  if(!keys.length){
+    el('p',host,'Общий рейтинг Truth Social с нашего сервера недоступен. Ссылки ниже ведут на внешние сервисы.');
+    return;
+  }
+  el('h3',host,'В Мультитуле');
+  const board=el('div',host,'','equivalents');
+  for(const key of keys){
+    const meta=catalog[key];
+    const action=button(board,'',()=>{
+      $('#reference').open=false;
+      go(key,key==='tagpairs'?'tags':'charts',true);
+      $('.work').scrollIntoView({block:'start'});
+      $('#submit').focus({preventScroll:true});
+    });
+    action.style.setProperty('--tone',tones[meta.platform]||'#bcef85');
+    el('b',action,meta.title);
+    el('small',action,key);
+  }
+}
+
+export function reference(catalog,go){
   const fold=$('#reference');
   let ready=false;
   fold.addEventListener('toggle',async()=>{
     if(!fold.open||ready)return;
     const host=$('#actors');
     try{
-      const data=await fetch('./references.json?v=29f');
+      const data=await fetch('./references.json?v=29g');
       if(!data.ok)throw Error();
       const names=await data.json();
       ready=true;
       const draw=group=>{
         for(const node of $('#breakdown').children)node.setAttribute('aria-pressed',String(node.dataset.group===group));
         host.replaceChildren();
+        alternatives(group,catalog,go);
+        $('#outside').textContent='На Apify · '+group+' ('+names[group].length+')';
         for(const slug of names[group]){
           const [owner,app]=slug.split('/');
           const a=link(host,'','https://apify.com/'+slug);
@@ -118,6 +154,7 @@ export function reference(){
       for(const [group,slugs] of Object.entries(names)){
         const chip=button($('#breakdown'),group+' · '+slugs.length,()=>draw(group));
         chip.dataset.group=group;
+        chip.style.setProperty('--tone',tones[group]||'#bcef85');
       }
       draw(Object.keys(names)[0]);
     }catch{host.textContent='Не удалось получить список. Откройте каталог на GitHub.'}

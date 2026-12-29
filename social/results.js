@@ -1,6 +1,16 @@
-import {$,el,button,link,clipboard} from './model.js?v=29f';
+import {$,el,button,link,clipboard} from './model.js?v=29g';
+
+import {drawTimeline} from './timeline.js?v=29g';
 
 const labels={
+  platform:'Площадка',snapshot:'Дата рейтинга',engagement:'Вовлечённость, %',shareRate:'Репосты, %',
+  duration:'Длина',viewsPerHour:'Просм./ч',dailyViews:'За сутки',sourceRank:'В исходном топе',topic:'Запрос',
+  trendScore:'Индекс',appearances:'Срезов в топе',peak:'Лучшее место',latestRank:'Сейчас',maxPosts:'Пик постов',
+  firstSeen:'Первый срез',lastSeen:'Последний срез',position:'Место',fourHoursAgo:'4 ч назад',queriesMin:'Запросов от',
+  month:'Месяц',returnDate:'Обратно',price:'Цена',currency:'Валюта',changePct:'За месяц, %',route:'Маршрут',
+  partner:'Второй тег',overlap:'Совпадение, %',other:'Сходный заголовок',similarity:'Сходство, %',rowIds:'Строки',
+  rowNumber:'Строка',compared:'Проверено',grouped:'В группах',groups:'Групп',tags:'Разных тегов',pairs:'Разных пар',
+  clipped:'Свыше 24 тегов',weightedER:'Общая доля, %',measured:'С просмотрами',totalViews:'Всего просмотров',
   id:'ID',images:'Изображения',views_count:'Просмотры',activity:'Реакции',comments:'Комментарии',
   followers:'Подписчики',videos:'Видео',text:'Текст',author:'Автор',views:'Просмотры',date:'Дата',
   url:'Источник',likes:'Лайки',replies:'Ответы',reposts:'Репосты',votes:'Оценки',seconds:'Секунды',
@@ -19,7 +29,12 @@ const labels={
   tagged:'С тегами',unique:'Уникальных',previousTotal:'Ранее',rising:'Растут',falling:'Снижаются',
   added:'Новые',advertisers:'Рекламодатели',formats:'Форматы',calls:'Призывы'
 };
-const names={googletrends:'Запрос',tttags:'Хештег',ttsongs:'Песня',ttsounds:'Звук',xtrends:'Тема',
+const names={
+  ttvideos:'Ролик',igvideos:'Публикация',ytvideos:'Видео',videomix:'Видео',ytshorts:'Shorts',ytrising:'Канал',yttrailers:'Трейлер',
+  tttagrank:'Хештег',ytshorttags:'Хештег',ytdaily:'Видео',xtags:'Хештег',xday:'Тема',xhistory:'Тема',
+  googlehistory:'Запрос',googlestories:'Заголовок',crosscharts:'Тема или видео',redditday:'Заголовок',redditsearch:'Заголовок',
+  redditsubs:'Лидер сообщества',flightyear:'Маршрут',flightdays:'Рейс',flightoffers:'Билет',topicmatch:'Заголовок',
+  tagpairs:'Первый тег',poststats:'Публикация',googletrends:'Запрос',tttags:'Хештег',ttsongs:'Песня',ttsounds:'Звук',xtrends:'Тема',
   ytregional:'Видео',ytchart:'Видео',ytcountries:'Видео',spotifychart:'Трек',wikitop:'Статья',bskytrends:'Тема',
   playsearch:'Приложение',applesearch:'Приложение',applereviews:'Отзыв',playreviews:'Отзыв',apprank:'Приложение',podcasts:'Подкаст',googlenews:'Заголовок',
   taghistory:'Тег',hashtags:'Тег',growth:'Слово или тег',adstats:'Значение'};
@@ -30,8 +45,9 @@ const enumText={featured:'На странице',recent:'Новые',warming:'Н
 const fmt=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
 const dateFmt=new Intl.DateTimeFormat('ru-RU',{dateStyle:'short',timeStyle:'short'});
 const collator=new Intl.Collator('ru',{numeric:true});
-const indicatorKeys=['rank','rating','posts','views_count','likes','views','followers','stars','streams','share','delta','count','score','occurrences','daily'];
+const indicatorKeys=['position','price','comments','appearances','peak','dailyViews','viewsPerHour','engagement','changePct','overlap','similarity','shareRate','rank','rating','posts','views_count','likes','views','followers','stars','streams','share','delta','count','score','occurrences','daily'];
 const columns={
+  views:['views','просмотры','views_count','просмотров'],likes:['likes','лайки','лайков'],comments:['comments','комментарии','комментариев'],
   text:['text','caption','текст','описание','комментарий','отзыв','заголовок','message','description','content','comment','review','title','body'],
   rating:['rating','оценка','балл','звезды','звёзды','stars','score','рейтинг'],
   advertiser:['advertiser','рекламодатель','company','brand','бренд'],
@@ -76,7 +92,12 @@ function summary(data,tool){
     for(const entry of data[key].slice(0,7))el('span',line,entry.text+' × '+entry.count);
   }
   if(tool==='applereviews'&&data.items[0]?.selection==='featured')el('small',topics,'Лента новых отзывов пуста. Показаны отзывы со страницы App Store, в том числе за прошлые годы.');
-  if(tool==='ttcreators')el('small',topics,'¹ В среднем на ролик.');
+  if(tool==='tagpairs'&&data.summary.pairs>500)el('small',topics,'Показаны 500 самых частых пар.');
+  if(['ttvideos','tttagrank','ttengagement','igvideos','ytvideos','videomix','ytshorts','ytrising'].includes(tool))
+    el('small',topics,'Показатели в источнике могут быть округлены. Если значения нет, в таблице стоит прочерк.');
+  if(tool==='poststats'&&data.summary.measured<data.summary.total)
+    el('small',topics,'Посты без просмотров показаны в конце и исключены из общей доли.');
+  if(tool==='ttcreators'||tool==='ttengagement')el('small',topics,'¹ В среднем на ролик.');
   if((tool==='hashtags'||tool==='growth')&&data.summary.unique>data.items.length)
     el('small',topics,tool==='hashtags'?'Показаны 500 самых частых тегов.':'Показаны первые и последние 250 позиций по изменению доли.');
   if(tool==='adstats')el('small',topics,'Поля без данных пропущены. Сумма долей по группе может быть меньше 100%.');
@@ -93,7 +114,7 @@ function player(data){
   });
   const copy=button(host,'Копировать HTML',()=>clipboard(copy,data.items[0].text));
 }
-function cell(td,tool,key,row,review,country){
+function cell(td,tool,key,row,review,country,drill){
   const value=row[key];
   if(value==null||value===''){
     el('span',td,'—','muted');
@@ -113,7 +134,14 @@ function cell(td,tool,key,row,review,country){
     const b=button(td,'Отзывы ↗',()=>review(value,country));
     b.className='quiet';el('small',td,value);return;
   }
-  if(key==='text'||key==='news'||key==='highlights'||key==='story'){
+  if(key==='text'&&['xtrends','xday'].includes(tool)){
+    const b=button(td,value,()=>drill(value,country));
+    b.className='quiet inspect-topic';
+    b.title='Открыть историю позиций';
+    b.setAttribute('aria-label','История позиций для '+value);
+    return;
+  }
+  if(key==='text'||key==='other'||key==='rowIds'||key==='news'||key==='highlights'||key==='story'){
     td.className=String(value).length>70?'long':'medium';
     if(String(value).length>280){
       const block=el('details',td);
@@ -124,7 +152,9 @@ function cell(td,tool,key,row,review,country){
   }
   if(indicatorKeys.includes(key))td.className='number';
   let display=typeof value==='number'?fmt.format(value):typeof value==='boolean'?(value?'Да':'Нет'):value;
-  if(key==='date')display=niceDate(value);
+  if(['date','returnDate','snapshot','lastSeen','firstSeen','started'].includes(key))display=niceDate(value);
+  if(key==='month')display=value.split('-').reverse().join('.');
+  if(key==='changePct'&&value>0)display='+'+display;
   if(['tone','group','stage','move','status','format','model','selection'].includes(key)&&Object.hasOwn(enumText,value))display=enumText[value];
   if(key==='tone')td.dataset.kind=value;
   if(['delta','movement','streamChange'].includes(key)&&Number.isFinite(value)&&value!==0){
@@ -141,6 +171,11 @@ function cell(td,tool,key,row,review,country){
 
 // На телефоне показываем основное значение, остальные поля доступны без горизонтальной прокрутки.
 const primaryValues={
+  ttvideos:'views',igvideos:'views',ytvideos:'views',videomix:'views',tttagrank:'videos',ttengagement:'engagement',
+  ytshorts:'views',ytshorttags:'videos',ytrising:'viewsPerHour',ytdaily:'dailyViews',yttrailers:'viewsPerHour',
+  xday:'appearances',xhistory:'position',xtags:'hours',googlehistory:'queriesMin',googlestories:'traffic',
+  crosscharts:'platform',redditday:'score',redditsearch:'score',redditsubs:'posts',flightyear:'price',flightoffers:'price',
+  flightdays:'price',topicmatch:'count',tagpairs:'count',poststats:'engagement',
   googletrends:'traffic',tttags:'growth',ttsongs:'daily',ttsounds:'daily',ttcreators:'followers',
   xtrends:'posts',ytchart:'views',ytcountries:'countries',ytregional:'move',spotifychart:'streams',
   bskytrends:'posts',wikitop:'views',gittrends:'stars',taghistory:'posts',trends:'posts',telegram:'views_count',
@@ -148,9 +183,10 @@ const primaryValues={
   playreviews:'rating',applereviews:'rating',sentiment:'tone',hashtags:'count',growth:'delta',
   reviewstats:'share',adstats:'count',adsgoogle:'format',adslinkedin:'format'
 };
-function compactRow(parent,row,tool,keys,review,country,position){
-  const primary=tool==='reviewstats'?'rating':tool==='taghistory'?'date':
-    ['ttcreators','ttprofile'].includes(tool)?'author':
+function compactRow(parent,row,tool,keys,review,country,position,drill){
+  const primary=tool==='reviewstats'?'rating':['taghistory','xhistory','flightdays'].includes(tool)?'date':
+    tool==='flightyear'?'month':tool==='redditsubs'?'community':
+    ['ttcreators','ttprofile','ttengagement'].includes(tool)?'author':
     ['adsgoogle','adslinkedin'].includes(tool)?'advertiser':
     ['producthunt','gittrends'].includes(tool)?'project':
     row.text?'text':keys[0];
@@ -162,6 +198,9 @@ function compactRow(parent,row,tool,keys,review,country,position){
   const content=el('span',title);
   let name=row[primary]||row.text||'Запись '+position;
   if(primary==='date')name=niceDate(name);
+  if(tool==='tagpairs')name=row.text+' · '+row.partner;
+  if(primary==='month')name=name.split('-').reverse().join('.');
+  if(tool==='videomix')name=row.platform+' · '+name;
   if(primary==='rating')name='Оценка '+name;
   if(tool==='adstats')name=(enumText[row.group]||row.group)+' · '+name;
   el('b',content,name);
@@ -170,11 +209,13 @@ function compactRow(parent,row,tool,keys,review,country,position){
     const metric=el('span',head,'','compact-value');
     const display=el('b',metric);
     cell(display,tool,value,row,review,country);
-    el('small',metric,labels[value]||value);
+    el('small',metric,value==='price'?row.currency:labels[value]||value);
   }
   const card=el('div',group,'','compact-info');
+  if(['xtrends','xday'].includes(tool))
+    button(card,'История позиций',()=>drill(row.text,country)).className='full';
   for(const key of keys){
-    if(['rank',primary,value,'date'].includes(key)||row[key]==null||row[key]===''||
+    if((key==='partner'&&tool==='tagpairs')||['rank',primary,value,'date'].includes(key)||row[key]==null||row[key]===''||
        (Array.isArray(row[key])&&!row[key].length))continue;
     const field=el('div',card);
     if(['text','news','story','highlights','url'].includes(key))field.className='full';
@@ -190,18 +231,22 @@ function compactRow(parent,row,tool,keys,review,country,position){
 }
 
 // Храним только активную выборку и состояние сортировки в памяти вкладки.
-export function show(data,{convert,history,review},restore){
+export function show(data,{convert,history,review,drill},restore){
   const tool=data.tool,rows=data.items;
   const host=$('#results'),origin=$('#origin'),table=$('table'),search=$('#search');
   const csv=tool==='file';
   const state=restore||{query:'',sort:null,direction:1,limit:30};
   let filtered=[];
   const fields=Object.keys(rows[0]||{});
-  const keys=tool==='telegram'?['id','text','date','views_count','images','url']:fields;
+  const keys=tool==='telegram'?['id','text','date','views_count','images','url']:csv?fields:
+    fields.filter(k=>rows.some(row=>row[k]!=null&&row[k]!=='')&&
+      (k!=='platform'||['videomix','crosscharts'].includes(tool))&&
+      (k!=='snapshot'||!rows.every(r=>r.snapshot===rows[0].snapshot)));
+  const inspect=(title,country)=>drill(title,country,state);
   const mapping=state.mapping||{};
   if(!state.mapping){
     for(const [key,aliases] of Object.entries(columns)){
-      mapping[key]=fields.find(s=>aliases.includes(s.trim().toLowerCase()))||'';
+      mapping[key]=csv?(fields.find(s=>aliases.includes(s.trim().toLowerCase()))||''):(fields.includes(key)?key:'');
     }
     state.mapping=mapping;
   }
@@ -215,6 +260,8 @@ export function show(data,{convert,history,review},restore){
   syncView();
   search.value=state.query;
   origin.replaceChildren();
+  for(const [name,url] of Object.entries(data.sources||{}))link(origin,name+' ↗',url);
+  if(!csv&&rows[0]?.snapshot&&!keys.includes('snapshot'))el('small',origin,'Срез '+niceDate(rows[0].snapshot));
   if(data.fileName)el('small',origin,data.fileName);
   if(data.source)link(origin,'Источник ↗',data.source);
   if(data.fetchedAt)el('small',origin,'Получено '+niceDate(data.fetchedAt));
@@ -225,22 +272,35 @@ export function show(data,{convert,history,review},restore){
   $('#mapping').replaceChildren();
   if(csv)for(const key of Object.keys(columns))addMap($('#mapping'),key,fields,mapping,render);
   summary(data,tool);
+  drawTimeline(data);
   player(data);
   const filters=$('.filters');
   function actions(){
     const node=$('#actions');node.replaceChildren();
     if(data.summary||!filtered.length)return;
-    const pass=key=>{
-      const items=filtered.map(row=>Object.fromEntries(Object.entries(mapping).filter(([,col])=>col).map(([field,col])=>[field,row[col]])));
-      convert(key,items,data,state);
+    const validMetrics=row=>['views','likes','comments'].every(k=>{
+      const value=String(row[mapping[k]]??'').trim();
+      return /^\d+$/.test(value)&&Number(value)<=1e12;
+    });
+    const pass=(key,batch=filtered)=>{
+      const items=batch.map(row=>Object.fromEntries(Object.entries(mapping).filter(([,col])=>col).map(([field,col])=>[field,row[col]])));
+      convert(key,items,data,state,filtered.length-batch.length);
     };
-    if(mapping.text&&tool!=='tiktok'){
+    if(mapping.views&&mapping.likes&&mapping.comments){
+      const metrics=filtered.filter(validMetrics);
+      if(metrics.length)button(node,'Вовлечённость'+(metrics.length===filtered.length?'':' · '+metrics.length),()=>pass('poststats',metrics));
+    }
+    if(mapping.text&&!['tiktok','flightyear','flightoffers','flightdays','xhistory'].includes(tool)){
       button(node,'Тон и вопросы',()=>pass('sentiment'));
-      button(node,'Хештеги',()=>pass('hashtags'));
+      if(filtered.some(row=>/#[\p{L}\d_]+/u.test(row[mapping.text]))||csv){
+        button(node,'Хештеги',()=>pass('hashtags'));
+        button(node,'Пары тегов',()=>pass('tagpairs'));
+      }
+      if(filtered.length>1)button(node,'Похожие',()=>pass('topicmatch'));
       button(node,'Сравнить',()=>pass('growth'));
     }
-    if(mapping.rating)button(node,'Сводка оценок',()=>pass('reviewstats'));
-    if(mapping.advertiser||mapping.format||mapping.cta||mapping.status)button(node,'Сводка рекламы',()=>pass('adstats'));
+    if(mapping.rating&&(csv||['applereviews','playreviews'].includes(tool)))button(node,'Сводка оценок',()=>pass('reviewstats'));
+    if((csv||['adslinkedin','adsgoogle'].includes(tool))&&(mapping.advertiser||mapping.format||mapping.cta||mapping.status))button(node,'Сводка рекламы',()=>pass('adstats'));
   }
   function render(){
     const q=state.query.trim().toLowerCase();
@@ -291,14 +351,18 @@ export function show(data,{convert,history,review},restore){
     if(!filtered.length){
       const msg=el('td',el('tr',body),rows.length?'Совпадений нет. Измените запрос в фильтре.':
         tool==='hashtags'?'В тексте не нашлось хештегов. Добавьте тег со знаком #.':
+        tool==='topicmatch'?'Нет близких заголовков. Сравните другие тексты или добавьте больше строк.':
+        tool==='tagpairs'?'В одной публикации нужно хотя бы два разных хештега.':
+        tool==='xhistory'?'Тема не попала в последние срезы. Проверьте страну и точное написание.':
+        tool.startsWith('flight')?'Нет цен по этому маршруту. Проверьте коды IATA или выберите другой период.':
         tool==='growth'?'Нет слов от трёх букв или хештегов для сравнения.':'Источник не вернул записей для этой выборки.');
       msg.colSpan=Math.max(keys.length,1);
     }
     function append(from){
       for(const row of filtered.slice(from,state.limit)){
-        if(hasList)compactRow(compact,row,tool,keys,review,data.country||data.q,compact.children.length+1);
+        if(hasList)compactRow(compact,row,tool,keys,review,data.country||data.q,compact.children.length+1,inspect);
         const tr=el('tr',body);
-        for(const key of keys)cell(el('td',tr),tool,key,row,review,data.country||data.q);
+        for(const key of keys)cell(el('td',tr),tool,key,row,review,data.country||data.q,inspect);
       }
       $('#more').hidden=filtered.length<=state.limit;
       $('#more').textContent='Показать ещё '+Math.min(50,filtered.length-state.limit);

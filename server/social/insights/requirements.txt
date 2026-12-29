@@ -5,6 +5,7 @@ feedparser==6.0.14
 feedparser-sgmllib==2.2.0
 google-play-scraper==1.2.7
 idna==3.22
+rapidfuzz==4.0.1
 regex==2026.12.31
 requests==2.34.2
 snowballstemmer==3.0.1

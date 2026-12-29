@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Мультитул · Соцсети",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous. Подробные примеры в catalog.json."
   },
   "servers": [
@@ -73,7 +73,30 @@
                 "adsgoogle",
                 "adslinkedin",
                 "playsearch",
-                "applesearch"
+                "applesearch",
+                "ttvideos",
+                "tttagrank",
+                "ttengagement",
+                "igvideos",
+                "ytvideos",
+                "videomix",
+                "ytshorts",
+                "ytshorttags",
+                "ytrising",
+                "ytdaily",
+                "yttrailers",
+                "xday",
+                "xhistory",
+                "xtags",
+                "googlehistory",
+                "googlestories",
+                "crosscharts",
+                "redditday",
+                "redditsearch",
+                "redditsubs",
+                "flightyear",
+                "flightoffers",
+                "flightdays"
               ]
             }
           },
@@ -273,6 +296,98 @@
               "applesearch": {
                 "summary": "applesearch",
                 "value": "Telegram"
+              },
+              "ttvideos": {
+                "summary": "ttvideos",
+                "value": "all"
+              },
+              "tttagrank": {
+                "summary": "tttagrank",
+                "value": "all"
+              },
+              "ttengagement": {
+                "summary": "ttengagement",
+                "value": "RU"
+              },
+              "igvideos": {
+                "summary": "igvideos",
+                "value": "art"
+              },
+              "ytvideos": {
+                "summary": "ytvideos",
+                "value": "all"
+              },
+              "videomix": {
+                "summary": "videomix",
+                "value": "beauty"
+              },
+              "ytshorts": {
+                "summary": "ytshorts",
+                "value": "ALL"
+              },
+              "ytshorttags": {
+                "summary": "ytshorttags",
+                "value": "ALL"
+              },
+              "ytrising": {
+                "summary": "ytrising",
+                "value": "ALL"
+              },
+              "ytdaily": {
+                "summary": "ytdaily",
+                "value": "all"
+              },
+              "yttrailers": {
+                "summary": "yttrailers",
+                "value": "all"
+              },
+              "xday": {
+                "summary": "xday",
+                "value": "ALL"
+              },
+              "xhistory": {
+                "summary": "xhistory",
+                "value": "top"
+              },
+              "xtags": {
+                "summary": "xtags",
+                "value": "ALL"
+              },
+              "googlehistory": {
+                "summary": "googlehistory",
+                "value": "fresh"
+              },
+              "googlestories": {
+                "summary": "googlestories",
+                "value": "RU"
+              },
+              "crosscharts": {
+                "summary": "crosscharts",
+                "value": "RU"
+              },
+              "redditday": {
+                "summary": "redditday",
+                "value": "latest"
+              },
+              "redditsearch": {
+                "summary": "redditsearch",
+                "value": "r/pics"
+              },
+              "redditsubs": {
+                "summary": "redditsubs",
+                "value": "week"
+              },
+              "flightyear": {
+                "summary": "flightyear",
+                "value": "MOW-LED"
+              },
+              "flightoffers": {
+                "summary": "flightoffers",
+                "value": "MOW-LED"
+              },
+              "flightdays": {
+                "summary": "flightdays",
+                "value": "STN-DUB-next"
               }
             }
           },
@@ -280,16 +395,24 @@
             "in": "query",
             "name": "country",
             "required": false,
-            "description": "Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US).",
+            "description": "Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US), xhistory (по умолчанию ALL, список в catalog.json).",
             "schema": {
               "type": "string",
               "enum": [
-                "RU",
-                "US",
+                "ALL",
+                "BR",
+                "CA",
                 "DE",
-                "GB",
+                "ES",
                 "FR",
-                "KZ"
+                "GB",
+                "IN",
+                "JP",
+                "KZ",
+                "PL",
+                "RU",
+                "TR",
+                "US"
               ]
             }
           },
@@ -454,6 +577,75 @@
                       "$ref": "#/components/schemas/Result_applesearch"
                     },
                     {
+                      "$ref": "#/components/schemas/Result_ttvideos"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_tttagrank"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ttengagement"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_igvideos"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ytvideos"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_videomix"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ytshorts"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ytshorttags"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ytrising"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ytdaily"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_yttrailers"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_xday"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_xhistory"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_xtags"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_googlehistory"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_googlestories"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_crosscharts"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_redditday"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_redditsearch"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_redditsubs"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_flightyear"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_flightoffers"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_flightdays"
+                    },
+                    {
                       "$ref": "#/components/schemas/Directory"
                     }
                   ]
@@ -560,7 +752,7 @@
             }
           }
         },
-        "description": "**telegram** · Telegram · Посты канала\n\n**channel** · YouTube · Видео канала\n\n**comments** · YouTube · Комментарии к видео\n\n**subtitles** · YouTube · Субтитры\n\n**ttprofile** · TikTok · Профиль\n\n**ttfeed** · TikTok · Рекомендации\n\n**tiktok** · TikTok · Код плеера\n\n**instagram** · Instagram · Публикации и Reels\n\n**reddit** · Reddit · Карточка поста\n\n**redditlinks** · Reddit · Упоминания на Hacker News\n\n**bluesky** · Bluesky · Публикации автора\n\n**trends** · Mastodon · Популярные теги\n\n**pinterest** · Pinterest · Пины профиля\n\n**vimeo** · Vimeo · Карточка видео\n\n**dailymotion** · Dailymotion · Карточка видео\n\n**hn** · Hacker News · Популярные публикации\n\n**googletrends** · Google · Поисковые тренды. q = RU, US, GB, DE, FR, KZ\n\n**googlenews** · Google · Новости. q = RU, US, GB, DE, FR\n\n**tttags** · TikTok · Хештеги недели\n\n**ttsongs** · TikTok · Песни\n\n**ttsounds** · TikTok · Звуки\n\n**ttcreators** · TikTok · Авторы. q = RU, US, ALL\n\n**ytregional** · YouTube · Видео по странам. q = RU, US, GB, DE, FR\n\n**ytchart** · YouTube · Клипы за сутки\n\n**ytcountries** · YouTube · В трендах разных стран\n\n**xtrends** · X / Twitter · Обсуждаемые темы. q = ALL, RU, US\n\n**spotifychart** · Spotify · Мировой чарт\n\n**wikitop** · Википедия · Популярные статьи. q = ru, en, de, fr, es\n\n**bskytrends** · Bluesky · Темы дня\n\n**reddittop** · Reddit · Обсуждаемые посты\n\n**gittrends** · GitHub · Растущие проекты. q = daily, weekly, monthly\n\n**producthunt** · Product Hunt · Запуски продуктов\n\n**apprank** · Apple · Бесплатные приложения. q = RU, US, GB, DE, FR, KZ\n\n**podcasts** · Apple · Подкасты. q = RU, US, GB, DE, FR, KZ\n\n**mastolinks** · Mastodon · Ссылки\n\n**mastoposts** · Mastodon · Посты\n\n**taghistory** · Mastodon · Динамика тега\n\n**tagfeed** · Mastodon · Публикации по тегу\n\n**bskyreplies** · Bluesky · Ответы к посту\n\n**hnsearch** · Hacker News · Поиск по комментариям\n\n**hncomments** · Hacker News · Ветка обсуждения\n\n**playreviews** · Google Play · Отзывы Android\n\n**applereviews** · App Store · Отзывы iOS\n\n**adsgoogle** · Google Ads · Поиск рекламодателя\n\n**adslinkedin** · LinkedIn · Поиск по объявлениям\n\n**playsearch** · Google Play · Найти приложение\n\n**applesearch** · App Store · Найти приложение"
+        "description": "**telegram** · Telegram · Посты канала\n\n**channel** · YouTube · Видео канала\n\n**comments** · YouTube · Комментарии к видео\n\n**subtitles** · YouTube · Субтитры\n\n**ttprofile** · TikTok · Профиль\n\n**ttfeed** · TikTok · Рекомендации\n\n**tiktok** · TikTok · Код плеера\n\n**instagram** · Instagram · Публикации и Reels\n\n**reddit** · Reddit · Карточка поста\n\n**redditlinks** · Reddit · Упоминания на Hacker News\n\n**bluesky** · Bluesky · Публикации автора\n\n**trends** · Mastodon · Популярные теги\n\n**pinterest** · Pinterest · Пины профиля\n\n**vimeo** · Vimeo · Карточка видео\n\n**dailymotion** · Dailymotion · Карточка видео\n\n**hn** · Hacker News · Популярные публикации\n\n**googletrends** · Google · Поисковые тренды. q = RU, US, GB, KZ, DE, FR, UA, BY, UZ, GE, AM, AZ, KG, IN, JP, KR, BR, CA, AU, IT, ES, TR, PL, NL, CH, SE, PT, ID, MX, AE, AR, AT, BE, CZ, DK, GR, HU, IE, IL, NO, NZ, PH, RO, SG, TH, ZA, FI, CO, EG, SA, VN, TW, MY, PK, NG\n\n**googlenews** · Google · Новости. q = RU, US, GB, DE, FR\n\n**tttags** · TikTok · Хештеги недели\n\n**ttsongs** · TikTok · Песни\n\n**ttsounds** · TikTok · Звуки\n\n**ttcreators** · TikTok · Авторы. q = RU, US, ALL\n\n**ytregional** · YouTube · Видео по странам. q = RU, US, GB, DE, FR\n\n**ytchart** · YouTube · Клипы за сутки\n\n**ytcountries** · YouTube · В трендах разных стран\n\n**xtrends** · X / Twitter · Обсуждаемые темы. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA\n\n**spotifychart** · Spotify · Мировой чарт\n\n**wikitop** · Википедия · Популярные статьи. q = ru, en, de, fr, es\n\n**bskytrends** · Bluesky · Темы дня\n\n**reddittop** · Reddit · Обсуждаемые посты\n\n**gittrends** · GitHub · Растущие проекты. q = daily, weekly, monthly\n\n**producthunt** · Product Hunt · Запуски продуктов\n\n**apprank** · Apple · Бесплатные приложения. q = RU, US, GB, DE, FR, KZ\n\n**podcasts** · Apple · Подкасты. q = RU, US, GB, DE, FR, KZ\n\n**mastolinks** · Mastodon · Ссылки\n\n**mastoposts** · Mastodon · Посты\n\n**taghistory** · Mastodon · Динамика тега\n\n**tagfeed** · Mastodon · Публикации по тегу\n\n**bskyreplies** · Bluesky · Ответы к посту\n\n**hnsearch** · Hacker News · Поиск по комментариям\n\n**hncomments** · Hacker News · Ветка обсуждения\n\n**playreviews** · Google Play · Отзывы Android\n\n**applereviews** · App Store · Отзывы iOS\n\n**adsgoogle** · Google Ads · Поиск рекламодателя\n\n**adslinkedin** · LinkedIn · Поиск по объявлениям\n\n**playsearch** · Google Play · Найти приложение\n\n**applesearch** · App Store · Найти приложение\n\n**ttvideos** · TikTok · Видео недели. q = all, beauty, comedy, education, fashion, finance, fitness, food, gaming, home-decor, music, parenting, pets, small-business, tech-ai, travel\n\n**tttagrank** · TikTok · Теги в роликах. q = all, beauty, comedy, education, fashion, finance, fitness, food, gaming, home-decor, music, parenting, pets, small-business, tech-ai, travel\n\n**ttengagement** · TikTok · Вовлечённость. q = RU, US, ALL\n\n**igvideos** · Instagram · Популярное в Instagram. q = art, beauty, fashion, fitness, food, home-decor, music, parenting, pets, photography, real-estate, small-business, travel, weddings, wellness\n\n**ytvideos** · YouTube · По темам. q = all, beauty, business, cars, diy, education, finance, fitness, food, gaming, health, music, parenting, photography, tech-ai, travel\n\n**videomix** · Сравнение · Видео на трёх площадках. q = beauty, fitness, food, music, parenting, travel\n\n**ytshorts** · YouTube · Shorts. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytshorttags** · YouTube · Теги Shorts. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytrising** · YouTube · Рост каналов. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytdaily** · YouTube · Прирост за сутки\n\n**yttrailers** · YouTube · Трейлеры\n\n**xday** · X / Twitter · Топ за сутки. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA\n\n**xhistory** · X / Twitter · История темы\n\n**xtags** · X / Twitter · Теги за сутки. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA\n\n**googlehistory** · Google · История за 48 часов. q = fresh, volume, rising\n\n**googlestories** · Google · Новости по запросам. q = RU, US, GB, KZ, DE, FR, UA, BY, UZ, GE, AM, AZ, KG, IN, JP, KR, BR, CA, AU, IT, ES, TR, PL, NL, CH, SE, PT, ID, MX, AE, AR, AT, BE, CZ, DK, GR, HU, IE, IL, NO, NZ, PH, RO, SG, TH, ZA, FI, CO, EG, SA, VN, TW, MY, PK, NG\n\n**crosscharts** · Сравнение · Топы страны. q = RU, US, GB, DE, FR\n\n**redditday** · Reddit · Архив по дням\n\n**redditsearch** · Reddit · Поиск за неделю\n\n**redditsubs** · Reddit · Сообщества. q = week, day\n\n**flightyear** · Авиабилеты · Цены по месяцам\n\n**flightoffers** · Авиабилеты · Примеры перелётов\n\n**flightdays** · Авиабилеты · Календарь Ryanair"
       },
       "post": {
         "summary": "Анализ записей",
@@ -578,7 +770,10 @@
                 "reviewstats",
                 "hashtags",
                 "growth",
-                "adstats"
+                "adstats",
+                "topicmatch",
+                "tagpairs",
+                "poststats"
               ]
             }
           }
@@ -604,6 +799,15 @@
                     },
                     {
                       "$ref": "#/components/schemas/Result_adstats"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_topicmatch"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_tagpairs"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_poststats"
                     }
                   ]
                 }
@@ -709,7 +913,7 @@
             }
           }
         },
-        "description": "**sentiment** · Анализ текста · Тон и вопросы\n\n**reviewstats** · Сводка оценок · Оценки и частые слова\n\n**hashtags** · Частота тегов · Частота хештегов\n\n**growth** · Сравнение · Рост тем\n\n**adstats** · Сводка рекламы · Рекламодатели и форматы",
+        "description": "**sentiment** · Анализ текста · Тон и вопросы\n\n**reviewstats** · Сводка оценок · Оценки и частые слова\n\n**hashtags** · Частота тегов · Частота хештегов\n\n**growth** · Сравнение · Рост тем\n\n**adstats** · Сводка рекламы · Рекламодатели и форматы\n\n**topicmatch** · Сравнение · Похожие заголовки\n\n**tagpairs** · Частота тегов · Пары хештегов\n\n**poststats** · Сравнение · Вовлечённость постов",
         "requestBody": {
           "required": true,
           "content": {
@@ -935,6 +1139,117 @@
                     "required": [
                       "items"
                     ]
+                  },
+                  {
+                    "title": "topicmatch",
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                }
+                              },
+                              "required": [
+                                "text"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 500
+                      }
+                    },
+                    "required": [
+                      "items"
+                    ]
+                  },
+                  {
+                    "title": "tagpairs",
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 4000
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                }
+                              },
+                              "required": [
+                                "text"
+                              ]
+                            }
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 500
+                      }
+                    },
+                    "required": [
+                      "items"
+                    ]
+                  },
+                  {
+                    "title": "poststats",
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "views": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000000000
+                            },
+                            "likes": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000000000
+                            },
+                            "comments": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 1000000000000
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 4000
+                            }
+                          },
+                          "required": [
+                            "views",
+                            "likes",
+                            "comments"
+                          ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 500
+                      }
+                    },
+                    "required": [
+                      "items"
+                    ]
                   }
                 ]
               },
@@ -1022,6 +1337,52 @@
                         "cta": "Подробнее",
                         "status": "inactive",
                         "text": "Занятия онлайн"
+                      }
+                    ]
+                  }
+                },
+                "topicmatch": {
+                  "summary": "topicmatch",
+                  "value": {
+                    "items": [
+                      "Вышла новая версия редактора",
+                      "Новая версия редактора вышла",
+                      "Обзор мобильных игр",
+                      "Игры для смартфона"
+                    ]
+                  }
+                },
+                "tagpairs": {
+                  "summary": "tagpairs",
+                  "value": {
+                    "items": [
+                      "#дизайн #интерфейсы #код",
+                      "#Дизайн #код",
+                      "#интерфейсы #макет"
+                    ]
+                  }
+                },
+                "poststats": {
+                  "summary": "poststats",
+                  "value": {
+                    "items": [
+                      {
+                        "text": "Обзор",
+                        "views": 12500,
+                        "likes": 800,
+                        "comments": 75
+                      },
+                      {
+                        "text": "Инструкция",
+                        "views": 16000,
+                        "likes": 670,
+                        "comments": 130
+                      },
+                      {
+                        "text": "Анонс",
+                        "views": 1720,
+                        "likes": 105,
+                        "comments": 24
                       }
                     ]
                   }
@@ -4432,6 +4793,1853 @@
               "GB",
               "KZ"
             ]
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ttvideos": {
+        "description": "Десять роликов из недельной подборки ContentScout. Выберите тему, чтобы сравнить просмотры, лайки и комментарии.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ttvideos"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "platform": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "engagement": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "snapshot": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_tttagrank": {
+        "description": "Хештеги из описаний десяти роликов по теме. Для каждого тега считаем число видео и сумму их показателей.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "tttagrank"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "videos": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ttengagement": {
+        "description": "Сравните первых 50 авторов HypeAuditor по лайкам и комментариям на 100 просмотров. Отдельно показана доля репостов.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ttengagement"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "engagement": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "shareRate": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "avgViews": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "followers": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "sourceRank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_igvideos": {
+        "description": "Публичные ролики и публикации из тематических подборок ContentScout за неделю. Дата относится к обновлению списка.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "igvideos"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "platform": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "engagement": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "snapshot": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ytvideos": {
+        "description": "Подборки ContentScout за неделю. Здесь есть игры, технологии, образование и ещё 12 направлений.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ytvideos"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "platform": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "engagement": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "snapshot": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_videomix": {
+        "description": "Сопоставьте TikTok, Instagram и YouTube по одной теме. Место относится к своей площадке, даты подборок могут различаться.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "videomix"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "platform": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "engagement": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "snapshot": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ytshorts": {
+        "description": "Самые просматриваемые короткие ролики за последние семь дней по данным ChartsList. Доступны 22 страны и общий список.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ytshorts"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "duration": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "snapshot": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ytshorttags": {
+        "description": "Хештеги популярных Shorts и число роликов с каждым тегом в чарте выбранного региона.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ytshorttags"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "videos": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "snapshot": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ytrising": {
+        "description": "Какие каналы набирают просмотры быстрее. Средняя скорость просмотров с момента публикации Shorts в чарте. Ссылка ведёт на ролик канала.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ytrising"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "videos": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "viewsPerHour": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "snapshot": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ytdaily": {
+        "description": "100 видео с наибольшим суточным приростом просмотров среди роликов, которые отслеживает ChartsList.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ytdaily"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "dailyViews": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "move": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "snapshot": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_yttrailers": {
+        "description": "Трейлеры и тизеры из последних 15 публикаций Rotten Tomatoes Trailers. Рейтинг по среднему числу просмотров в час с выхода ролика.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "yttrailers"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "viewsPerHour": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_xday": {
+        "description": "Темы из 24 срезов Trends24. Вверху те, что чаще попадали в топ-50. Нажмите на тему, чтобы увидеть историю.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "xday"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "appearances": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "peak": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "latestRank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "maxPosts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "firstSeen": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "lastSeen": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_xhistory": {
+        "description": "Место темы или хештега за сутки. Оставьте поле пустым для текущего лидера. Прочерк означает, что тема не попала в топ-50 или число постов неизвестно.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "xhistory"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "position": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "posts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "RU",
+              "US",
+              "GB",
+              "DE",
+              "FR",
+              "TR",
+              "IN",
+              "JP",
+              "BR",
+              "ES",
+              "PL",
+              "CA"
+            ]
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_xtags": {
+        "description": "Лучшие хештеги по баллам GetDayTrends и по времени в трендах. Показатель доступен, если тег попал в соответствующий список.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "xtags"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "trendScore": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "hours": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_googlehistory": {
+        "description": "Архив поисковых трендов США от TrendingTopics. До 150 запросов, их минимальный объём поиска и изменение позиции за четыре часа.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "googlehistory"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "queriesMin": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "fourHoursAgo": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "movement": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "started": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "lastSeen": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "snapshot": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_googlestories": {
+        "description": "С чем связан рост интереса к запросу. До трёх материалов из Google Trends по каждой теме. Объём поиска указан для запроса.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "googlestories"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "publisher": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "traffic": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "started": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_crosscharts": {
+        "description": "Первые десять позиций Google Trends, X и YouTube в одной таблице. Каждая площадка ранжирует темы по своим правилам.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "crosscharts"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "platform": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sources": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_redditday": {
+        "description": "Публикации, которые за день попадали на главную r/all. Архив Top of Reddit с 2020 года. Без даты откроется последний доступный день.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "redditday"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "community": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "score": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "peak": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_redditsearch": {
+        "description": "Поиск по заголовкам и названиям сообществ в семи дневных топах r/all. Для одного сообщества введите r/pics. До 200 совпадений.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "redditsearch"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "community": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "score": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "peak": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_redditsubs": {
+        "description": "Какие сообщества чаще попадали в дневные топы r/all. Для каждого показаны сумма баллов, комментарии и самый популярный пост.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "redditsubs"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "community": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "posts": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "score": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_flightyear": {
+        "description": "Динамика цен за год по данным Авиасейлс. Введите коды городов или аэропортов, например MOW и LED. Сравнение с предыдущим месяцем в процентах.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "flightyear"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "month": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "price": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "changePct": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_flightoffers": {
+        "description": "Подборка билетов Авиасейлс в одну сторону и с возвращением. Перед покупкой проверьте актуальную цену на сайте перевозчика.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "flightoffers"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "returnDate": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "price": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "route": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_flightdays": {
+        "description": "Минимальные цены в одну сторону по дням. Введите коды аэропортов Ryanair, например STN и DUB. Багаж и другие услуги могут оплачиваться отдельно.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "flightdays"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "price": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_topicmatch": {
+        "description": "Ищите повторы и близкие формулировки в одной выборке. RapidFuzz сравнивает слова без учёта их порядка. Похожесть текста не гарантирует совпадения смысла.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "topicmatch"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "other": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "count": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "similarity": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "rowIds": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "negativeTopics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_tagpairs": {
+        "description": "Какие теги часто встречаются вместе. Повтор тега в одном посте не влияет на результат. Учитываются первые 24 разных тега в каждой записи.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "tagpairs"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "partner": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "count": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "share": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "overlap": {
+                  "type": "number",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "negativeTopics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_poststats": {
+        "description": "Сравните записи по числу лайков и комментариев на 100 просмотров. Строки без просмотров в общий расчёт не входят.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "poststats"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "comments": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "engagement": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "rowNumber": {
+                  "type": "integer",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "negativeTopics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            }
           }
         },
         "required": [

@@ -2,22 +2,26 @@
 
 [Рабочий интерфейс](https://tools.crrl.ru/social/) · [Тренды](https://tools.crrl.ru/social/#googletrends) · [Документация](https://tools.crrl.ru/social/#api) · [Список методов](https://tools.crrl.ru/api/v1/social/)
 
-В API 47 методов GET для открытых данных и 5 методов POST для анализа. Внешние ключи не нужны. В [каталоге параметров](../../api/v1/social/catalog.json) для каждого метода указаны пример, допустимые параметры выбора, регион и поля результата. Скачайте [OpenAPI 3.0](../../api/v1/social/openapi.json) или импортируйте [коллекцию Postman](../../api/v1/social/social.postman_collection.json). В Postman можно поменять переменную `baseUrl`.
+В API 70 методов GET для открытых данных и 8 методов POST для анализа. Внешние ключи не нужны. В [каталоге параметров](../../api/v1/social/catalog.json) для каждого метода указаны пример, допустимые параметры выбора, регион и поля результата. Скачайте [OpenAPI 3.0](../../api/v1/social/openapi.json) или импортируйте [коллекцию Postman](../../api/v1/social/social.postman_collection.json). В Postman можно поменять переменную `baseUrl`.
 
 ## PHP без Composer
 
 [Скачать комплект PHP](../../api/v1/social/multitool-social-php.zip) · [Пример запуска](insights/example.php)
 
-В архиве есть клиент, четыре примера в одном файле, справочник, OpenAPI и коллекция Postman. Для готового сайта достаточно подключить `Client.php` через `require`. Для проверки из консоли распакуйте архив и выполните в его папке одну из команд.
+В архиве есть клиент, восемь примеров в одном файле, справочник, OpenAPI и коллекция Postman. Для готового сайта достаточно подключить `Client.php` через `require`. Для проверки из консоли распакуйте архив и выполните в его папке одну из команд.
 
 ```bash
 php example.php trends RU
 php example.php telegram telegram
 php example.php reviews org.telegram.messenger RU
 php example.php growth
+php example.php xhistory top RU
+php example.php reddit r/pics
+php example.php flights MOW-LED
+php example.php videos food
 ```
 
-Первая команда вернёт поисковые тренды. Вторая запросит до двух страниц канала `telegram`. Вместо второго `telegram` можно подставить имя другого открытого канала без `@`. Третья команда получит отзывы из Google Play и рассчитает среднюю оценку по выборке. Четвёртая сравнит частоту тем в двух наборах текстов. Результат выводится в JSON, ошибки идут в stderr.
+Первая команда вернёт поисковые тренды. Вторая запросит до двух страниц канала `telegram`. Вместо второго `telegram` можно подставить имя другого открытого канала без `@`. Третья команда получит отзывы из Google Play и рассчитает среднюю оценку по выборке. Четвёртая сравнит частоту тем в двух наборах текстов. Остальные команды покажут историю темы X, найдут посты Reddit, вернут помесячные цены и рассчитают вовлечённость роликов сразу на нескольких площадках. Результат выводится в JSON, ошибки идут в stderr.
 
 Для запросов из своего проекта скопируйте один файл [Client.php](insights/Client.php). Нужны PHP 8.1+ и расширение cURL. Не размещайте клиент в общедоступном каталоге.
 
@@ -29,6 +33,10 @@ $client = new Multitool\Social\Client();
 $topics = $client->fetch('googletrends', 'RU');
 $projects = $client->fetch('gittrends', 'weekly');
 $rank = $client->fetch('tttags');
+$shorts = $client->fetch('ytshorts', 'ALL');
+$top = $client->fetch('xhistory', 'top', 'RU');
+$archive = $client->fetch('redditday', 'latest');
+$mix = $client->fetch('crosscharts', 'RU');
 $ads = $client->fetch('adsgoogle', 'Spotify', 'US');
 
 $reviews = $client->fetch('playreviews', 'org.telegram.messenger', 'RU');
@@ -58,7 +66,7 @@ curl -sS 'https://tools.crrl.ru/api/v1/social/?tool=growth' \
   -H 'Content-Type: application/json' --data '{"previous":["#дизайн","#код"],"items":["#дизайн","#дизайн #код"]}'
 ```
 
-Успешный ответ содержит `tool`, `q`, время получения `fetchedAt` в UTC и список `items`. У новых внешних источников есть `source`. Дата в выдаче относится к публикации или срезу. Подборки Reddit и Spotify могут отставать от текущей даты. Ранжирование на разных площадках устроено по-разному. Результаты TikTok «Рекомендации» могут содержать старые видео.
+Успешный ответ содержит `tool`, `q`, время получения `fetchedAt` в UTC и список `items`. Ссылка на источник может приходить в `source`, несколько ссылок в `sources`. Дата в выдаче относится к публикации или срезу. Подборки Reddit и Spotify могут отставать от текущей даты. Ранжирование на разных площадках устроено по-разному. Результаты TikTok «Рекомендации» могут содержать старые видео.
 
 | Задача | Методы |
 | --- | --- |
@@ -68,14 +76,39 @@ curl -sS 'https://tools.crrl.ru/api/v1/social/?tool=growth' \
 | Хештеги Mastodon | trends, taghistory, tagfeed |
 | Приложения и отзывы | playsearch, applesearch, playreviews, applereviews |
 | Реклама | adsgoogle, adslinkedin |
-| Анализ POST | sentiment, reviewstats, hashtags, growth, adstats |
+| Видео | ttvideos, tttagrank, ttengagement, igvideos, ytvideos, videomix, ytshorts, ytshorttags, ytrising, ytdaily, yttrailers |
+| История и подборки | xday, xhistory, xtags, googlehistory, googlestories, crosscharts, redditday, redditsearch, redditsubs |
+| Цены перелётов | flightyear, flightoffers, flightdays |
+| Анализ POST | sentiment, reviewstats, hashtags, growth, adstats, topicmatch, tagpairs, poststats |
 
-Укажите страну в `q` для региональных чартов и в `country` для отзывов, поиска приложений и рекламы. Поиск по бренду может включать упоминания в тексте. Для Apple `selection=recent` означает ленту RSS, `selection=featured` означает отзывы со страницы приложения на случай пустого RSS. Во втором случае даты могут быть старыми. Одна выборка не отражает рейтинг приложения за всё время.
+Укажите страну в `q` для региональных чартов и в `country` для отзывов, поиска приложений, истории темы X и рекламы. Поиск по бренду может включать упоминания в тексте. Для Apple `selection=recent` означает ленту RSS, `selection=featured` означает отзывы со страницы приложения на случай пустого RSS. Во втором случае даты могут быть старыми. Одна выборка не отражает рейтинг приложения за всё время.
+
+### Как работать с трендами
+
+[Сопоставление с 81 позицией каталога](https://tools.crrl.ru/social/#reference) группирует похожие задачи по площадкам. Кнопки «В Мультитуле» запускают наши обработчики. Список на Apify нужен для справки. Ни один метод не списывает кредиты Apify. Используем открытые рейтинги и архивы, поэтому выборка, глубина истории и метрики отличаются от коммерческих сервисов.
+
+| Задача | Метод и параметры | Что возвращается |
+| --- | --- | --- |
+| Видео по теме | `ttvideos`, `igvideos`, `ytvideos`. Значения `q` приведены в `choices` | До десяти публикаций из [ContentScout](https://contentscout.co/trending/tiktok/) за неделю. У YouTube лайки и комментарии могут быть неизвестны |
+| Сравнение сетей | `videomix&q=food`, также beauty, fitness, music, parenting, travel | Места внутри трёх отдельных топов TikTok, Instagram и YouTube. Сумма просмотров не определяет уникальную аудиторию |
+| Теги и авторы TikTok | `tttagrank&q=food`, `ttengagement&q=RU` | Первый метод считает теги в роликах подборки один раз на публикацию. Второй ранжирует авторов по средним показателям роликов. `shareRate` считает репосты отдельно |
+| YouTube Shorts | `ytshorts`, `ytshorttags`, `ytrising`. Передайте `q=ALL` или код из списка стран | Ролики, теги и каналы из [ChartsList](https://chartslist.com/youtube/shorts/). `viewsPerHour` означает скорость просмотров в час |
+| Видео и трейлеры | `ytdaily`, `yttrailers` | Суточный прирост просмотров по ChartsList и свежие трейлеры одного канала [Rotten Tomatoes Trailers](https://www.youtube.com/channel/UCi8e0iOVk1fEOogdfu4YgfA). Для трейлеров просмотры делятся на возраст ролика в часах, минимум один час |
+| Темы X | `xday&q=RU`, `xhistory&q=top&country=RU`, `xtags&q=RU` | До 24 срезов [Trends24](https://trends24.in/). Значение `top` выбирает лидера, другое значение ищет тему целиком. Кодируйте # как %23. Пропуски позиций передаются как null. Хештеги и баллы берутся из [GetDayTrends](https://getdaytrends.com/) |
+| Google | `googlestories&q=RU`, `googlehistory&q=rising` | [Новости по запросам](https://trends.google.com/trending/rss?geo=RU) и архив США за 48 часов из [TrendingTopics](https://github.com/mzaiger/TrendingTopics). Выберите fresh для новых тем, volume для объёма или rising для роста относительно среза 4 часа назад |
+| Топы страны | `crosscharts&q=RU` | По 10 позиций Google, X и YouTube. В ответе поле `sources` содержит три ссылки. Место относится к одной сети |
+| Reddit | `redditday&q=latest`, `redditsearch&q=r/pics`, `redditsubs&q=week` | [Дневные списки r/all](https://github.com/mgerb/top-of-reddit). Можно передать прошедшую дату YYYY-MM-DD с 2020 года. У архива бывают пропуски. За семь дней поиск находит слова в заголовке и названии сообщества или точное r/имя. Повторные публикации с одним URL считаются один раз по наибольшему баллу. Для сводки за день укажите day |
+| Авиабилеты | `flightyear&q=MOW-LED`, `flightoffers&q=MOW-LED`, `flightdays&q=STN-DUB-next` | Два разных кода IATA. [Авиасейлс](https://www.aviasales.ru/routes/mow/led) показывает помесячные цены и примеры билетов. [Ryanair](https://github.com/2BAD/ryanair/blob/master/docs/fares.md) возвращает цены по дням на текущий, следующий или третий месяц (now, next, later). Сверяйте валюту, дату, багаж и цену при бронировании |
+
+Цифры, сокращённые площадкой до тысяч или миллионов, разворачиваются до приближённого значения. Время среза отражает поле `snapshot`, если оно есть. Для нулевого числа просмотров или неизвестных реакций `engagement` равно `null`. Время `fetchedAt` относится к получению данных сервером Мультитула.
 
 ### Расчёты
 
 Отправляйте JSON с массивом `items`. Ответ содержит `summary` и `items`. Лимит составляет 512 КиБ на весь запрос, от 1 до 500 записей в каждом массиве и до 4 000 символов на текст. При обработке на сервере посторонние поля отбрасываются. Тело запроса не пишется в кеш. Передавать персональные данные для подсчётов не требуется.
 
+- `tagpairs` принимает тексты и находит до 500 пар хештегов. В каждом посте учитываются первые 24 разных тега. `share` показывает долю всех постов с обоими тегами, `overlap` делит число таких постов на число постов хотя бы с одним из двух тегов. Обе величины в процентах.
+- `topicmatch` группирует похожие заголовки по первым 20 значимым словам и проверяет совпадение чисел. Используются [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) и Snowball. Порог сходства с первым заголовком группы равен 87 из 100, для короткой строки требуется точное совпадение. В `rowIds` указаны номера строк с единицы. Проверьте найденные группы перед объединением.
+- `poststats` принимает целые `likes`, `comments`, `views` от 0 до 10¹² и необязательный `text`. `engagement` = 100 × (лайки + комментарии) / просмотры. `weightedER` рассчитывается по суммам для публикаций с просмотрами и отсутствует при нулевом знаменателе.
 - `sentiment` принимает строки или объекты с полем `text`. Тон оценивается по словарю и правилам на русском, через VADER на английском. Это приблизительная оценка, особенно для сарказма, смешанных языков и профессиональной лексики. Вопросом считается строка со знаком вопроса. Повтором считается совпадение после нормализации регистра и пробелов. Частые слова считаются по числу документов, а не вхождений.
 - `reviewstats` принимает объекты с целым `rating` от 1 до 5 и необязательным `text`. В сводке есть средняя оценка, распределение и частые слова в отзывах на 1–2 звезды.
 - `hashtags` возвращает до 500 тегов. `count` показывает число публикаций, `occurrences` учитывает повторы внутри одной публикации, `share` показывает процент публикаций с тегом.
@@ -99,13 +132,14 @@ install -d -m 700 -o www-data -g www-data /var/cache/mt-social29
 python3 -m venv /opt/mt-insights29
 /opt/mt-insights29/bin/pip install -r insights/requirements.txt
 install -d -m 755 /opt/mt-insights29/adlib
-install -m 644 insights/{worker.py,analyze.py,sources.py,extra_sources.py,ads.mjs,test_insights.py,package.json,package-lock.json} /opt/mt-insights29/adlib/
+install -m 644 insights/{worker.py,analyze.py,sources.py,extra_sources.py,trend_*.py,ads.mjs,test_insights.py,test_trends.py,package.json,package-lock.json} /opt/mt-insights29/adlib/
 cd /opt/mt-insights29/adlib
 npm ci --ignore-scripts --no-audit --no-fund
 runuser -u www-data -- ../bin/python -I test_insights.py
+runuser -u www-data -- ../bin/python -I test_trends.py
 ```
 
-Проверьте пути к PHP-обработчикам, бинарным файлам и права на кеш. Удаляйте файлы `data-*` старше часа в каталоге кеша. Для обновления спецификаций и ZIP после изменения каталога, клиента, примеров или документации запустите в корне проекта `python3 server/social/insights/export_api.py`. Данные для примеров и пути API не требуют токенов. Компонент рекламы запускается только с провайдером local.
+Проверьте пути к PHP-обработчикам, бинарным файлам и права на кеш. Удаляйте файлы `data-*` старше часа в каталоге кеша. Для обновления спецификаций и ZIP после изменения каталога, клиента, примеров или документации запустите в корне проекта `python3 server/social/insights/export_api.py --search`. Параметр `--search` обновляет ссылки методов в общем поиске Мультитула и сохраняет остальные записи. Данные для примеров и пути API не требуют токенов. Компонент рекламы запускается только с провайдером local.
 
 ## Источники и библиотеки
 

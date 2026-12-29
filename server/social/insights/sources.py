@@ -126,8 +126,25 @@ def creators(region):
     return data[:50], url
 
 
+X_REGIONS = {
+    "ALL": "",
+    "RU": "russia/",
+    "US": "united-states/",
+    "GB": "united-kingdom/",
+    "DE": "germany/",
+    "FR": "france/",
+    "TR": "turkey/",
+    "IN": "india/",
+    "JP": "japan/",
+    "BR": "brazil/",
+    "ES": "spain/",
+    "PL": "poland/",
+    "CA": "canada/"
+}
+
+
 def xtrends(region):
-    url = "https://trends24.in/" + {"RU": "russia/", "ALL": "", "US": "united-states/"}[region]
+    url = "https://trends24.in/" + X_REGIONS[region]
     lists = document(url).select("ol.trend-card__list")
     if not lists:
         return [], url

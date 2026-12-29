@@ -40,13 +40,13 @@ export const sections=[
   ['feeds','Площадки','#bcef85','M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v5H3z M14 15h7v5h-7z',
     'telegram channel comments subtitles ttprofile ttfeed tiktok instagram reddit redditlinks bluesky trends pinterest vimeo dailymotion hn'],
   ['charts','Тренды','#64dcbb','M2 18l7-7 4 4 8-10 M14 5h7v7',
-    'googletrends googlenews tttags ttsongs ttsounds ttcreators ytregional ytchart ytcountries xtrends reddittop bskytrends trends mastoposts mastolinks spotifychart wikitop gittrends producthunt apprank podcasts growth'],
+    'googletrends googlestories googlehistory googlenews ttvideos tttagrank tttags ttengagement ttcreators ttsongs ttsounds ytshorts ytshorttags ytrising ytvideos ytdaily yttrailers ytregional ytchart ytcountries xtrends xday xhistory xtags igvideos redditday redditsearch redditsubs reddittop crosscharts videomix topicmatch poststats growth flightyear flightoffers flightdays bskytrends trends mastoposts mastolinks spotifychart wikitop gittrends producthunt apprank podcasts'],
   ['talk','Комментарии','#94c4ff','M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2 M7 9h10 M7 13h6',
     'comments bskyreplies hnsearch hncomments sentiment'],
   ['reviews','Отзывы','#ffd07c','M12 2.8l2.8 5.9 6.6.9-4.8 4.7 1.2 6.5-5.8-3.1-5.8 3.1 1.2-6.5-4.8-4.7 6.6-.9Z',
     'playsearch playreviews applesearch applereviews reviewstats'],
   ['tags','Хештеги','#c2adff','M10 3 6 21M18 3l-4 18M4 9h17M3 15h17',
-    'hashtags taghistory tagfeed trends tttags growth'],
+    'hashtags tagpairs taghistory tagfeed trends tttags tttagrank ytshorttags xtags growth'],
   ['ads','Реклама','#ffa4bf','M3 8h6l11-5v17L9 15H3z M9 8v7 M5 15l2 6h4l-2-6',
     'adsgoogle adslinkedin adstats'],
   ['files','Импорт CSV','#9fcac3','M5 3h10l4 4v14H5z M14 3v6h5 M12 11v7 M9 15l3 3 3-3','file']
@@ -56,16 +56,30 @@ export const tones={'Telegram':'#89caff','Google':'#8bc2ff','Google Ads':'#ffce8
   'YouTube':'#ff968d','TikTok':'#6de9df','Bluesky':'#94baff','Mastodon':'#bfa7ff','Instagram':'#ffa6d3',
   'Reddit':'#ffad86','Pinterest':'#ff94a0','Vimeo':'#8ae2ff','Dailymotion':'#97beff','Hacker News':'#ffb380',
   'X / Twitter':'#d6dbe1','GitHub':'#bdc9ff','Spotify':'#86e39a','Википедия':'#cbd7d1','Product Hunt':'#ffa284',
-  'Apple':'#e0c3ff','App Store':'#86caff','LinkedIn':'#97bfff'};
+  'Apple':'#e0c3ff','App Store':'#86caff','LinkedIn':'#97bfff','Сравнение':'#c3a9ff','Авиабилеты':'#75dafa','Частота тегов':'#c2adff'};
 export const choiceNames={RU:'Россия',US:'США',GB:'Великобритания',KZ:'Казахстан',DE:'Германия',FR:'Франция',ALL:'Весь мир',
+  all:'Все темы',art:'Искусство',beauty:'Красота',business:'Бизнес',cars:'Автомобили',comedy:'Юмор',diy:'Своими руками',
+  education:'Образование',fashion:'Мода',finance:'Финансы',fitness:'Фитнес',food:'Еда',gaming:'Игры',health:'Здоровье',
+  'home-decor':'Интерьер',music:'Музыка',parenting:'Родительство',pets:'Питомцы',photography:'Фотография',
+  'real-estate':'Недвижимость','small-business':'Малый бизнес','tech-ai':'Технологии и ИИ',travel:'Путешествия',
+  weddings:'Свадьбы',wellness:'Самочувствие',fresh:'Сначала новые',volume:'По объёму',rising:'По росту позиций',
+  day:'Последний день',week:'За семь дней',now:'Этот месяц',next:'Следующий месяц',later:'Через два месяца',
   daily:'Сегодня',weekly:'Неделя',monthly:'Месяц',ru:'Русский',en:'Английский',de:'Немецкий',fr:'Французский',es:'Испанский'};
+const countryNames=Intl.DisplayNames?new Intl.DisplayNames(['ru'],{type:'region'}):null;
+export function choiceName(key){
+  return choiceNames[key]||(/^[A-Z]{2}$/.test(key)&&countryNames?.of(key))||key;
+}
 export function options(node,choices=[]){
   node.replaceChildren();
-  for(const key of choices)el('option',node,choiceNames[key]||key).value=key;
+  for(const key of choices)el('option',node,choiceName(key)).value=key;
 }
 export function normalize(tool,value){
   const q=value.trim();
   switch(tool){
+    case 'redditday':return q||'latest';
+    case 'xhistory':return q||'top';
+    case 'flightyear':case 'flightoffers':case 'flightdays':
+      return q.toUpperCase().replace(/^([A-Z]{3})[\s→–—-]+([A-Z]{3})$/,'$1-$2');
     case 'instagram':return q.match(/\/(?:p|reels?|tv)\/([\w-]+)/)?.[1]||q;
     case 'reddit':return q.match(/(?:^|\/r\/)(\w+\/comments\/[a-z0-9]+)/i)?.[1]||q;
     case 'redditlinks':return q.replace(/^.*?r\//,'').split('/')[0];
@@ -88,6 +102,7 @@ export function normalize(tool,value){
 export const toLines=(tool,items)=>items.map(row=>{
   if(typeof row==='string')return row;
   const text=(row.text||'').replace(/[\n\r]+/g,' ');
+  if(tool==='poststats')return [row.views,row.likes,row.comments,text].join(' | ');
   if(tool==='reviewstats')return String(row.rating??'')+' | '+text;
   if(tool==='adstats')return [row.advertiser,row.format,row.cta,row.status,text].map(v=>String(v||'').replace(/[\r\n|]/g,' ')).join(' | ');
   return text;
@@ -96,6 +111,11 @@ export const toLines=(tool,items)=>items.map(row=>{
 function readRows(tool,value){
   const lines=value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   return lines.map(line=>{
+    if(tool==='poststats'){
+      const [v,l,c,...rest]=line.split('|');
+      const metric=x=>/^\d+$/.test(x?.trim()||'')?Number(x.trim()):null;
+      return {views:metric(v),likes:metric(l),comments:metric(c),text:rest.join('|').trim()};
+    }
     if(tool==='reviewstats'){
       const [rating,...rest]=line.split('|');
       return {rating:Number(rating.trim()),text:rest.join('|').trim()};
@@ -114,9 +134,11 @@ export function payload(tool,value,before){
 }
 export function validate(body){
   for(const rows of Object.values(body)){
-    if(!rows.length)throw Error('Заполните обе выборки.');
+    if(!rows.length)throw Error(body.previous?'Заполните обе выборки.':'Добавьте хотя бы одну запись.');
     if(rows.length>500)throw Error('В выборке больше 500 записей. Сузьте выборку или разделите её на части.');
     for(const [i,row] of rows.entries()){
+      if(typeof row==='object'&&'views' in row&&[row.views,row.likes,row.comments].some(v=>!Number.isSafeInteger(v)||v<0||v>1e12))
+        throw Error('Строка '+(i+1)+'. Введите три целых числа от 0 до 10¹² через |, затем подпись.');
       if(typeof row==='object'&&'rating' in row&&(!Number.isInteger(row.rating)||row.rating<1||row.rating>5))throw Error('В строке '+(i+1)+' нужна оценка от 1 до 5 перед символом |.');
       if([...(row.text??row)].length>4000)throw Error('Строка '+(i+1)+' длиннее 4 000 символов. Сократите текст.');
     }

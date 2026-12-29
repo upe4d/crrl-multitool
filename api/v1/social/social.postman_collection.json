@@ -229,6 +229,186 @@
               ]
             }
           }
+        },
+        {
+          "name": "По темам · ytvideos",
+          "request": {
+            "method": "GET",
+            "description": "Подборки ContentScout за неделю. Здесь есть игры, технологии, образование и ещё 12 направлений.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytvideos&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytvideos"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Shorts · ytshorts",
+          "request": {
+            "method": "GET",
+            "description": "Самые просматриваемые короткие ролики за последние семь дней по данным ChartsList. Доступны 22 страны и общий список.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytshorts&q=ALL",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytshorts"
+                },
+                {
+                  "key": "q",
+                  "value": "ALL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Теги Shorts · ytshorttags",
+          "request": {
+            "method": "GET",
+            "description": "Хештеги популярных Shorts и число роликов с каждым тегом в чарте выбранного региона.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytshorttags&q=ALL",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytshorttags"
+                },
+                {
+                  "key": "q",
+                  "value": "ALL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Рост каналов · ytrising",
+          "request": {
+            "method": "GET",
+            "description": "Какие каналы набирают просмотры быстрее. Средняя скорость просмотров с момента публикации Shorts в чарте. Ссылка ведёт на ролик канала.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytrising&q=ALL",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytrising"
+                },
+                {
+                  "key": "q",
+                  "value": "ALL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Прирост за сутки · ytdaily",
+          "request": {
+            "method": "GET",
+            "description": "100 видео с наибольшим суточным приростом просмотров среди роликов, которые отслеживает ChartsList.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytdaily&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytdaily"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Трейлеры · yttrailers",
+          "request": {
+            "method": "GET",
+            "description": "Трейлеры и тизеры из последних 15 публикаций Rotten Tomatoes Trailers. Рейтинг по среднему числу просмотров в час с выхода ролика.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=yttrailers&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "yttrailers"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -444,6 +624,96 @@
               ]
             }
           }
+        },
+        {
+          "name": "Видео недели · ttvideos",
+          "request": {
+            "method": "GET",
+            "description": "Десять роликов из недельной подборки ContentScout. Выберите тему, чтобы сравнить просмотры, лайки и комментарии.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ttvideos&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ttvideos"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Теги в роликах · tttagrank",
+          "request": {
+            "method": "GET",
+            "description": "Хештеги из описаний десяти роликов по теме. Для каждого тега считаем число видео и сумму их показателей.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tttagrank&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tttagrank"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Вовлечённость · ttengagement",
+          "request": {
+            "method": "GET",
+            "description": "Сравните первых 50 авторов HypeAuditor по лайкам и комментариям на 100 просмотров. Отдельно показана доля репостов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ttengagement&q=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ttengagement"
+                },
+                {
+                  "key": "q",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -475,6 +745,36 @@
                 {
                   "key": "q",
                   "value": "CUbHfhpswxt"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Популярное в Instagram · igvideos",
+          "request": {
+            "method": "GET",
+            "description": "Публичные ролики и публикации из тематических подборок ContentScout за неделю. Дата относится к обновлению списка.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=igvideos&q=art",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "igvideos"
+                },
+                {
+                  "key": "q",
+                  "value": "art"
                 }
               ]
             }
@@ -570,6 +870,96 @@
                 {
                   "key": "q",
                   "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Архив по дням · redditday",
+          "request": {
+            "method": "GET",
+            "description": "Публикации, которые за день попадали на главную r/all. Архив Top of Reddit с 2020 года. Без даты откроется последний доступный день.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=redditday&q=latest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "redditday"
+                },
+                {
+                  "key": "q",
+                  "value": "latest"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Поиск за неделю · redditsearch",
+          "request": {
+            "method": "GET",
+            "description": "Поиск по заголовкам и названиям сообществ в семи дневных топах r/all. Для одного сообщества введите r/pics. До 200 совпадений.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=redditsearch&q=r%2Fpics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "redditsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "r/pics"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Сообщества · redditsubs",
+          "request": {
+            "method": "GET",
+            "description": "Какие сообщества чаще попадали в дневные топы r/all. Для каждого показаны сумма баллов, комментарии и самый популярный пост.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=redditsubs&q=week",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "redditsubs"
+                },
+                {
+                  "key": "q",
+                  "value": "week"
                 }
               ]
             }
@@ -1089,6 +1479,66 @@
               ]
             }
           }
+        },
+        {
+          "name": "История за 48 часов · googlehistory",
+          "request": {
+            "method": "GET",
+            "description": "Архив поисковых трендов США от TrendingTopics. До 150 запросов, их минимальный объём поиска и изменение позиции за четыре часа.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=googlehistory&q=fresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "googlehistory"
+                },
+                {
+                  "key": "q",
+                  "value": "fresh"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Новости по запросам · googlestories",
+          "request": {
+            "method": "GET",
+            "description": "С чем связан рост интереса к запросу. До трёх материалов из Google Trends по каждой теме. Объём поиска указан для запроса.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=googlestories&q=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "googlestories"
+                },
+                {
+                  "key": "q",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -1116,6 +1566,100 @@
                 {
                   "key": "tool",
                   "value": "xtrends"
+                },
+                {
+                  "key": "q",
+                  "value": "ALL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Топ за сутки · xday",
+          "request": {
+            "method": "GET",
+            "description": "Темы из 24 срезов Trends24. Вверху те, что чаще попадали в топ-50. Нажмите на тему, чтобы увидеть историю.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=xday&q=ALL",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "xday"
+                },
+                {
+                  "key": "q",
+                  "value": "ALL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "История темы · xhistory",
+          "request": {
+            "method": "GET",
+            "description": "Место темы или хештега за сутки. Оставьте поле пустым для текущего лидера. Прочерк означает, что тема не попала в топ-50 или число постов неизвестно.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=xhistory&q=top&country=ALL",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "xhistory"
+                },
+                {
+                  "key": "q",
+                  "value": "top"
+                },
+                {
+                  "key": "country",
+                  "value": "ALL"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Теги за сутки · xtags",
+          "request": {
+            "method": "GET",
+            "description": "Лучшие хештеги по баллам GetDayTrends и по времени в трендах. Показатель доступен, если тег попал в соответствующий список.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=xtags&q=ALL",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "xtags"
                 },
                 {
                   "key": "q",
@@ -1756,6 +2300,286 @@
                   "language": "json"
                 }
               }
+            }
+          }
+        },
+        {
+          "name": "Похожие заголовки · topicmatch",
+          "request": {
+            "method": "POST",
+            "description": "Ищите повторы и близкие формулировки в одной выборке. RapidFuzz сравнивает слова без учёта их порядка. Похожесть текста не гарантирует совпадения смысла.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=topicmatch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "topicmatch"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    \"Вышла новая версия редактора\",\n    \"Новая версия редактора вышла\",\n    \"Обзор мобильных игр\",\n    \"Игры для смартфона\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Пары хештегов · tagpairs",
+          "request": {
+            "method": "POST",
+            "description": "Какие теги часто встречаются вместе. Повтор тега в одном посте не влияет на результат. Учитываются первые 24 разных тега в каждой записи.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tagpairs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tagpairs"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    \"#дизайн #интерфейсы #код\",\n    \"#Дизайн #код\",\n    \"#интерфейсы #макет\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Вовлечённость постов · poststats",
+          "request": {
+            "method": "POST",
+            "description": "Сравните записи по числу лайков и комментариев на 100 просмотров. Строки без просмотров в общий расчёт не входят.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=poststats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "poststats"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"text\": \"Обзор\",\n      \"views\": 12500,\n      \"likes\": 800,\n      \"comments\": 75\n    },\n    {\n      \"text\": \"Инструкция\",\n      \"views\": 16000,\n      \"likes\": 670,\n      \"comments\": 130\n    },\n    {\n      \"text\": \"Анонс\",\n      \"views\": 1720,\n      \"likes\": 105,\n      \"comments\": 24\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Сравнение",
+      "item": [
+        {
+          "name": "Видео на трёх площадках · videomix",
+          "request": {
+            "method": "GET",
+            "description": "Сопоставьте TikTok, Instagram и YouTube по одной теме. Место относится к своей площадке, даты подборок могут различаться.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=videomix&q=beauty",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "videomix"
+                },
+                {
+                  "key": "q",
+                  "value": "beauty"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Топы страны · crosscharts",
+          "request": {
+            "method": "GET",
+            "description": "Первые десять позиций Google Trends, X и YouTube в одной таблице. Каждая площадка ранжирует темы по своим правилам.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=crosscharts&q=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "crosscharts"
+                },
+                {
+                  "key": "q",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Авиабилеты",
+      "item": [
+        {
+          "name": "Цены по месяцам · flightyear",
+          "request": {
+            "method": "GET",
+            "description": "Динамика цен за год по данным Авиасейлс. Введите коды городов или аэропортов, например MOW и LED. Сравнение с предыдущим месяцем в процентах.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=flightyear&q=MOW-LED",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "flightyear"
+                },
+                {
+                  "key": "q",
+                  "value": "MOW-LED"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Примеры перелётов · flightoffers",
+          "request": {
+            "method": "GET",
+            "description": "Подборка билетов Авиасейлс в одну сторону и с возвращением. Перед покупкой проверьте актуальную цену на сайте перевозчика.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=flightoffers&q=MOW-LED",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "flightoffers"
+                },
+                {
+                  "key": "q",
+                  "value": "MOW-LED"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Календарь Ryanair · flightdays",
+          "request": {
+            "method": "GET",
+            "description": "Минимальные цены в одну сторону по дням. Введите коды аэропортов Ryanair, например STN и DUB. Багаж и другие услуги могут оплачиваться отдельно.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=flightdays&q=STN-DUB-next",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "flightdays"
+                },
+                {
+                  "key": "q",
+                  "value": "STN-DUB-next"
+                }
+              ]
             }
           }
         }

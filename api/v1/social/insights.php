@@ -6,13 +6,15 @@ if (!defined('MT_SOCIAL_API')) {
     exit;
 }
 
+require_once __DIR__.'/trends.php';
+
 const INPUT_BYTES = 524288;
-const ANALYZERS = ['sentiment', 'reviewstats', 'hashtags', 'growth', 'adstats'];
+const ANALYZERS = ['sentiment', 'reviewstats', 'hashtags', 'growth', 'adstats', 'topicmatch', 'tagpairs', 'poststats'];
 const STORES = ['playreviews', 'applereviews', 'playsearch', 'applesearch'];
 const AD_LIBRARIES = ['adsgoogle', 'adslinkedin'];
 const GLOBAL_FEEDS = [
     'tttags', 'ttsongs', 'ttsounds', 'ytchart', 'ytcountries', 'spotifychart',
-    'bskytrends', 'reddittop', 'producthunt', 'mastolinks', 'mastoposts',
+    'bskytrends', 'reddittop', 'producthunt', 'mastolinks', 'mastoposts', 'ytdaily', 'yttrailers',
 ];
 
 function insightPatterns(): array
@@ -20,9 +22,9 @@ function insightPatterns(): array
     $tag = '(?=[\p{L}\p{N}_]*\p{L})[\p{L}\p{N}_]{1,60}';
     $query = '[\p{L}\p{N}][\p{L}\p{N}\p{M} ._+#&@\'-]{0,69}';
     $regions = '(?:RU|US|GB|DE|FR|KZ)';
-    return array_fill_keys(GLOBAL_FEEDS, 'all') + [
-        'googletrends'=>$regions, 'googlenews'=>'(?:RU|US|GB|DE|FR)', 'apprank'=>$regions, 'podcasts'=>$regions,
-        'ytregional'=>'(?:RU|US|GB|DE|FR)', 'xtrends'=>'(?:ALL|RU|US)', 'ttcreators'=>'(?:ALL|RU|US)',
+    return array_fill_keys(GLOBAL_FEEDS, 'all') + trendPatterns($query) + [
+        'googlenews'=>'(?:RU|US|GB|DE|FR)', 'apprank'=>$regions, 'podcasts'=>$regions,
+        'ytregional'=>'(?:RU|US|GB|DE|FR)', 'ttcreators'=>'(?:ALL|RU|US)',
         'gittrends'=>'(?:daily|weekly|monthly)', 'wikitop'=>'(?:ru|en|de|fr|es)',
         'tagfeed'=>$tag, 'taghistory'=>$tag,
         'playsearch'=>$query, 'applesearch'=>$query, 'playreviews'=>'[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+', 'applereviews'=>'[1-9][0-9]{2,11}',
@@ -35,6 +37,9 @@ function insightCountry(string $tool): string
 {
     $allowed = in_array($tool, STORES, true) ? ['RU','US','DE','GB','KZ'] :
         (in_array($tool, AD_LIBRARIES, true) ? ['US','GB','DE','FR'] : []);
+    if ($tool === 'xhistory') {
+        $allowed = trendCatalog()['xhistory']['country'];
+    }
     $country = $_GET['country'] ?? ($allowed[0] ?? '');
     if ($allowed ? !in_array($country, $allowed, true) : $country !== '') {
         send(400, ['error'=>'Проверьте параметр country для этого метода.']);
@@ -66,7 +71,9 @@ function analysisRows(mixed $rows, string $tool, string $field): array
             }
             $row[$key] = trim($value);
         }
-        if ($tool==='reviewstats') {
+        if ($tool==='poststats') {
+            $row += postMetrics($entry, $number);
+        } elseif ($tool==='reviewstats') {
             $rating = $entry->rating ?? null;
             if (!is_int($rating) || $rating<1 || $rating>5) {
                 send(422, ['error'=>"В записи $number нужна целая оценка rating от 1 до 5."]);
@@ -154,7 +161,8 @@ function runInsight(string $tool, string $q, string $region, ?string $input, str
         send(502,['error'=>'Источник не ответил или изменил формат данных. Повторите запрос позже.']);
     }
     if (!$answer['items'] && $input===null && !$isAds &&
-        !in_array($tool,['playreviews','applereviews','playsearch','applesearch','tagfeed','taghistory','hncomments','hnsearch','bskyreplies'],true)) {
+        !in_array($tool,['playreviews','applereviews','playsearch','applesearch','tagfeed','taghistory','hncomments','hnsearch','bskyreplies',
+            'redditday','redditsearch','xhistory','tttagrank','xtags','googlehistory','flightyear','flightoffers','flightdays'],true)) {
         send(502,['error'=>'Источник не вернул рейтинг. Повторите запрос позже.']);
     }
     return $answer;
