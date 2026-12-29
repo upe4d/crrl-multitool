@@ -3740,6 +3740,46 @@
               }
             }
           }
+        },
+        {
+          "name": "Сводка цен · pricestats",
+          "request": {
+            "method": "POST",
+            "description": "Минимум, медиана и максимум по каждому сочетанию штрихкода, валюты и страны. Вставьте строки из таблицы с разделителем | или табуляцией.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=pricestats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "pricestats"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"barcode\": \"0123456789012\",\n      \"currency\": \"EUR\",\n      \"amount\": 3.3,\n      \"countryCode\": \"FR\"\n    },\n    {\n      \"barcode\": \"0123456789012\",\n      \"currency\": \"EUR\",\n      \"amount\": 4.7,\n      \"countryCode\": \"FR\"\n    },\n    {\n      \"barcode\": \"0123456789012\",\n      \"currency\": \"EUR\",\n      \"amount\": 3.8,\n      \"countryCode\": \"FR\"\n    },\n    {\n      \"barcode\": \"0123456789012\",\n      \"currency\": \"GBP\",\n      \"amount\": 4.2,\n      \"countryCode\": \"GB\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -5069,6 +5109,96 @@
               ]
             }
           }
+        },
+        {
+          "name": "Шаблоны блоков · wppatterns",
+          "request": {
+            "method": "GET",
+            "description": "Наборы блоков из библиотеки WordPress с описанием и шириной макета. На странице шаблона можно скопировать блоки.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=wppatterns&q=gallery",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "wppatterns"
+                },
+                {
+                  "key": "q",
+                  "value": "gallery"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Темы для WordPress · wpthemes",
+          "request": {
+            "method": "GET",
+            "description": "Найдите темы по названию или назначению. Сравните число установок, оценки и откройте демоверсию.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=wpthemes&q=portfolio",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "wpthemes"
+                },
+                {
+                  "key": "q",
+                  "value": "portfolio"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Плагины WordPress · wpplugins",
+          "request": {
+            "method": "GET",
+            "description": "Плагины из каталога WordPress.org, число установок, оценки и версия WordPress, с которой плагин проверяли.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=wpplugins&q=forms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "wpplugins"
+                },
+                {
+                  "key": "q",
+                  "value": "forms"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -5199,6 +5329,610 @@
                 {
                   "key": "q",
                   "value": "Q23548"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "VK",
+      "item": [
+        {
+          "name": "Сообщество VK · vkgroup",
+          "request": {
+            "method": "GET",
+            "description": "Участники и число записей в открытом виджете. Нужен номер из адреса club, public или wall. Короткие имена без номера не подходят.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=vkgroup&q=22822305",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "vkgroup"
+                },
+                {
+                  "key": "q",
+                  "value": "22822305"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Посты сообщества VK · vkposts",
+          "request": {
+            "method": "GET",
+            "description": "Текст, дата, отметки «Нравится» и ссылки на видимые посты. Закреплённая запись может быть старше остальных.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=vkposts&q=22822305",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "vkposts"
+                },
+                {
+                  "key": "q",
+                  "value": "22822305"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Одноклассники",
+      "item": [
+        {
+          "name": "Группа в ОК · okgroup",
+          "request": {
+            "method": "GET",
+            "description": "Участники и число видимых записей. Рядом с числом участников сохраняем исходное обозначение, например 7.9M.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=okgroup&q=ok",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "okgroup"
+                },
+                {
+                  "key": "q",
+                  "value": "ok"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Посты группы в ОК · okposts",
+          "request": {
+            "method": "GET",
+            "description": "Открытые записи и видимые счётчики. Подпись времени берём со страницы группы. У части записей ОК показывает только начало текста.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=okposts&q=ok",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "okposts"
+                },
+                {
+                  "key": "q",
+                  "value": "ok"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "VK и ОК",
+      "item": [
+        {
+          "name": "Сравнение сообществ · groupcompare",
+          "request": {
+            "method": "GET",
+            "description": "От двух до четырёх групп через запятую. Среднее учитывает только посты с видимым числом реакций. Размеры выборок могут различаться.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=groupcompare&q=vk%3A22822305%2Cok%3Aok",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "groupcompare"
+                },
+                {
+                  "key": "q",
+                  "value": "vk:22822305,ok:ok"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Общая лента групп · communityfeed",
+          "request": {
+            "method": "GET",
+            "description": "Записи из двух–четырёх открытых групп в порядке источников. Поиск работает по видимому тексту. ОК не всегда указывает год, поэтому сохраняем подпись времени.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=communityfeed&q=vk%3A22822305%2Cok%3Aok",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "communityfeed"
+                },
+                {
+                  "key": "q",
+                  "value": "vk:22822305,ok:ok"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patreon",
+      "item": [
+        {
+          "name": "Авторы по числу подписок · patreontop",
+          "request": {
+            "method": "GET",
+            "description": "До 50 авторов с платными подписчиками. Выберите категорию в рейтинге Graphtreon и откройте статистику автора.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=patreontop&q=video",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "patreontop"
+                },
+                {
+                  "key": "q",
+                  "value": "video"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Подписчики автора · patreon",
+          "request": {
+            "method": "GET",
+            "description": "Место в общем рейтинге, платные подписчики и общая аудитория по открытой странице Graphtreon. Архивные показатели закрытых страниц не выводятся.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=patreon&q=TrueAnonPod",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "patreon"
+                },
+                {
+                  "key": "q",
+                  "value": "TrueAnonPod"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Behance",
+      "item": [
+        {
+          "name": "Выбор редакции Behance · behance",
+          "request": {
+            "method": "GET",
+            "description": "Ищет по названиям в свежей редакционной подборке. Введите all, чтобы увидеть всю ленту с обложками и ссылками на проекты.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=behance&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "behance"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Atlassian",
+      "item": [
+        {
+          "name": "Приложения Jira и Confluence · atlassian",
+          "request": {
+            "method": "GET",
+            "description": "Поиск в Atlassian Marketplace. В результатах есть разработчик, установки, число оценок и описание приложения.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=atlassian&q=calendar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "atlassian"
+                },
+                {
+                  "key": "q",
+                  "value": "calendar"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Open Library",
+      "item": [
+        {
+          "name": "Поиск книг · books",
+          "request": {
+            "method": "GET",
+            "description": "Найдите произведение по автору или названию. Из карточки можно перейти к конкретным изданиям.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=books&q=Tolstoy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "books"
+                },
+                {
+                  "key": "q",
+                  "value": "Tolstoy"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Издания книги · bookeditions",
+          "request": {
+            "method": "GET",
+            "description": "До 40 изданий одного произведения. Сверьте издателя, язык, ISBN и количество страниц.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=bookeditions&q=OL267096W",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "bookeditions"
+                },
+                {
+                  "key": "q",
+                  "value": "OL267096W"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apple Books",
+      "item": [
+        {
+          "name": "Книги в Apple Books · applebooks",
+          "request": {
+            "method": "GET",
+            "description": "Цены, даты и оценки в выбранном региональном магазине. Нулевая цена и отсутствие цены отображаются отдельно.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=applebooks&q=%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9&country=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "applebooks"
+                },
+                {
+                  "key": "q",
+                  "value": "Толстой"
+                },
+                {
+                  "key": "country",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Open Prices",
+      "item": [
+        {
+          "name": "Товары по названию · products",
+          "request": {
+            "method": "GET",
+            "description": "До 30 вариантов товара с опубликованными ценами. Выберите упаковку и штрихкод, чтобы открыть историю наблюдений.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=products&q=Nutella",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "products"
+                },
+                {
+                  "key": "q",
+                  "value": "Nutella"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Цены по штрихкоду · foodprices",
+          "request": {
+            "method": "GET",
+            "description": "До 50 свежих наблюдений покупателей. Дата и магазин относятся к конкретной записи. Цена на полке сегодня может отличаться.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=foodprices&q=3017620422003",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "foodprices"
+                },
+                {
+                  "key": "q",
+                  "value": "3017620422003"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CheapShark",
+      "item": [
+        {
+          "name": "Цены на игры · gamedeals",
+          "request": {
+            "method": "GET",
+            "description": "Предложения магазинов для ПК с обычной ценой и скидкой в долларах США. Для подборки скидок введите all. Переход в магазин через CheapShark.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=gamedeals&q=Portal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "gamedeals"
+                },
+                {
+                  "key": "q",
+                  "value": "Portal"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Realtor.com",
+      "item": [
+        {
+          "name": "Продажа жилья в США · realty",
+          "request": {
+            "method": "GET",
+            "description": "Медианная цена предложения, активные объявления и срок на рынке по агломерациям за месяц. Введите all, чтобы увидеть 100 агломераций с наибольшим числом активных объявлений.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=realty&q=Austin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "realty"
+                },
+                {
+                  "key": "q",
+                  "value": "Austin"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zillow",
+      "item": [
+        {
+          "name": "Аренда жилья в США · rents",
+          "request": {
+            "method": "GET",
+            "description": "Индекс аренды ZORI в долларах за месяц, до 12 месяцев по агломерации. Запрос all покажет последний доступный месяц для 100 агломераций.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=rents&q=Austin%2C+TX",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "rents"
+                },
+                {
+                  "key": "q",
+                  "value": "Austin, TX"
                 }
               ]
             }

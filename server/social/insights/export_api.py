@@ -45,7 +45,13 @@ def field(name, tool):
         kind = "integer"
     if name in {"members","onlineMembers","talking","uptimeSec","dislikes"}:
         kind = "integer"
-    if name in {"live","online"}:
+    if name in ("installs voteCount widthPx editions pages observations stores listingCount newListings "
+                "paidMembers totalMembers").split() or (name=="comments" and tool in {"okposts","communityfeed"}):
+        kind = "integer"
+    if name in ("avgReactions ratingPct amount regularUsd discountPct askingUsd daysMarket rentUsd priorRentUsd "
+                "minPrice medianPrice maxPrice").split():
+        kind = "number"
+    if name in {"live","online","rounded","discount"}:
         kind = "boolean"
     if name in {"filmRating","fanRate","distanceKm","playHours","lat","lon"}:
         kind = "number"
@@ -81,15 +87,15 @@ def envelope(tool, meta):
         props["exactOnly"]={"type":"boolean","description":"Доступен точный тег без похожих вариантов."}
     if tool in {"wikinear","wikisearch","mastotags"}:
         props["stale"]={"type":"boolean","description":"При временном сбое выдана копия за последний час. Исходное время в fetchedAt."}
-    if tool in {"fbpages","tgfeed","tgchannels","igprofiles","ttcompare"}:
+    if tool in {"groupcompare","communityfeed","fbpages","tgfeed","tgchannels","igprofiles","ttcompare"}:
         props["unavailable"] = array({"type":"string"})
     if "kind" in meta:
         props["kind"]={"type":"string","enum":meta["kind"]}
     if "term" in meta:
         props["term"]={"type":"string","maxLength":90}
-    if tool in {"crosscharts","xcompare","fbpages","tgfeed","tgchannels","igprofiles","ttcompare"}:
+    if tool in {"groupcompare","communityfeed","crosscharts","xcompare","fbpages","tgfeed","tgchannels","igprofiles","ttcompare"}:
         props["sources"] = {"type":"object","additionalProperties":{"type":"string","format":"uri"}}
-    if tool in POST and tool not in {"posthours","domains","captiontext"}:
+    if tool in POST and tool not in {"posthours","domains","captiontext","pricestats"}:
         props["summary"]={"type":"object","additionalProperties":{"type":"number"}}
         for name in ("topics","negativeTopics"):
             props[name]=array(obj({"text":{"type":"string"},"count":{"type":"integer"}}))
@@ -106,6 +112,12 @@ def request_schema(tool):
     if tool=="captiontext":
         return {"title":tool,**obj({"format":{"type":"string","enum":["srt","vtt"]},
                 "text":{"type":"string","minLength":1,"description":"Субтитры с таймкодами, до 5000 реплик."}},"format","text")}
+    if tool=="pricestats":
+        row=obj({"barcode":{"type":"string","pattern":"^[0-9]{4,24}$"},
+                 "currency":{"type":"string","pattern":"^[A-Z]{3}$"},
+                 "amount":{"type":"number","minimum":0,"maximum":1000000000},
+                 "countryCode":{"type":"string","pattern":"^(?:[A-Z]{2})?$","nullable":True}},
+                "barcode","currency","amount")
     if tool=="posthours":
         views={"type":"integer","minimum":0,"maximum":10**12,"nullable":True}
         row=obj({"date":{"type":"string","description":"ISO 8601 с часовым поясом, например 2026-03-05T07:21:00Z"},
@@ -142,7 +154,7 @@ def operation(post):
             parameter("kind","Тема конференции, категория места, система вакансий или язык. Допустимые значения зависят от метода.",
                       {"type":"string","enum":sorted({v for m in GET.values() for v in m.get("kind",[])})},
                       examples={k:{"summary":k,"value":m["kind"][0]} for k,m in GET.items() if "kind" in m}),
-            parameter("term","Поисковая фраза. Обязательна для tgsearch, необязательна для tgfeed.",
+            parameter("term","Поисковая фраза. Обязательна для tgsearch, необязательна для tgfeed и communityfeed.",
                       {"type":"string","maxLength":90},example="bot"),
             parameter("before_id","telegram и tgsearch. Только посты старше заданного ID.",
                       {"type":"integer","minimum":1,"maximum":2147483647})]
@@ -176,7 +188,7 @@ def spec():
                                 "total":{"type":"integer"},
                                 **{key:{"type":"string","format":"uri"} for key in ("docs","catalog","openapi","postman","phpKit","alternatives","directory")}}, "tools","postTools")}
     schemas.update({"Result_"+k:envelope(k,m) for k,m in CATALOG.items()})
-    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.4.0",
+    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.5.0",
             "description":"Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous, для captiontext передайте format и text. Отдельные источники имеют собственный лимит. Параметры каждого метода в catalog.json."},
             "servers":[{"url":BASE}],"externalDocs":{"url":BASE+"/social/#api"},
             "paths":{PATH:{"get":operation(False),"post":operation(True)}},"components":{"schemas":schemas}}

@@ -10,7 +10,7 @@ require_once __DIR__.'/trends.php';
 require_once __DIR__.'/library.php';
 
 const INPUT_BYTES = 524288;
-const ANALYZERS = ['sentiment', 'reviewstats', 'hashtags', 'growth', 'adstats', 'topicmatch', 'tagpairs', 'poststats', 'domains', 'posthours', 'captiontext'];
+const ANALYZERS = ['sentiment', 'reviewstats', 'hashtags', 'growth', 'adstats', 'topicmatch', 'tagpairs', 'poststats', 'domains', 'posthours', 'captiontext', 'pricestats'];
 const STORES = ['playreviews', 'applereviews', 'playsearch', 'applesearch'];
 const AD_LIBRARIES = ['adsgoogle', 'adslinkedin'];
 const GLOBAL_FEEDS = [
@@ -43,7 +43,7 @@ function insightCountry(string $tool): string
 {
     $allowed = in_array($tool, STORES, true) ? ['RU','US','DE','GB','KZ'] :
         (in_array($tool, AD_LIBRARIES, true) ? ['US','GB','DE','FR'] : []);
-    if (in_array($tool,['xhistory','xrelated','xcompare','newssearch','podsearch','episodes','albums'],true)) {
+    if (in_array($tool,['xhistory','xrelated','xcompare','newssearch','podsearch','episodes','albums','applebooks'],true)) {
         $allowed = trendCatalog()[$tool]['country'];
     }
     $country = $_GET['country'] ?? ($allowed[0] ?? '');
@@ -66,6 +66,10 @@ function analysisRows(mixed $rows, string $tool, string $field): array
         }
         if (!is_object($entry)) {
             send(422, ['error'=>"Проверьте запись $number в $field."]);
+        }
+        if ($tool==='pricestats') {
+            $result[]=priceMetrics($entry,$number);
+            continue;
         }
         if ($tool === 'posthours') {
             $result[] = timeMetrics($entry, $number);

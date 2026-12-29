@@ -1,4 +1,4 @@
-import {$,el,button,link,clipboard,tones} from './model.js?v=29m';
+import {$,el,button,link,clipboard,tones} from './model.js?v=29n';
 
 const base=location.origin+'/api/v1/social/';
 export function build(tool,meta,fields={}){
@@ -159,7 +159,7 @@ export function reference(catalog,go){
     busy=true;
     host.textContent='Загружаем справочник…';
     try{
-      const data=await fetch('/api/v1/social/alternatives.json?v=29m');
+      const data=await fetch('/api/v1/social/alternatives.json?v=29n');
       if(!data.ok)throw Error();
       const {groups}=await data.json();
       let active=groups[0].name,filtered=groups;

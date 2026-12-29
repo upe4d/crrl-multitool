@@ -1,7 +1,12 @@
 // Связанные запросы. Значения из строк идут в обычную форму и проходят ту же серверную проверку.
-import {button,el,normalize} from './model.js?v=29m';
+import {button,el,normalize} from './model.js?v=29n';
 
 const connections={
+  vkgroup:[['Посты группы','vkposts','groupId']],
+  okgroup:[['Посты группы','okposts','url']],
+  patreontop:[['Об авторе','patreon','author']],
+  books:[['Издания','bookeditions','workId']],
+  products:[['История цен','foodprices','barcode']],
   pinboards:[['Пины доски','pinfeed','board']],
   snapprofile:[['Открыть Spotlight','snapspotlight','author']],
   snapspotlight:[['Об авторе','snapprofile','author']],
@@ -43,7 +48,9 @@ const profileTools=new Map([
 ]);
 
 export function nextSteps(parent,tool,row,jump){
-  const targets=tool==='brandlinks'?profileTools.get(row.text):connections[tool];
+  const targets=['groupcompare','communityfeed'].includes(tool)&&row.target?
+    [[tool==='groupcompare'?'Посты группы':'О группе',row.target.split(':')[0]+(tool==='groupcompare'?'posts':'group'),'target']]:
+    tool==='brandlinks'?profileTools.get(row.text):connections[tool];
   if(!targets)return;
   const controls=el('div',parent,'','row follow-up full');
   for(const [text,key,field] of targets){

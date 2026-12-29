@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 
 def main():
     tool, q, region = sys.argv[1:4]
-    if tool in {"captiontext", "posthours", "domains"}:
+    if tool in {"captiontext", "posthours", "domains", "pricestats"}:
         from catalog_analysis import analyze
         try:
             return analyze(tool, json.load(sys.stdin))

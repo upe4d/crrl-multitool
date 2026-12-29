@@ -1158,7 +1158,7 @@
     "title": "OpenStreetMap · Места рядом",
     "description": "До 35 мест из выборки OpenStreetMap в радиусе 2 км. Для точного поиска укажите ID города или координаты.",
     "url": "/social/#places",
-    "keywords": "соцсети api апи places карты osm музей места рядом",
+    "keywords": "соцсети api апи places карты osm музей места рядом прокат автомобилей зарядки заправки велосипед паромы вокзал супермаркеты",
     "source": "multitool-social"
   },
   {
@@ -1313,6 +1313,160 @@
     "description": "Датированные замеры из Wikidata по отдельным площадкам. Между замерами возможны большие перерывы.",
     "url": "/social/#brandaudience",
     "keywords": "соцсети api апи brandaudience викиданные викидата бренды компании",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Сообщество VK",
+    "description": "Участники и число записей в открытом виджете. Нужен номер из адреса club, public или wall. Короткие имена без номера не подходят.",
+    "url": "/social/#vkgroup",
+    "keywords": "соцсети api апи vkgroup вконтакте вк vk подписчики группа паблик",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Посты сообщества VK",
+    "description": "Текст, дата, отметки «Нравится» и ссылки на видимые посты. Закреплённая запись может быть старше остальных.",
+    "url": "/social/#vkposts",
+    "keywords": "соцсети api апи vkposts вконтакте вк vk подписчики группа паблик стена публикации реакции",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Одноклассники · Группа в ОК",
+    "description": "Участники и число видимых записей. Рядом с числом участников сохраняем исходное обозначение, например 7.9M.",
+    "url": "/social/#okgroup",
+    "keywords": "соцсети api апи okgroup одноклассники ок ok группа подписчики",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Одноклассники · Посты группы в ОК",
+    "description": "Открытые записи и видимые счётчики. Подпись времени берём со страницы группы. У части записей ОК показывает только начало текста.",
+    "url": "/social/#okposts",
+    "keywords": "соцсети api апи okposts одноклассники ок ok группа подписчики классы репосты публикации",
+    "source": "multitool-social"
+  },
+  {
+    "title": "VK и ОК · Сравнение сообществ",
+    "description": "От двух до четырёх групп через запятую. Среднее учитывает только посты с видимым числом реакций. Размеры выборок могут различаться.",
+    "url": "/social/#groupcompare",
+    "keywords": "соцсети api апи groupcompare вконтакте одноклассники группы ок вк сравнение аудитории реакции",
+    "source": "multitool-social"
+  },
+  {
+    "title": "VK и ОК · Общая лента групп",
+    "description": "Записи из двух–четырёх открытых групп в порядке источников. Поиск работает по видимому тексту. ОК не всегда указывает год, поэтому сохраняем подпись времени.",
+    "url": "/social/#communityfeed",
+    "keywords": "соцсети api апи communityfeed вконтакте одноклассники группы ок вк поиск мониторинг лента",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Patreon · Авторы по числу подписок",
+    "description": "До 50 авторов с платными подписчиками. Выберите категорию в рейтинге Graphtreon и откройте статистику автора.",
+    "url": "/social/#patreontop",
+    "keywords": "соцсети api апи patreontop патреон рейтинг подписки авторы graphtreon",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Patreon · Подписчики автора",
+    "description": "Место в общем рейтинге, платные подписчики и общая аудитория по открытой странице Graphtreon. Архивные показатели закрытых страниц не выводятся.",
+    "url": "/social/#patreon",
+    "keywords": "соцсети api апи patreon патреон подписчики аудитория автор graphtreon",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Выбор редакции Behance",
+    "description": "Ищет по названиям в свежей редакционной подборке. Введите all, чтобы увидеть всю ленту с обложками и ссылками на проекты.",
+    "url": "/social/#behance",
+    "keywords": "соцсети api апи behance беханс биханс дизайн подборка портфолио работы",
+    "source": "multitool-social"
+  },
+  {
+    "title": "WordPress · Шаблоны блоков",
+    "description": "Наборы блоков из библиотеки WordPress с описанием и шириной макета. На странице шаблона можно скопировать блоки.",
+    "url": "/social/#wppatterns",
+    "keywords": "соцсети api апи wppatterns вордпресс паттерны блоки дизайн сайтов галереи",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Темы для WordPress",
+    "description": "Найдите темы по названию или назначению. Сравните число установок, оценки и откройте демоверсию.",
+    "url": "/social/#wpthemes",
+    "keywords": "соцсети api апи wpthemes вордпресс шаблоны дизайн сайтов портфолио темы",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Плагины WordPress",
+    "description": "Плагины из каталога WordPress.org, число установок, оценки и версия WordPress, с которой плагин проверяли.",
+    "url": "/social/#wpplugins",
+    "keywords": "соцсети api апи wpplugins вордпресс расширения дополнения каталог плагины",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Atlassian · Приложения Jira и Confluence",
+    "description": "Поиск в Atlassian Marketplace. В результатах есть разработчик, установки, число оценок и описание приложения.",
+    "url": "/social/#atlassian",
+    "keywords": "соцсети api апи atlassian маркетплейс атлассиан jira confluence джира дополнения расширения",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Open Library · Поиск книг",
+    "description": "Найдите произведение по автору или названию. Из карточки можно перейти к конкретным изданиям.",
+    "url": "/social/#books",
+    "keywords": "соцсети api апи books книги библиотека гудридс goodreads литература",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Open Library · Издания книги",
+    "description": "До 40 изданий одного произведения. Сверьте издателя, язык, ISBN и количество страниц.",
+    "url": "/social/#bookeditions",
+    "keywords": "соцсети api апи bookeditions книги издательства ISBN перевод литература",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Книги в Apple Books",
+    "description": "Цены, даты и оценки в выбранном региональном магазине. Нулевая цена и отсутствие цены отображаются отдельно.",
+    "url": "/social/#applebooks",
+    "keywords": "соцсети api апи applebooks книги книжный магазин цены эпл букс",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Open Prices · Товары по названию",
+    "description": "До 30 вариантов товара с опубликованными ценами. Выберите упаковку и штрихкод, чтобы открыть историю наблюдений.",
+    "url": "/social/#products",
+    "keywords": "соцсети api апи products цены магазины покупки товары штрихкод продукты сравнение продуктов",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Open Prices · Цены по штрихкоду",
+    "description": "До 50 свежих наблюдений покупателей. Дата и магазин относятся к конкретной записи. Цена на полке сегодня может отличаться.",
+    "url": "/social/#foodprices",
+    "keywords": "соцсети api апи foodprices цены магазины покупки товары штрихкод продукты история сравнение скидок",
+    "source": "multitool-social"
+  },
+  {
+    "title": "CheapShark · Цены на игры",
+    "description": "Предложения магазинов для ПК с обычной ценой и скидкой в долларах США. Для подборки скидок введите all. Переход в магазин через CheapShark.",
+    "url": "/social/#gamedeals",
+    "keywords": "соцсети api апи gamedeals игры скидки цены сравнение steam epic games акции магазины",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Realtor.com · Продажа жилья в США",
+    "description": "Медианная цена предложения, активные объявления и срок на рынке по агломерациям за месяц. Введите all, чтобы увидеть 100 агломераций с наибольшим числом активных объявлений.",
+    "url": "/social/#realty",
+    "keywords": "соцсети api апи realty дома жильё сша продажа цена недвижимость статистика realtor квартиры",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Zillow · Аренда жилья в США",
+    "description": "Индекс аренды ZORI в долларах за месяц, до 12 месяцев по агломерации. Запрос all покажет последний доступный месяц для 100 агломераций.",
+    "url": "/social/#rents",
+    "keywords": "соцсети api апи rents недвижимость сша аренда zillow жильё квартиры",
+    "source": "multitool-social"
+  },
+  {
+    "title": "Анализ цен · Сводка цен",
+    "description": "Минимум, медиана и максимум по каждому сочетанию штрихкода, валюты и страны. Вставьте строки из таблицы с разделителем | или табуляцией.",
+    "url": "/social/#pricestats",
+    "keywords": "соцсети api апи pricestats цены магазины покупки товары штрихкод продукты медиана сводка анализ",
     "source": "multitool-social"
   },
   {

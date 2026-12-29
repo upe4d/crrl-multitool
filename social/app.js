@@ -1,7 +1,7 @@
-import {$,el,button,sections,tones,options,normalize,payload,validate,toLines} from './model.js?v=29m';
-import {build,preview,lookup,docs,reference} from './requests.js?v=29m';
-import {directory} from './directory.js?v=29m';
-import {show} from './results.js?v=29m';
+import {$,el,button,sections,tones,options,normalize,payload,validate,toLines} from './model.js?v=29n';
+import {build,preview,lookup,docs,reference} from './requests.js?v=29n';
+import {directory} from './directory.js?v=29n';
+import {show} from './results.js?v=29n';
 
 const form=$('#request'),info=$('#status'),search=$('#find'),choices=$('#matches');
 const inputs=['q','option','cursor','country','month','lines','past','term','kind'];
@@ -398,7 +398,7 @@ async function importFile(){
 }
 
 async function start(){
-  const response=await fetch('/api/v1/social/catalog.json?v=29m');
+  const response=await fetch('/api/v1/social/catalog.json?v=29n');
   if(!response.ok)throw Error('catalog');
   catalog=await response.json();
   tools={...catalog,file:{platform:'CSV',title:'Импорт CSV',description:''}};

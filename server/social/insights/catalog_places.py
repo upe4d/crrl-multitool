@@ -14,6 +14,13 @@ GEO = "https://www.geonames.org/"
 AIR = "https://github.com/mborsetti/airportsdata"
 OSM = "https://www.openstreetmap.org/"
 CATEGORIES = {
+    "carhire": ("amenity","car_rental"),
+    "bicycle": ("amenity","bicycle_rental"),
+    "fuel": ("amenity","fuel"),
+    "charge": ("amenity","charging_station"),
+    "station": ("railway","station"),
+    "ferry": ("amenity","ferry_terminal"),
+    "grocery": ("shop","supermarket"),
     "museum": ("tourism", "museum"), "art": ("tourism","gallery"), "sights": ("tourism","attraction"),
     "hotel": ("tourism","hotel"), "hostel": ("tourism","hostel"), "cafe": ("amenity","cafe"),
     "food": ("amenity","restaurant"), "park": ("leisure","park"), "theatre": ("amenity","theatre"),

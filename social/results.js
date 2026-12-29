@@ -1,10 +1,18 @@
-import {$,el,button,link,clipboard,choiceName} from './model.js?v=29m';
+import {$,el,button,link,clipboard,choiceName} from './model.js?v=29n';
 
-import {calendarText} from './calendar.js?v=29m';
-import {nextSteps,timecode,subtitleText,downloadText} from './next.js?v=29m';
-import {drawTimeline} from './timeline.js?v=29m';
+import {calendarText} from './calendar.js?v=29n';
+import {nextSteps,timecode,subtitleText,downloadText} from './next.js?v=29n';
+import {drawTimeline} from './timeline.js?v=29n';
 
 const labels={
+  groupId:'ID группы',memberLabel:'На странице',rounded:'Счётчик округлён',postKey:'ID поста',timeLabel:'Время на странице',
+  network:'Сеть',avgReactions:'Лайков на пост',target:'Код группы',paidMembers:'Платные подписки',totalMembers:'Всего подписок',
+  blocks:'Блоки',widthPx:'Ширина, px',installs:'Установки',ratingPct:'Рейтинг, %',voteCount:'Число оценок',preview:'Предпросмотр',
+  testedVersion:'Проверен до версии',editions:'Издания',workId:'ID книги',releaseLabel:'Дата выпуска',isbn:'ISBN',pages:'Страниц',
+  amount:'Цена',brand:'Марка',pack:'Упаковка',barcode:'Штрихкод',observations:'Наблюдения',stores:'Магазинов',shop:'Магазин',
+  discount:'По скидке',regularUsd:'Без скидки, $',discountPct:'Скидка, %',period:'Месяц',askingUsd:'Медианная цена, $',
+  listingCount:'Активные объявления',newListings:'Новые объявления',daysMarket:'Дней в продаже',qualityFlag:'Флаг качества',
+  rentUsd:'Аренда, $',priorRentUsd:'Годом ранее, $',minPrice:'Минимум',medianPrice:'Медиана',maxPrice:'Максимум',
   entityId:'Код Wikidata',observedOn:'Дата замера',provider:'Источник карточки',recordUrl:'Данные',talking:'Обсуждают',members:'Участников, ≈',onlineMembers:'Онлайн, ≈',live:'В эфире',uptimeSec:'В эфире, с',
   board:'Доска',pinsLabel:'Пины',filmRating:'Оценка из 5',watched:'Дата просмотра',meaning:'Значение',usage:'Пример',dislikes:'Голоса против',
   startDay:'Начало',endDay:'Окончание',endDate:'Окончание',languages:'Языки',online:'Онлайн',cfpEnd:'Приём докладов до',cfpUrl:'Подать доклад',
@@ -48,6 +56,10 @@ const labels={
   added:'Новые',advertisers:'Рекламодатели',formats:'Форматы',calls:'Призывы'
 };
 const names={
+  vkgroup:'Сообщество',okgroup:'Группа',vkposts:'Пост',okposts:'Пост',groupcompare:'Сообщество',communityfeed:'Пост',
+  patreon:'Автор',patreontop:'Автор',behance:'Проект',wppatterns:'Шаблон',wpplugins:'Плагин',wpthemes:'Тема',atlassian:'Приложение',
+  books:'Книга',bookeditions:'Издание',applebooks:'Книга',products:'Товар',foodprices:'Товар',gamedeals:'Игра',
+  realty:'Агломерация',rents:'Агломерация',pricestats:'Штрихкод',
   brandfind:'Название',brandlinks:'Площадка',brandaudience:'Площадка',fbpages:'Страница',snapprofile:'Имя профиля',snapspotlight:'Видео',discord:'Сервер',twitch:'Название эфира',linktree:'Подпись ссылки',
   pinboards:'Название доски',pinfeed:'Описание пина',tumblr:'Публикация',letterboxd:'Фильм или запись',bilipopular:'Видео',bilivideo:'Видео',
   urban:'Слово',wpmeetups:'Встреча',conferences:'Конференция',
@@ -79,6 +91,14 @@ const collator=new Intl.Collator('ru',{numeric:true});
 const indicatorKeys=['talking','filmRating','onlineMembers','members','uptimeSec','dislikes','position','price','comments','appearances','peak','dailyViews','viewsPerHour','engagement','changePct','overlap','similarity','shareRate','rank','rating','posts','views_count','likes','views','followers','stars','streams','share','delta','count','score','occurrences','daily'];
 const columnLabel=(tool,key)=>{
   if(key==='text')return names[tool]||labels.text;
+  if(key==='members'&&tool!=='discord')return 'Подписчики';
+  if(key==='observed'&&tool==='groupcompare')return 'Посты с числом лайков';
+  if(key==='author'&&tool==='communityfeed')return 'Сообщество';
+  if(key==='author'&&['patreon','patreontop'].includes(tool))return 'Псевдоним';
+  if(key==='date'&&tool==='gamedeals')return 'Цена обновлена';
+  if(key==='changePct'&&['rents','realty'].includes(tool))return 'За год, %';
+  if(key==='score'&&['atlassian','applebooks'].includes(tool))return 'Рейтинг';
+  if(key==='blocks'&&tool==='wppatterns')return 'Блоки';
   if(key==='author'&&['brandlinks','brandaudience'].includes(tool))return 'Аккаунт';
   if(key==='date'&&tool==='snapprofile')return 'Обновлено';
   if(key==='date'&&tool==='wpmeetups')return 'Начало';
@@ -117,6 +137,9 @@ function addMap(host,field,fields,mapping,onChange){
 function save(tool,items,asCSV,data){
   // Вне интерфейса названия городов должны оставаться рядом с колонками rankA и rankB.
   if(tool==='xcompare')items=items.map(row=>({regionA:data.q,regionB:data.country,...row}));
+  // Сохраняем ссылку на поставщика и в выгрузке с отфильтрованными строками.
+  if(data.source&&['patreontop','patreon','foodprices','products','realty','rents','gamedeals'].includes(tool))
+    items=items.map(row=>({...row,source:data.source}));
   const blob=asCSV?'\ufeff'+Papa.unparse(items,{delimiter:';',escapeFormulae:/^[\s]*[=+\-@\t\r]/}):
     JSON.stringify(data.summary?{...data,items,exportedCount:items.length}:items,null,2);
   downloadText(tool+(asCSV?'.csv':'.json'),blob,asCSV?'text/csv':'application/json');
@@ -175,12 +198,12 @@ function cell(td,tool,key,row,review,country,drill){
     for(const [i,url] of value.entries())link(td,'Фото '+(i+1)+' ',url);
     return;
   }
-  if(['url','website','firstUrl','postUrl','cfpUrl','recordUrl'].includes(key)){
+  if(['url','website','firstUrl','postUrl','cfpUrl','recordUrl','preview'].includes(key)){
     if(!link(td,key==='postUrl'?'К посту ↗':'Открыть ↗',value))td.textContent=String(value);
     return;
   }
   if(key==='startMs'||key==='endMs'){td.textContent=timecode(value);return}
-  if(['lat','lon','year','cityId','showId','id'].includes(key)){td.textContent=String(value);return}
+  if(['lat','lon','year','cityId','showId','groupId','id'].includes(key)){td.textContent=String(value);return}
   if(key==='countryCode'){td.textContent=choiceName(value);return}
   if(key==='appId'&&['apprank','playsearch','applesearch'].includes(tool)&&country!=='FR'){
     const b=button(td,'Отзывы ↗',()=>review(value,country));
@@ -209,7 +232,7 @@ function cell(td,tool,key,row,review,country,drill){
   if(indicatorKeys.includes(key))td.className='number';
   let display=typeof value==='number'?fmt.format(value):typeof value==='boolean'?(value?'Да':'Нет'):value;
   if(['endDate','date','returnDate','snapshot','lastSeen','firstSeen','started','expires','lastPost'].includes(key))display=niceDate(value);
-  if(key==='month')display=value.split('-').reverse().join('.');
+  if(key==='month'||key==='period')display=value.split('-').reverse().join('.');
   if(key==='changePct'&&value>0)display='+'+display;
   if(['tone','group','stage','move','status','format','model','selection'].includes(key)&&Object.hasOwn(enumText,value))display=enumText[value];
   if(key==='tone')td.dataset.kind=value;
@@ -221,12 +244,17 @@ function cell(td,tool,key,row,review,country,drill){
     td.classList.add('share');
     td.style.setProperty('--share',Math.min(100,Math.max(0,value))+'%');
   }
+  if(key==='members'&&row.rounded)display='≈ '+display;
   if(key==='views_count'&&row.views_approximate)display='≈ '+display;
   td.textContent=display;
 }
 
 // На телефоне показываем основное значение, остальные поля доступны без горизонтальной прокрутки.
 const primaryValues={
+  vkgroup:'members',okgroup:'members',vkposts:'likes',okposts:'likes',groupcompare:'members',communityfeed:'likes',
+  patreontop:'paidMembers',patreon:'paidMembers',wppatterns:'widthPx',wpplugins:'installs',wpthemes:'installs',atlassian:'installs',
+  books:'editions',bookeditions:'pages',applebooks:'amount',products:'observations',foodprices:'amount',gamedeals:'amount',
+  realty:'askingUsd',rents:'rentUsd',pricestats:'medianPrice',
   brandaudience:'followers',fbpages:'followers',snapprofile:'followers',snapspotlight:'views',discord:'members',twitch:'live',pinboards:'pinsLabel',
   letterboxd:'filmRating',bilivideo:'views',bilipopular:'views',urban:'likes',conferences:'startDay',
   tgsearch:'views_count',tgfeed:'views_count',tgchannels:'followers',tgpost:'views_count',tgtop:'views_count',tglinks:'domain',
@@ -272,13 +300,17 @@ function compactRow(parent,row,tool,keys,review,country,position,drill,follow){
   if(tool==='adstats')name=(enumText[row.group]||row.group)+' · '+name;
   el('b',content,name);
   if(tool==='tgfeed')el('small',content,'@'+row.author);
+  if(tool==='communityfeed')el('small',content,[row.author,row.timeLabel].filter(Boolean).join(' · '));
+  if(tool==='foodprices')el('small',content,[row.shop,row.city,row.observedOn].filter(Boolean).join(' · '));
+  if(tool==='pricestats')el('small',content,[row.countryCode&&choiceName(row.countryCode),row.currency].filter(Boolean).join(' · '));
+  if(row.period)el('small',content,row.period.split('-').reverse().join('.'));
   if(primary!=='date'&&row.date)el('small',content,niceDate(row.date));
   if(tool==='xcompare')el('small',content,labels.rankA+' '+(row.rankA??'—')+' · '+labels.rankB+' '+(row.rankB??'—'));
   if(value&&row[value]!=null){
     const metric=el('span',head,'','compact-value');
     const display=el('b',metric);
     cell(display,tool,value,row,review,country);
-    el('small',metric,value==='price'?row.currency:columnLabel(tool,value));
+    el('small',metric,['price','amount'].includes(value)?row.currency:columnLabel(tool,value));
   }
   const card=el('div',group,'','compact-info');
   if(['xtrends','xday'].includes(tool))
@@ -374,7 +406,9 @@ export function show(data,{convert,history,review,drill,jump},restore){
   }
   if(!csv&&rows[0]?.snapshot&&!keys.includes('snapshot'))el('small',origin,'Срез '+niceDate(rows[0].snapshot));
   if(data.fileName)el('small',origin,data.fileName);
-  const credits={wpmeetups:'WordPress.org',conferences:'Confs.tech',jobs:'Вакансии Jobicy',showsearch:'TVmaze · CC BY-SA',showepisodes:'TVmaze · CC BY-SA',
+  const credits={patreontop:'Graphtreon',patreon:'Graphtreon',behance:'Behance',wppatterns:'WordPress.org',wpthemes:'WordPress.org',wpplugins:'WordPress.org',
+    atlassian:'Atlassian Marketplace',books:'Open Library',bookeditions:'Open Library',applebooks:'Apple Books',realty:'Realtor.com',rents:'Zillow · ZORI',
+    products:'Open Prices · ODbL',foodprices:'Open Prices · ODbL',gamedeals:'CheapShark',wpmeetups:'WordPress.org',conferences:'Confs.tech',jobs:'Вакансии Jobicy',showsearch:'TVmaze · CC BY-SA',showepisodes:'TVmaze · CC BY-SA',
     citysearch:'GeoNames · CC BY',airports:'AirportsData',airdistance:'AirportsData',places:'© Участники OpenStreetMap'};
   if(data.source)link(origin,(credits[tool]||'Источник')+' ↗',data.source);
   if(tool==='fbpages'&&rows.some(r=>r.provider==='Wikidata'))el('small',origin,'Часть данных взята из Wikidata. Для этих страниц счётчики Facebook недоступны.');
@@ -398,6 +432,12 @@ export function show(data,{convert,history,review,drill,jump},restore){
   function actions(){
     const node=$('#actions');node.replaceChildren();
     if(data.summary||!filtered.length)return;
+    if(tool==='foodprices'){
+      button(node,'Сводка цен',()=>convert('pricestats',filtered,data,state));
+      return;
+    }
+    if(['vkgroup','okgroup','groupcompare','patreontop','patreon','behance','wppatterns','wpthemes','wpplugins','atlassian',
+        'books','bookeditions','applebooks','products','gamedeals','realty','rents','pricestats'].includes(tool))return;
     if(tool==='wpmeetups'||tool==='conferences'){
       button(node,'В календарь · ICS',()=>downloadText(tool+'.ics',calendarText(filtered),'text/calendar'));
       return;

@@ -3544,10 +3544,17 @@
       "cafe",
       "food",
       "park",
-      "theatre"
+      "theatre",
+      "carhire",
+      "bicycle",
+      "fuel",
+      "charge",
+      "station",
+      "ferry",
+      "grocery"
     ],
     "kindLabel": "Что искать",
-    "aliases": "карты osm музей места рядом"
+    "aliases": "карты osm музей места рядом прокат автомобилей зарядки заправки велосипед паромы вокзал супермаркеты"
   },
   "wikinear": {
     "method": "GET",
@@ -3973,5 +3980,454 @@
       "url"
     ],
     "aliases": "викиданные викидата бренды компании"
+  },
+  "vkgroup": {
+    "method": "GET",
+    "platform": "VK",
+    "title": "Сообщество VK",
+    "description": "Участники и число записей в открытом виджете. Нужен номер из адреса club, public или wall. Короткие имена без номера не подходят.",
+    "label": "ID группы или ссылка с номером",
+    "sample": "22822305",
+    "fields": [
+      "text",
+      "groupId",
+      "members",
+      "memberLabel",
+      "rounded",
+      "posts",
+      "url"
+    ],
+    "aliases": "вконтакте вк vk подписчики группа паблик"
+  },
+  "vkposts": {
+    "method": "GET",
+    "platform": "VK",
+    "title": "Посты сообщества VK",
+    "description": "Текст, дата, отметки «Нравится» и ссылки на видимые посты. Закреплённая запись может быть старше остальных.",
+    "label": "ID группы или ссылка с номером",
+    "sample": "22822305",
+    "fields": [
+      "text",
+      "date",
+      "likes",
+      "postKey",
+      "url"
+    ],
+    "aliases": "вконтакте вк vk подписчики группа паблик стена публикации реакции"
+  },
+  "okgroup": {
+    "method": "GET",
+    "platform": "Одноклассники",
+    "title": "Группа в ОК",
+    "description": "Участники и число видимых записей. Рядом с числом участников сохраняем исходное обозначение, например 7.9M.",
+    "label": "Адрес группы или короткое имя",
+    "sample": "ok",
+    "fields": [
+      "text",
+      "groupId",
+      "members",
+      "memberLabel",
+      "rounded",
+      "posts",
+      "url"
+    ],
+    "aliases": "одноклассники ок ok группа подписчики"
+  },
+  "okposts": {
+    "method": "GET",
+    "platform": "Одноклассники",
+    "title": "Посты группы в ОК",
+    "description": "Открытые записи и видимые счётчики. Подпись времени берём со страницы группы. У части записей ОК показывает только начало текста.",
+    "label": "Адрес группы или короткое имя",
+    "sample": "ok",
+    "fields": [
+      "text",
+      "timeLabel",
+      "likes",
+      "comments",
+      "reposts",
+      "postKey",
+      "url"
+    ],
+    "aliases": "одноклассники ок ok группа подписчики классы репосты публикации"
+  },
+  "groupcompare": {
+    "method": "GET",
+    "platform": "VK и ОК",
+    "title": "Сравнение сообществ",
+    "description": "От двух до четырёх групп через запятую. Среднее учитывает только посты с видимым числом реакций. Размеры выборок могут различаться.",
+    "label": "Группы с префиксом vk: или ok:",
+    "sample": "vk:22822305,ok:ok",
+    "fields": [
+      "text",
+      "network",
+      "members",
+      "rounded",
+      "posts",
+      "observed",
+      "avgReactions",
+      "memberLabel",
+      "groupId",
+      "target",
+      "url"
+    ],
+    "aliases": "вконтакте одноклассники группы ок вк сравнение аудитории реакции"
+  },
+  "communityfeed": {
+    "method": "GET",
+    "platform": "VK и ОК",
+    "title": "Общая лента групп",
+    "description": "Записи из двух–четырёх открытых групп в порядке источников. Поиск работает по видимому тексту. ОК не всегда указывает год, поэтому сохраняем подпись времени.",
+    "label": "Группы с префиксом vk: или ok:",
+    "sample": "vk:22822305,ok:ok",
+    "fields": [
+      "text",
+      "author",
+      "target",
+      "date",
+      "timeLabel",
+      "likes",
+      "comments",
+      "reposts",
+      "url"
+    ],
+    "aliases": "вконтакте одноклассники группы ок вк поиск мониторинг лента",
+    "term": "",
+    "optionalTerm": true
+  },
+  "patreontop": {
+    "method": "GET",
+    "platform": "Patreon",
+    "title": "Авторы по числу подписок",
+    "description": "До 50 авторов с платными подписчиками. Выберите категорию в рейтинге Graphtreon и откройте статистику автора.",
+    "label": "Категория",
+    "sample": "video",
+    "fields": [
+      "text",
+      "rank",
+      "paidMembers",
+      "author",
+      "bio",
+      "url"
+    ],
+    "aliases": "патреон рейтинг подписки авторы graphtreon",
+    "choices": [
+      "all",
+      "video",
+      "podcasts",
+      "games",
+      "music",
+      "3d-printing",
+      "comics"
+    ]
+  },
+  "patreon": {
+    "method": "GET",
+    "platform": "Patreon",
+    "title": "Подписчики автора",
+    "description": "Место в общем рейтинге, платные подписчики и общая аудитория по открытой странице Graphtreon. Архивные показатели закрытых страниц не выводятся.",
+    "label": "Имя страницы или ссылка",
+    "sample": "TrueAnonPod",
+    "fields": [
+      "text",
+      "author",
+      "rank",
+      "paidMembers",
+      "totalMembers",
+      "url"
+    ],
+    "aliases": "патреон подписчики аудитория автор graphtreon"
+  },
+  "behance": {
+    "method": "GET",
+    "platform": "Behance",
+    "title": "Выбор редакции Behance",
+    "description": "Ищет по названиям в свежей редакционной подборке. Введите all, чтобы увидеть всю ленту с обложками и ссылками на проекты.",
+    "label": "Слово в названии или all",
+    "sample": "all",
+    "fields": [
+      "text",
+      "date",
+      "images",
+      "url"
+    ],
+    "aliases": "беханс биханс дизайн подборка портфолио работы"
+  },
+  "wppatterns": {
+    "method": "GET",
+    "platform": "WordPress",
+    "title": "Шаблоны блоков",
+    "description": "Наборы блоков из библиотеки WordPress с описанием и шириной макета. На странице шаблона можно скопировать блоки.",
+    "label": "Тип блока или тема на английском",
+    "sample": "gallery",
+    "fields": [
+      "text",
+      "blocks",
+      "widthPx",
+      "bio",
+      "url"
+    ],
+    "aliases": "вордпресс паттерны блоки дизайн сайтов галереи"
+  },
+  "wpthemes": {
+    "method": "GET",
+    "platform": "WordPress",
+    "title": "Темы для WordPress",
+    "description": "Найдите темы по названию или назначению. Сравните число установок, оценки и откройте демоверсию.",
+    "label": "Название темы или запрос",
+    "sample": "portfolio",
+    "fields": [
+      "text",
+      "installs",
+      "ratingPct",
+      "voteCount",
+      "author",
+      "version",
+      "preview",
+      "images",
+      "url"
+    ],
+    "aliases": "вордпресс шаблоны дизайн сайтов портфолио темы"
+  },
+  "wpplugins": {
+    "method": "GET",
+    "platform": "WordPress",
+    "title": "Плагины WordPress",
+    "description": "Плагины из каталога WordPress.org, число установок, оценки и версия WordPress, с которой плагин проверяли.",
+    "label": "Название или задача",
+    "sample": "forms",
+    "fields": [
+      "text",
+      "installs",
+      "ratingPct",
+      "voteCount",
+      "testedVersion",
+      "version",
+      "author",
+      "bio",
+      "url"
+    ],
+    "aliases": "вордпресс расширения дополнения каталог плагины"
+  },
+  "atlassian": {
+    "method": "GET",
+    "platform": "Atlassian",
+    "title": "Приложения Jira и Confluence",
+    "description": "Поиск в Atlassian Marketplace. В результатах есть разработчик, установки, число оценок и описание приложения.",
+    "label": "Название или задача",
+    "sample": "calendar",
+    "fields": [
+      "text",
+      "author",
+      "installs",
+      "downloads",
+      "score",
+      "voteCount",
+      "bio",
+      "url"
+    ],
+    "aliases": "маркетплейс атлассиан jira confluence джира дополнения расширения"
+  },
+  "books": {
+    "method": "GET",
+    "platform": "Open Library",
+    "title": "Поиск книг",
+    "description": "Найдите произведение по автору или названию. Из карточки можно перейти к конкретным изданиям.",
+    "label": "Название или автор",
+    "sample": "Tolstoy",
+    "fields": [
+      "text",
+      "author",
+      "year",
+      "editions",
+      "workId",
+      "url"
+    ],
+    "aliases": "книги библиотека гудридс goodreads литература"
+  },
+  "bookeditions": {
+    "method": "GET",
+    "platform": "Open Library",
+    "title": "Издания книги",
+    "description": "До 40 изданий одного произведения. Сверьте издателя, язык, ISBN и количество страниц.",
+    "label": "Код произведения или ссылка Open Library",
+    "sample": "OL267096W",
+    "fields": [
+      "text",
+      "releaseLabel",
+      "publisher",
+      "languages",
+      "isbn",
+      "pages",
+      "url"
+    ],
+    "aliases": "книги издательства ISBN перевод литература"
+  },
+  "applebooks": {
+    "method": "GET",
+    "platform": "Apple Books",
+    "title": "Книги в Apple Books",
+    "description": "Цены, даты и оценки в выбранном региональном магазине. Нулевая цена и отсутствие цены отображаются отдельно.",
+    "label": "Автор или название",
+    "sample": "Толстой",
+    "fields": [
+      "text",
+      "author",
+      "amount",
+      "currency",
+      "voteCount",
+      "score",
+      "date",
+      "url"
+    ],
+    "aliases": "книги книжный магазин цены эпл букс",
+    "country": [
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR",
+      "KZ"
+    ]
+  },
+  "products": {
+    "method": "GET",
+    "platform": "Open Prices",
+    "title": "Товары по названию",
+    "description": "До 30 вариантов товара с опубликованными ценами. Выберите упаковку и штрихкод, чтобы открыть историю наблюдений.",
+    "label": "Название товара",
+    "sample": "Nutella",
+    "fields": [
+      "text",
+      "brand",
+      "pack",
+      "barcode",
+      "observations",
+      "stores",
+      "url"
+    ],
+    "aliases": "цены магазины покупки товары штрихкод продукты сравнение продуктов"
+  },
+  "foodprices": {
+    "method": "GET",
+    "platform": "Open Prices",
+    "title": "Цены по штрихкоду",
+    "description": "До 50 свежих наблюдений покупателей. Дата и магазин относятся к конкретной записи. Цена на полке сегодня может отличаться.",
+    "label": "Штрихкод товара",
+    "sample": "3017620422003",
+    "fields": [
+      "text",
+      "amount",
+      "currency",
+      "shop",
+      "city",
+      "countryCode",
+      "observedOn",
+      "discount",
+      "barcode",
+      "url"
+    ],
+    "aliases": "цены магазины покупки товары штрихкод продукты история сравнение скидок"
+  },
+  "gamedeals": {
+    "method": "GET",
+    "platform": "CheapShark",
+    "title": "Цены на игры",
+    "description": "Предложения магазинов для ПК с обычной ценой и скидкой в долларах США. Для подборки скидок введите all. Переход в магазин через CheapShark.",
+    "label": "Название игры или all",
+    "sample": "Portal",
+    "fields": [
+      "text",
+      "shop",
+      "amount",
+      "regularUsd",
+      "discountPct",
+      "currency",
+      "date",
+      "url"
+    ],
+    "aliases": "игры скидки цены сравнение steam epic games акции магазины"
+  },
+  "realty": {
+    "method": "GET",
+    "platform": "Realtor.com",
+    "title": "Продажа жилья в США",
+    "description": "Медианная цена предложения, активные объявления и срок на рынке по агломерациям за месяц. Введите all, чтобы увидеть 100 агломераций с наибольшим числом активных объявлений.",
+    "label": "Город на английском или all",
+    "sample": "Austin",
+    "fields": [
+      "text",
+      "period",
+      "askingUsd",
+      "changePct",
+      "listingCount",
+      "newListings",
+      "daysMarket",
+      "qualityFlag",
+      "url"
+    ],
+    "aliases": "дома жильё сша продажа цена недвижимость статистика realtor квартиры"
+  },
+  "rents": {
+    "method": "GET",
+    "platform": "Zillow",
+    "title": "Аренда жилья в США",
+    "description": "Индекс аренды ZORI в долларах за месяц, до 12 месяцев по агломерации. Запрос all покажет последний доступный месяц для 100 агломераций.",
+    "label": "Город и штат или all",
+    "sample": "Austin, TX",
+    "fields": [
+      "text",
+      "period",
+      "rentUsd",
+      "priorRentUsd",
+      "changePct",
+      "url"
+    ],
+    "aliases": "недвижимость сша аренда zillow жильё квартиры"
+  },
+  "pricestats": {
+    "method": "POST",
+    "platform": "Анализ цен",
+    "title": "Сводка цен",
+    "description": "Минимум, медиана и максимум по каждому сочетанию штрихкода, валюты и страны. Вставьте строки из таблицы с разделителем | или табуляцией.",
+    "label": "Штрихкод | Валюта | Цена | Страна",
+    "sample": {
+      "items": [
+        {
+          "barcode": "0123456789012",
+          "currency": "EUR",
+          "amount": 3.3,
+          "countryCode": "FR"
+        },
+        {
+          "barcode": "0123456789012",
+          "currency": "EUR",
+          "amount": 4.7,
+          "countryCode": "FR"
+        },
+        {
+          "barcode": "0123456789012",
+          "currency": "EUR",
+          "amount": 3.8,
+          "countryCode": "FR"
+        },
+        {
+          "barcode": "0123456789012",
+          "currency": "GBP",
+          "amount": 4.2,
+          "countryCode": "GB"
+        }
+      ]
+    },
+    "fields": [
+      "text",
+      "currency",
+      "countryCode",
+      "observations",
+      "minPrice",
+      "medianPrice",
+      "maxPrice"
+    ],
+    "aliases": "цены магазины покупки товары штрихкод продукты медиана сводка анализ"
   }
 }

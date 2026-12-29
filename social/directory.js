@@ -1,7 +1,7 @@
 // Загружаем сверку только при открытии карты. Фильтры и переходы по списку работают локально.
-import {$,el,button,link,tones} from './model.js?v=29m';
-import {exampleRow,build} from './requests.js?v=29m';
-import {downloadText} from './next.js?v=29m';
+import {$,el,button,link,tones} from './model.js?v=29n';
+import {exampleRow,build} from './requests.js?v=29n';
+import {downloadText} from './next.js?v=29n';
 
 const lower=s=>s.toLocaleLowerCase('ru').replaceAll('ё','е');
 const count=n=>n.toLocaleString('ru');
@@ -153,7 +153,7 @@ export function directory(catalog,go){
     loading=true;
     state.textContent='Загружаем карту задач…';
     try{
-      const response=await fetch('/api/v1/social/directory.json?v=29m');
+      const response=await fetch('/api/v1/social/directory.json?v=29n');
       if(!response.ok)throw Error('directory');
       const data=await response.json();
       $('#directoryModes').replaceChildren();

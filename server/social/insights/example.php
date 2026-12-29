@@ -18,6 +18,38 @@ $place = static fn(string $id): string => str_contains($id, '-') ? strtoupper(su
 $mode = $argv[1] ?? '';
 try {
     switch ($mode) {
+        case 'groups':
+            $data = $client->fetch('groupcompare', $argv[2] ?? 'vk:22822305,ok:ok');
+            break;
+        case 'community':
+            $data = $client->fetch('communityfeed', $argv[2] ?? 'vk:22822305,ok:ok', term:$argv[3] ?? null);
+            break;
+        case 'vk':
+            $data = $client->fetch('vkposts', $argv[2] ?? '22822305');
+            break;
+        case 'ok':
+            $data = $client->fetch('okposts', $argv[2] ?? 'ok');
+            break;
+        case 'prices':
+            // Нули в начале штрихкода значимы. Каждая страна и валюта считаются отдельно.
+            $observations = $client->fetch('foodprices', $argv[2] ?? '3017620422003');
+            $data = empty($observations['items'])
+                ? $observations
+                : $client->analyze('pricestats', $observations['items']);
+            if (isset($observations['source'])) $data['source'] = $observations['source'];
+            break;
+        case 'books':
+            $data = $client->fetch('books', $argv[2] ?? 'Tolstoy');
+            break;
+        case 'plugins':
+            $data = $client->fetch('wpplugins', $argv[2] ?? 'forms');
+            break;
+        case 'patreon':
+            $data = $client->fetch('patreontop', $argv[2] ?? 'video');
+            break;
+        case 'rents':
+            $data = $client->fetch('rents', $argv[2] ?? 'Austin');
+            break;
         case 'profiles':
             // Сначала найдите код через brandfind. Он отличает компанию от её одноимённых продуктов.
             $data = $client->fetch('brandlinks', $argv[2] ?? 'Q23548');
@@ -115,7 +147,7 @@ try {
             );
             break;
         default:
-            fwrite(STDERR, "php example.php profiles Q23548\nphp example.php audience Q23548\nphp example.php pins etsy/home-decor\nphp example.php conferences 2027 javascript\nphp example.php tgsearch telegram bot\nphp example.php tgfeed telegram,trydarkside\nphp example.php hours\nphp example.php subtitles\nphp example.php places Москва museum\nphp example.php company linear ashby\nphp example.php video\nphp example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\nphp example.php xhistory top RU\nphp example.php cities RU-moscow RU-saint-petersburg\nphp example.php related top RU\nphp example.php reddit r/pics\nphp example.php flights MOW-LED\nphp example.php videos food\n");
+            fwrite(STDERR, "php example.php groups vk:22822305,ok:ok\nphp example.php community vk:22822305,ok:ok\nphp example.php vk 22822305\nphp example.php ok ok\nphp example.php prices 3017620422003\nphp example.php books Tolstoy\nphp example.php plugins forms\nphp example.php patreon video\nphp example.php rents Austin\nphp example.php profiles Q23548\nphp example.php audience Q23548\nphp example.php pins etsy/home-decor\nphp example.php conferences 2027 javascript\nphp example.php tgsearch telegram bot\nphp example.php tgfeed telegram,trydarkside\nphp example.php hours\nphp example.php subtitles\nphp example.php places Москва museum\nphp example.php company linear ashby\nphp example.php video\nphp example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\nphp example.php xhistory top RU\nphp example.php cities RU-moscow RU-saint-petersburg\nphp example.php related top RU\nphp example.php reddit r/pics\nphp example.php flights MOW-LED\nphp example.php videos food\n");
             exit($mode === '' ? 0 : 1);
     }
     echo json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), PHP_EOL;

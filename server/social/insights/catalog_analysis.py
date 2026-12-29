@@ -62,9 +62,24 @@ def captions(body):
     return data
 
 
+def price_summary(rows):
+    # Денежные единицы и страны не смешиваем. Один и тот же товар задаётся кодом, включая начальные нули.
+    from decimal import Decimal
+    from statistics import median
+    groups={}
+    for row in rows:
+        key=(row["barcode"],row["currency"],row.get("countryCode",""))
+        groups.setdefault(key,[]).append(Decimal(str(row["amount"])))
+    return [dict(text=code,currency=currency,countryCode=country,observations=len(values),
+                 minPrice=float(min(values)),medianPrice=float(median(values)),maxPrice=float(max(values)))
+            for (code,currency,country),values in sorted(groups.items())]
+
+
 def analyze(tool,body):
     if tool=='captiontext':
         rows=captions(body)
+    elif tool=='pricestats':
+        rows=price_summary(body['items'])
     elif tool=='posthours':
         rows=hours(body['items'])
     else:

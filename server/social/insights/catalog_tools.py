@@ -8,6 +8,24 @@ RSS={"newssearch","mediumtag","mediumauthor","substack","vimeofeed","dmfeed"}
 
 def fetch(tool,q,country,options):
     kind=options.get('kind','')
+    if tool in {"vkgroup","vkposts","okgroup","okposts","groupcompare","communityfeed"}:
+        from catalog_groups import fetch as groups
+        return groups(tool,q,options.get("term",""))
+    if tool in {"patreon","patreontop"}:
+        from catalog_patrons import fetch as patrons
+        return patrons(tool,q)
+    if tool in {"behance","wpplugins","wpthemes","wppatterns","atlassian"}:
+        from catalog_creative import fetch as design
+        return design(tool,q)
+    if tool in {"books","bookeditions","applebooks"}:
+        from catalog_books import fetch as books
+        return books(tool,q,country)
+    if tool in {"products","foodprices","gamedeals"}:
+        from catalog_market import fetch as market
+        return market(tool,q)
+    if tool in {"realty","rents"}:
+        from catalog_housing import fetch as housing
+        return housing(tool,q)
     if tool in {"brandfind","brandlinks","brandaudience"}:
         from catalog_brands import fetch as brands
         return brands(tool,q)

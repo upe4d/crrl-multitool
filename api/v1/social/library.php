@@ -16,10 +16,22 @@ function libraryPatterns(string $query): array
     $name = '[\p{L}\p{N}][\p{L}\p{N}\p{M} .\'-]{0,79}';
     $point = '(?:'.$name.'|-?[0-9]{1,2}(?:\.[0-9]{1,7})?,-?[0-9]{1,3}(?:\.[0-9]{1,7})?)';
     $facebook = '[a-zA-Z0-9][a-zA-Z0-9.]{0,62}';
+    $ok='(?:group/[1-9][0-9]{1,18}|[a-zA-Z0-9][a-zA-Z0-9._-]{0,69})';
+    $vk='[1-9][0-9]{0,9}';
+    $group='(?:vk:'.$vk.'|ok:'.$ok.')';
+    $several=$group.'(?:,'.$group.'){1,3}';
+    $metro="[a-zA-Z][a-zA-Z 0-9.,'-]{0,78}";
     return array_fill_keys([
+        'products','gamedeals','behance','wpplugins','wpthemes','wppatterns','atlassian','books','applebooks',
         'ytsearch','ytchannels','dmsearch','peersearch','bskyfind','mastofind','gitsearch','newssearch',
         'suggest','wikisearch','brandfind','urban','jobs','steamsearch','podsearch','albums','imdbsearch','showsearch',
     ], $query) + [
+        'vkgroup'=>$vk,'vkposts'=>$vk,'okgroup'=>$ok,'okposts'=>$ok,
+        'groupcompare'=>$several,'communityfeed'=>$several,
+        'patreon'=>'[A-Za-z0-9_][A-Za-z0-9_.-]{0,80}',
+        'patreontop'=>'all|podcasts|games|video|3d-printing|comics|music',
+        'bookeditions'=>'OL[1-9][0-9]{0,11}W','foodprices'=>'[0-9]{4,24}',
+        'realty'=>$metro,'rents'=>$metro,
         'brandlinks'=>'[Qq][1-9][0-9]{0,9}','brandaudience'=>'[Qq][1-9][0-9]{0,9}',
         'fbpages'=>$facebook.'(?:,'.$facebook.'){0,2}',
         'snapprofile'=>'[a-zA-Z][a-zA-Z0-9._-]{1,28}[a-zA-Z0-9]',
@@ -65,7 +77,13 @@ function libraryOptions(string $tool, string $q, int $before): array
     } elseif (isset($_GET['kind'])) {
         send(400, ['error'=>'Параметр kind не используется в этом методе.']);
     }
-    if ($tool === 'tgsearch' || $tool === 'tgfeed') {
+    if (in_array($tool,['groupcompare','communityfeed'],true)) {
+        $keys=explode(',',$q);
+        if (count($keys)!==count(array_unique($keys))) {
+            send(400,['error'=>'Укажите разные группы VK или ОК.']);
+        }
+    }
+    if (in_array($tool,['tgsearch','tgfeed','communityfeed'],true)) {
         $term = $_GET['term'] ?? '';
         if (!is_string($term) || !preg_match('/\A[^\p{Cc}]{0,90}\z/u', $term)
             || ($tool === 'tgsearch' && !preg_match('/\S/u', $term))) {
@@ -74,7 +92,7 @@ function libraryOptions(string $tool, string $q, int $before): array
         $result['term'] = trim($term);
         $result['before'] = $before;
     } elseif (isset($_GET['term'])) {
-        send(400, ['error'=>'Поисковая фраза term доступна в tgsearch и tgfeed.']);
+        send(400, ['error'=>'Поисковая фраза term доступна в tgsearch, tgfeed и communityfeed.']);
     }
     if ($tool==='conferences' && ((int)$q<2013 || (int)$q>(int)gmdate('Y')+1)) {
         send(400, ['error'=>'Укажите год с 2013 по '.((int)gmdate('Y')+1).'.']);
@@ -92,6 +110,22 @@ function libraryOptions(string $tool, string $q, int $before): array
         send(400, ['error'=>'Проверьте ID города.']);
     }
     return $result;
+}
+
+/** Штрихкод передаётся строкой, иначе при чтении JSON можно потерять ведущие нули. */
+function priceMetrics(object $entry, int $number): array
+{
+    $code=$entry->barcode ?? '';
+    $amount=$entry->amount ?? null;
+    $currency=$entry->currency ?? '';
+    $country=$entry->countryCode ?? '';
+    if (!is_string($code) || !preg_match('/^[0-9]{4,24}$/D',$code) ||
+        !is_string($currency) || !preg_match('/^[A-Z]{3}$/D',$currency) ||
+        !is_string($country) || ($country!=='' && !preg_match('/^[A-Z]{2}$/D',$country)) ||
+        (!is_int($amount) && !is_float($amount)) || !is_finite($amount) || $amount<0 || $amount>1000000000) {
+        send(422, ['error'=>"В строке $number проверьте штрихкод, валюту, цену и двухбуквенный код страны."]);
+    }
+    return ['barcode'=>$code,'amount'=>$amount,'currency'=>$currency,'countryCode'=>$country];
 }
 
 function timeMetrics(object $entry, int $number): array
@@ -132,7 +166,14 @@ function libraryGuard(string $dir, string $tool): void
         'snapprofile','snapspotlight'=>['snap', 15, 60],
         'bilivideo','bilipopular'=>['bili', 15, 60],
         'gitsearch','gitreleases','gitcontributors'=>['github', 45, 3600],
-        'podsearch','episodes','albums'=>['itunes', 15, 60],
+        'vkposts','vkgroup','okposts','okgroup','groupcompare','communityfeed'=>['groups', 12, 60],
+        'patreon','patreontop'=>['patron-pages', 8, 60],
+        'books','bookeditions'=>['book-api', 24, 60],
+        'products','foodprices'=>['openprices', 20, 60],
+        'gamedeals'=>['game-stores', 10, 60],
+        'atlassian'=>['app-market', 8, 60],
+        'wpplugins','wpthemes','wppatterns'=>['wp-catalog', 15, 60],
+        'podsearch','episodes','albums','applebooks'=>['itunes', 15, 60],
         'igprofiles','igposts','igpreview'=>['instagram', 12, 60],
         'tgfeed','tgchannels'=>['tg-group', 12, 60],
         default=>null,

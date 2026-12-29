@@ -2,13 +2,13 @@
 
 [Рабочий интерфейс](https://tools.crrl.ru/social/) · [Тренды](https://tools.crrl.ru/social/#googletrends) · [Документация](https://tools.crrl.ru/social/#api) · [Список методов](https://tools.crrl.ru/api/v1/social/)
 
-В API 158 методов. Из них 147 GET для открытых данных и 11 POST для анализа. Внешние ключи не нужны. В [каталоге параметров](../../api/v1/social/catalog.json) для каждого метода указаны пример, допустимые параметры выбора, регион и поля результата. Скачайте [OpenAPI 3.0](../../api/v1/social/openapi.json) или импортируйте [коллекцию Postman](../../api/v1/social/social.postman_collection.json). В Postman можно поменять переменную `baseUrl`.
+В API 180 методов. Из них 168 GET для открытых данных и 12 POST для анализа. Внешние ключи не нужны. В [каталоге параметров](../../api/v1/social/catalog.json) для каждого метода указаны пример, допустимые параметры выбора, регион и поля результата. Скачайте [OpenAPI 3.0](../../api/v1/social/openapi.json) или импортируйте [коллекцию Postman](../../api/v1/social/social.postman_collection.json). В Postman можно поменять переменную `baseUrl`.
 
 ## PHP без Composer
 
 [Скачать комплект PHP](../../api/v1/social/multitool-social-php.zip) · [Пример запуска](insights/example.php)
 
-В архиве есть клиент, 21 пример запуска, справочник методов, карта задач, подборка по трендам, описание OpenAPI и коллекция Postman. Для готового сайта достаточно подключить `Client.php` через `require`. Для проверки из консоли распакуйте архив и выполните в его папке одну из команд.
+В архиве есть клиент, 30 примеров запуска, справочник методов, карта задач, подборка по трендам, описание OpenAPI и коллекция Postman. Для готового сайта достаточно подключить `Client.php` через `require`. Для проверки из консоли распакуйте архив и выполните в его папке одну из команд.
 
 ```bash
 php example.php trends RU
@@ -21,6 +21,15 @@ php example.php flights MOW-LED
 php example.php videos food
 php example.php cities RU-moscow RU-saint-petersburg
 php example.php related top RU
+php example.php groups vk:22822305,ok:ok
+php example.php community vk:22822305,ok:ok
+php example.php vk 22822305
+php example.php ok ok
+php example.php prices 3017620422003
+php example.php books Tolstoy
+php example.php plugins forms
+php example.php patreon video
+php example.php rents Austin
 php example.php profiles Q23548
 php example.php audience Q23548
 php example.php pins etsy/home-decor
@@ -161,6 +170,36 @@ $links = $client->analyze('domains', ['https://tools.crrl.ru/social/']);
 Источники и открытые реализации для проверки форматов — [Wikidata SDK](https://github.com/maxlath/wikibase-sdk), [Discord](https://github.com/discord/discord-api-docs/blob/main/developers/resources/invite.mdx), [DecAPI для Twitch](https://github.com/Decicus/DecAPI), [WordPress Community Events](https://github.com/WordPress/wordpress-develop/blob/trunk/src/wp-admin/includes/class-wp-community-events.php), [Confs.tech](https://github.com/tech-conferences/conference-data), [RSSHub](https://github.com/DIYgod/RSSHub), [Letterboxd RSS](https://github.com/janw/letterboxd-rss), [Bilibili API](https://github.com/Nemo2011/bilibili-api) и [Urban Dictionary API](https://github.com/urbandictionary-api/spec). Адаптеры находятся в файлах `catalog_*.py`. Для запуска адаптеров не нужно устанавливать эти проекты отдельно.
 
 Для новых методов используем публичные данные и собственные адаптеры. Справочник городов собран из [GeoNames](https://www.geonames.org/) через [geonamescache](https://github.com/yaph/geonamescache), аэропорты из [AirportsData](https://github.com/mborsetti/airportsdata). Субтитры разбирает [pysubs2](https://github.com/tkarabela/pysubs2). При повторном использовании данных сохраняйте указание источника, в частности [© участники OpenStreetMap](https://www.openstreetmap.org/copyright), [GeoNames, CC BY](https://www.geonames.org/), [TVmaze, CC BY-SA](https://www.tvmaze.com/api) и [Jobicy](https://github.com/Jobicy/remote-jobs-api). На результаты других источников распространяются условия соответствующих площадок.
+
+### Сообщества, подписки и цены
+
+| Задача | Методы | Как читать результат |
+|---|---|---|
+| ВКонтакте | [vkgroup](https://tools.crrl.ru/social/#vkgroup), [vkposts](https://tools.crrl.ru/social/#vkposts) | Передайте номер сообщества, например `22822305`. [Виджет VK](https://vk.com/widget_community.php?gid=22822305&mode=2&wide=1&width=450&height=500) показывает только доступные записи. Закреплённая запись может оказаться старше остальных. |
+| Одноклассники | [okgroup](https://tools.crrl.ru/social/#okgroup), [okposts](https://tools.crrl.ru/social/#okposts) | Короткое имя или путь вида `group/50582132228315`. В `timeLabel` сохраняется текст со страницы. Относительное время не подменяем точной датой. |
+| Группы двух площадок | [groupcompare](https://tools.crrl.ru/social/#groupcompare), [communityfeed](https://tools.crrl.ru/social/#communityfeed) | От двух до четырёх разных групп через запятую. В ленте необязательный `term` отбирает строки по фразе. Записи идут по группам. В `unavailable` перечислены недоступные источники. |
+| Patreon | `patreontop`, `patreon` | Передайте категорию или имя. Различайте платные и все подписки. При публикации данных сохраните ссылку на [Graphtreon](https://graphtreon.com/terms) из поля `source`. |
+| Сайты и дизайн | `behance`, `wpplugins`, `wpthemes`, `wppatterns`, `atlassian` | Подборка редакции [Behance](https://www.behance.net/feeds/projects), [плагины](https://wordpress.org/plugins/), темы и [блоки](https://github.com/WordPress/pattern-directory) WordPress, приложения [Atlassian Marketplace](https://developer.atlassian.com/platform/marketplace/searching-for-apps-using-json/). Поиск Behance идёт внутри текущей подборки. |
+| Книги | `books`, `bookeditions`, `applebooks` | Из поиска [Open Library](https://github.com/internetarchive/openlibrary-client) передайте `workId` в запрос изданий. В [Apple Books](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/) цена зависит от региона. |
+| Товары и цены | `products`, `foodprices`, `pricestats` | [Open Prices](https://github.com/openfoodfacts/open-prices) публикует наблюдения добровольцев. Цены зависят от магазина и даты. Последние 50 наблюдений могут не содержать весь ассортимент. Указывайте источник и лицензию ODbL. |
+| Игры | `gamedeals` | Цены в долларах США. Для перехода к продавцу используйте переданный в `url` адрес [CheapShark](https://apidocs.cheapshark.com/). |
+| Жильё в США | `realty`, `rents` | [Realtor.com](https://www.realtor.com/research/data/) даёт медианную цену предложения. [Zillow](https://www.zillow.com/research/data/) даёт индекс месячной аренды ZORI. Для конкретной агломерации укажите, например, `Austin, TX`. Изменение в `changePct` рассчитано год к году. |
+
+В сравнении групп поле `observed` показывает число постов с открытым счётчиком лайков. Среднее `avgReactions` учитывает нули и пропускает скрытые значения. Поле `rounded` отмечает округлённый счётчик подписчиков. В `memberLabel` остаётся исходная надпись.
+
+```php
+$groups = 'vk:22822305,ok:ok';
+$comparison = $client->fetch('groupcompare', $groups);
+$posts = $client->fetch('communityfeed', $groups, term: 'видео');
+$prices = $client->fetch('foodprices', '3017620422003');
+if ($prices['items']) {
+    $stats = $client->analyze('pricestats', $prices['items']);
+}
+```
+
+В собственном запросе `pricestats` передайте до 500 строк в массиве `items`. Каждая строка содержит `barcode` из 4–24 цифр в кавычках, трёхбуквенную `currency`, число `amount` от 0 до 1 000 000 000 и при наличии двухбуквенный `countryCode`. Максимум, минимум и медиана считаются по каждой комбинации штрихкода, страны и валюты. Пересчёта в другую валюту нет.
+
+Для `places` добавлены варианты `kind` для проката авто (`carhire`), велосипедов (`bicycle`), заправок (`fuel`), зарядок (`charge`), железнодорожных станций (`station`), паромов (`ferry`) и супермаркетов (`grocery`). Общие таблицы по жилью обновляются раз в шесть часов, названия магазинов игр раз в сутки. При частых запросах к [Open Library](https://openlibrary.org/developers/api) действует общая пауза не менее секунды между обращениями к источнику.
 
 ### Как работать с трендами
 
