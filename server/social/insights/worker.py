@@ -6,7 +6,25 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 
 def main():
-    tool, q, region = sys.argv[1:]
+    tool, q, region = sys.argv[1:4]
+    if tool in {"captiontext", "posthours", "domains"}:
+        from catalog_analysis import analyze
+        try:
+            return analyze(tool, json.load(sys.stdin))
+        except (ValueError,TypeError,OverflowError):
+            sys.exit(6)
+    if len(sys.argv)==5:
+        from requests.exceptions import Timeout
+        from catalog_tools import fetch
+        from catalog_http import RemoteLimit, NoPublicData, SourceBusy
+        try:
+            return fetch(tool,q,region,json.loads(sys.argv[4]))
+        except RemoteLimit:
+            sys.exit(4)
+        except NoPublicData:
+            sys.exit(7)
+        except (SourceBusy,Timeout):
+            sys.exit(8)
     if tool in {"sentiment","reviewstats","hashtags","growth","adstats"}:
         from analyze import analyze
         return analyze(tool,json.load(sys.stdin))

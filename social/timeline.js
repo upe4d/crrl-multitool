@@ -1,4 +1,4 @@
-import {$,el} from './model.js?v=29h';
+import {$,el} from './model.js?v=29m';
 
 const n=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
 const time=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});

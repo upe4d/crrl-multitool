@@ -1,0 +1,161 @@
+<?php
+declare(strict_types=1);
+// Дополнения к общему API. Не запускаем этот файл как самостоятельную точку входа.
+if (!defined('MT_SOCIAL_API')) {
+    http_response_code(404);
+    exit;
+}
+
+function libraryPatterns(string $query): array
+{
+    $channel = '[A-Za-z][A-Za-z0-9_]{3,31}';
+    $handle = '[A-Za-z0-9_][A-Za-z0-9_.]{0,30}[A-Za-z0-9_]|[A-Za-z0-9_]';
+    $domain = '[a-zA-Z0-9-]{1,63}(?:\.[a-zA-Z0-9-]{1,63}){1,5}';
+    $repo = '[A-Za-z0-9][A-Za-z0-9-]{0,38}/(?!\.\.?(?:$|/))[A-Za-z0-9_.-]{1,100}';
+    $id = '[1-9][0-9]{0,11}';
+    $name = '[\p{L}\p{N}][\p{L}\p{N}\p{M} .\'-]{0,79}';
+    $point = '(?:'.$name.'|-?[0-9]{1,2}(?:\.[0-9]{1,7})?,-?[0-9]{1,3}(?:\.[0-9]{1,7})?)';
+    $facebook = '[a-zA-Z0-9][a-zA-Z0-9.]{0,62}';
+    return array_fill_keys([
+        'ytsearch','ytchannels','dmsearch','peersearch','bskyfind','mastofind','gitsearch','newssearch',
+        'suggest','wikisearch','brandfind','urban','jobs','steamsearch','podsearch','albums','imdbsearch','showsearch',
+    ], $query) + [
+        'brandlinks'=>'[Qq][1-9][0-9]{0,9}','brandaudience'=>'[Qq][1-9][0-9]{0,9}',
+        'fbpages'=>$facebook.'(?:,'.$facebook.'){0,2}',
+        'snapprofile'=>'[a-zA-Z][a-zA-Z0-9._-]{1,28}[a-zA-Z0-9]',
+        'snapspotlight'=>'[a-zA-Z][a-zA-Z0-9._-]{1,28}[a-zA-Z0-9]',
+        'discord'=>'[A-Za-z0-9_-]{2,64}', 'twitch'=>'[A-Za-z0-9_]{2,25}',
+        'linktree'=>'[A-Za-z0-9_][A-Za-z0-9_.-]{0,49}', 'pinboards'=>'[A-Za-z0-9_]{1,40}',
+        'pinfeed'=>'[A-Za-z0-9_]{1,40}/[\p{L}\p{N}][\p{L}\p{N}_-]{0,119}',
+        'letterboxd'=>'[A-Za-z0-9_]{1,40}', 'tumblr'=>'[a-zA-Z0-9][a-zA-Z0-9-]{0,62}',
+        'bilivideo'=>'BV[A-Za-z0-9]{10}', 'bilipopular'=>'[1-9]|[1-4][0-9]|50',
+        'wpmeetups'=>$name, 'conferences'=>'20[1-9][0-9]',
+        'tgsearch'=>$channel, 'tgtop'=>$channel, 'tglinks'=>$channel, 'tgpost'=>$channel.'/[1-9][0-9]{0,9}',
+        'tgchannels'=>$channel.'(?:,'.$channel.'){0,4}', 'tgfeed'=>$channel.'(?:,'.$channel.'){0,4}',
+        'ytplaylist'=>'[a-zA-Z0-9_-]{10,72}', 'ytchanneltop'=>'UC[\w-]{22}', 'ytinfo'=>'[a-zA-Z0-9_-]{11}',
+        'ttinfo'=>'@[A-Za-z0-9_.]{1,32}/video/[0-9]{15,22}',
+        'ttcompare'=>'(?:'.$handle.')(?:,(?:'.$handle.')){0,3}',
+        'igprofiles'=>'(?:'.$handle.')(?:,(?:'.$handle.')){0,3}',
+        'igposts'=>$handle, 'threads'=>$handle, 'igpreview'=>'[A-Za-z0-9_-]{5,32}',
+        'xpost'=>'[A-Za-z0-9_]{1,15}/status/[1-9][0-9]{0,19}',
+        'bskyprofile'=>$domain, 'bskyfeeds'=>$domain, 'bskytop'=>$domain,
+        'mastofeed'=>'[A-Za-z0-9_]{1,50}(?:@'.$domain.')?', 'mastotags'=>'[\p{L}\p{N}_]{1,60}',
+        'mastodiscuss'=>'[1-9][0-9]{0,23}', 'gitreleases'=>$repo, 'gitcontributors'=>$repo,
+        'mediumtag'=>'[a-zA-Z0-9][a-zA-Z0-9-]{0,63}', 'mediumauthor'=>'[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,63}',
+        'substack'=>'[A-Za-z0-9][A-Za-z0-9-]{0,48}',
+        'vimeofeed'=>'[a-zA-Z0-9_-]{1,64}', 'dmfeed'=>'[a-zA-Z0-9_-]{1,64}',
+        'flickr'=>'[\p{L}\p{N}_-]{1,60}', 'companyjobs'=>'[a-zA-Z0-9][a-zA-Z0-9-]{0,62}',
+        'steamgame'=>$id, 'steamreviews'=>$id,'episodes'=>$id, 'showepisodes'=>$id,
+        'moviedetails'=>'tt[0-9]{7,10}', 'citysearch'=>$name, 'airports'=>$point,
+        'airdistance'=>'[A-Z]{3}-[A-Z]{3}', 'wikinear'=>$point,'places'=>$point,
+    ];
+}
+
+/** У любого параметра конечная область значений. Адреса и заголовки внешних запросов не настраиваются. */
+function libraryOptions(string $tool, string $q, int $before): array
+{
+    $meta = trendCatalog()[$tool];
+    $result = [];
+    if (isset($meta['kind'])) {
+        $kind = $_GET['kind'] ?? $meta['kind'][0];
+        if (!in_array($kind, $meta['kind'], true)) {
+            send(400, ['error'=>'Проверьте значение kind в каталоге API.']);
+        }
+        $result['kind'] = $kind;
+    } elseif (isset($_GET['kind'])) {
+        send(400, ['error'=>'Параметр kind не используется в этом методе.']);
+    }
+    if ($tool === 'tgsearch' || $tool === 'tgfeed') {
+        $term = $_GET['term'] ?? '';
+        if (!is_string($term) || !preg_match('/\A[^\p{Cc}]{0,90}\z/u', $term)
+            || ($tool === 'tgsearch' && !preg_match('/\S/u', $term))) {
+            send(400, ['error'=>'Укажите поисковую фразу term до 90 символов.']);
+        }
+        $result['term'] = trim($term);
+        $result['before'] = $before;
+    } elseif (isset($_GET['term'])) {
+        send(400, ['error'=>'Поисковая фраза term доступна в tgsearch и tgfeed.']);
+    }
+    if ($tool==='conferences' && ((int)$q<2013 || (int)$q>(int)gmdate('Y')+1)) {
+        send(400, ['error'=>'Укажите год с 2013 по '.((int)gmdate('Y')+1).'.']);
+    }
+    if ($tool === 'airdistance' && substr($q, 0, 3) === substr($q, 4)) {
+        send(400, ['error'=>'Укажите два разных аэропорта.']);
+    }
+    if (in_array($tool,['airports','places','wikinear'],true) && str_contains($q,',')) {
+        [$lat, $lon] = explode(',', $q);
+        if (abs((float)$lat)>90 || abs((float)$lon)>180) {
+            send(400, ['error'=>'Широта должна быть от −90 до 90, долгота от −180 до 180.']);
+        }
+    }
+    if (in_array($tool,['airports','places','wikinear','citysearch'],true) && preg_match('/^\d{11,}$/D',$q)) {
+        send(400, ['error'=>'Проверьте ID города.']);
+    }
+    return $result;
+}
+
+function timeMetrics(object $entry, int $number): array
+{
+    $date = $entry->date ?? null;
+    $views = $entry->views ?? $entry->views_count ?? null;
+    if (!is_string($date) || !preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d{1,9})?)?(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/D',$date)) {
+        send(422, ['error'=>"В записи $number нужна дата ISO 8601 с часовым поясом."]);
+    }
+    $parsed = date_parse($date);
+    if ($parsed['warning_count'] || $parsed['error_count'] || $parsed['hour']>23
+        || ($views!==null && (!is_int($views) || $views<0 || $views>1_000_000_000_000))) {
+        send(422, ['error'=>"Проверьте дату и число просмотров в записи $number."]);
+    }
+    return ['date'=>$date,'views'=>$views];
+}
+
+function captionInput(object $body): string
+{
+    $format=$body->format ?? '';
+    $text=$body->text ?? '';
+    if (!in_array($format, ['srt','vtt'], true) || !is_string($text)
+        || trim($text)==='' || str_contains($text,"\0") || !str_contains($text,'-->')) {
+        send(422, ['error'=>'Укажите format (srt или vtt) и текст субтитров с таймкодами в поле text.']);
+    }
+    return json_encode(['format'=>$format,'text'=>$text], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+}
+
+/** Скользящее окно по источнику для всех посетителей. В файле храним только метки времени. */
+function libraryGuard(string $dir, string $tool): void
+{
+    $rule = match ($tool) {
+        'places'=>['places', 2, 8],
+        'fbpages'=>['fb-pages', 6, 60],
+        'brandfind','brandlinks','brandaudience'=>['wikidata', 18, 60],
+        'twitch'=>['twitch', 10, 60],
+        'pinboards','pinfeed'=>['pin-feed', 12, 60],
+        'snapprofile','snapspotlight'=>['snap', 15, 60],
+        'bilivideo','bilipopular'=>['bili', 15, 60],
+        'gitsearch','gitreleases','gitcontributors'=>['github', 45, 3600],
+        'podsearch','episodes','albums'=>['itunes', 15, 60],
+        'igprofiles','igposts','igpreview'=>['instagram', 12, 60],
+        'tgfeed','tgchannels'=>['tg-group', 12, 60],
+        default=>null,
+    };
+    if ($rule===null) return;
+    [$group,$limit,$window] = $rule;
+    $fp=fopen($dir.'window-'.$group,'c+');
+    if (!$fp || !flock($fp,LOCK_EX)) {
+        send(503,['error'=>'Источник занят. Повторите запрос позже.']);
+    }
+    $now=time();
+    $state=json_decode(stream_get_contents($fp),true);
+    $active=array_values(array_filter(is_array($state)?$state:[],
+        static fn(mixed $v): bool => is_int($v) && $v>$now-$window && $v<=$now));
+    if (count($active)>=$limit) {
+        $wait=$active[0]+$window-$now;
+        fclose($fp);
+        header('Retry-After: '.$wait);
+        send(429, ['error'=>"Лимит источника. Следующий запрос через $wait с."]);
+    }
+    $active[]=$now;
+    rewind($fp);
+    ftruncate($fp,0);
+    fwrite($fp,json_encode($active,JSON_THROW_ON_ERROR));
+    fclose($fp);
+}

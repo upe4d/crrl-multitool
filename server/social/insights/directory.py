@@ -1,0 +1,254 @@
+"""Сверка публичных идентификаторов с возможностями Мультитула. Только на этапе сборки."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+from urllib.request import urlopen
+
+
+SITE = Path(__file__).resolve().parents[3] / "api/v1/social"
+REPO = "cporter202/social-media-scraping-apis"
+REVISION = "247a39d25b37ed6538db142c71416bbafa9dd440"
+DIGEST = "6d420697eace14077f7756ff83d874d44c3bdf528b2550bbfd1effb3c8ce985e"
+URL = re.compile(r"^\|\s*\[(.+?)\]\(https?://apify\.com/([a-z0-9._~-]+/[a-z0-9._~-]+)[^)]*\)\s*\|",re.I)
+SECTIONS = ["Social Media","Travel","Videos"]
+
+# Темы могут пересекаться. Из каталога используем идентификаторы и номера строк.
+# Название, фильтр, возможности, пробелы, новые методы, ранее подключённые методы.
+GROUPS = [
+    ("Telegram", "telegram",
+     "Поиск по архиву, лента и сравнение до пяти каналов, просмотры и ссылки в постах.",
+     "Нет глобального поиска по всем каналам и полной истории подписчиков.",
+     "tgsearch tgfeed tgchannels tgpost tgtop tglinks posthours domains", "telegram"),
+    ("YouTube", "youtube",
+     "Поиск роликов и каналов, состав плейлиста и популярные видео автора.",
+     "Нет истории просмотров за произвольные даты и выгрузки всех страниц выдачи.",
+     "ytsearch ytchannels ytinfo ytplaylist ytchanneltop", "channel comments subtitles"),
+    ("Instagram", "instagram",
+     "Сравнение до четырёх открытых профилей, последние доступные посты и теги.",
+     "Нет полного архива публикаций, Stories и общей выдачи по геометке.",
+     "igprofiles igposts igpreview", "instagram igvideos"),
+    ("TikTok", "tiktok",
+     "Сравнение авторов и показатели конкретного ролика, если площадка их отдаёт.",
+     "Не собираем все комментарии и историю изменения показателей каждого ролика.",
+     "ttcompare ttinfo", "ttprofile tiktok ttvideos ttcreators"),
+    ("Threads", "threads",
+     "Карточка открытого профиля и опубликованные в ней данные.",
+     "Нет общей ленты автора и дерева ответов по ссылке.",
+     "threads", ""),
+    ("X / Twitter", "twitter|\\btweets?\\b|\\bx\\.com\\b",
+     "Текст и данные отдельного публичного поста, динамика тем.",
+     "Не выгружаем весь архив автора и ветки ответов.",
+     "xpost", "xhistory xrelated xtrends"),
+    ("Facebook", "facebook",
+     "Сравнение подписчиков и обсуждений для открытых страниц, если Facebook вернул их карточки.",
+     "Нет поиска по постам, группам, событиям и Marketplace. Страницы, требующие входа, пропускаются.",
+     "fbpages", ""),
+    ("Бренды и аудитория", "\\bbrands?\\b|\\bcompanies\\b|\\bcompany\\b|\\bfollowers?\\b",
+     "Поиск организации, ссылки на соцсети и доступные замеры подписчиков из Wikidata. Для Facebook есть отдельные карточки.",
+     "Нет непрерывной динамики аудитории на каждый день и списков людей, подписанных на бренд.",
+     "brandfind brandlinks brandaudience fbpages", ""),
+    ("LinkedIn", "linkedin",
+     "Рекламная библиотека и ссылки на организации из Wikidata. Вакансии можно искать в соседнем разделе.",
+     "Нет выгрузки публикаций и вакансий с LinkedIn. В поиске работы используются другие площадки.",
+     "brandlinks", "adslinkedin"),
+    ("Вакансии", "\\bjobs?\\b|careers?|hiring",
+     "Удалённая работа на Jobicy и открытые позиции компаний в Greenhouse и Ashby.",
+     "Нет единого архива закрытых вакансий и истории зарплат.",
+     "jobs companyjobs", ""),
+    ("Reddit", "reddit",
+     "Доступные обсуждения, ссылки, поиск и подборки по сообществам.",
+     "Нет сплошной истории всех комментариев и постов пользователя.",
+     "", "reddit redditlinks redditsearch redditsubs reddittop"),
+    ("Pinterest", "pinterest",
+     "Пины профиля, открытые доски на его первой странице и RSS конкретной доски.",
+     "Нет сквозного поиска по всем пинам и закрытых досок.",
+     "pinboards pinfeed", "pinterest"),
+    ("Bluesky", "bluesky",
+     "Поиск авторов, ленты, публикации профиля и ответы.",
+     "Нет общего поиска по тексту всех постов.",
+     "bskyfind bskyprofile bskyfeeds bskytop", "bluesky bskyreplies"),
+    ("Mastodon", "mastodon",
+     "Поиск авторов и тегов, лента и обсуждение через mastodon.social.",
+     "Посты других серверов видны только после появления на mastodon.social.",
+     "mastofind mastofeed mastodiscuss mastotags", "mastoposts mastolinks"),
+    ("Видео и каналы", "dailymotion|vimeo|peertube",
+     "Ленты Vimeo и Dailymotion, поиск Dailymotion и PeerTube.",
+     "Нет общего поиска по содержанию видеодорожки и полного архива каналов.",
+     "dmsearch dmfeed vimeofeed peersearch", "dailymotion vimeo"),
+    ("Тексты и субтитры", "transcript|subtitle|caption",
+     "Разбор загруженных SRT и VTT, выгрузка текста и таймкодов. Отдельно доступны субтитры YouTube.",
+     "Сама загрузка SRT или VTT не распознаёт речь из видео.",
+     "captiontext", "subtitles"),
+    ("Комментарии", "comments?|replies",
+     "Комментарии YouTube, Hacker News, ответы в Bluesky и Mastodon. Для своих выгрузок есть анализ текста.",
+     "Нет полного обхода комментариев Instagram, TikTok, Facebook и всех уровней ответов YouTube.",
+     "mastodiscuss", "comments bskyreplies hncomments sentiment"),
+    ("Отзывы", "review",
+     "Отзывы на игры Steam и мобильные приложения. Группировка своих оценок по звёздам.",
+     "Нет общей выгрузки отзывов из Google Maps, Airbnb и TripAdvisor.",
+     "steamreviews", "playreviews applereviews reviewstats"),
+    ("Хештеги", "hashtag",
+     "Частота, пары, изменения по периодам и поиск тегов Mastodon.",
+     "Нет единого архива постов по хештегу для всех соцсетей.",
+     "mastotags", "hashtags tagpairs growth tttags"),
+    ("Рекламные библиотеки", "ad[s]? librar|advertising|\\bads\\b",
+     "Открытая часть Google Ads и LinkedIn, сводка по собственной таблице объявлений.",
+     "Нет прямой выдачи Meta Ads Library и расходов конкурентов.",
+     "", "adsgoogle adslinkedin adstats"),
+    ("Блоги и рассылки", "medium\\b|substack|\\bblog[s]?\\b|tumblr",
+     "Свежие публикации Medium по автору и теме, ленты Substack и Tumblr.",
+     "Нет полной истории издания и платных постов.",
+     "mediumtag mediumauthor substack tumblr", ""),
+    ("Новости и поиск", "news|autocomplete|wikipedia|google search|urban ?dictionary",
+     "Публикации по запросу, подсказки Google, статьи Википедии и значения сленга из Urban Dictionary.",
+     "Нет полной истории выдачи Google и платных новостных архивов.",
+     "newssearch suggest wikisearch urban", "googlenews hnsearch"),
+    ("GitHub", "github",
+     "Поиск репозиториев, последние релизы и участники проектов.",
+     "Нет выгрузки всех задач и обсуждений из репозитория в этом разделе.",
+     "gitsearch gitreleases gitcontributors", "gittrends"),
+    ("Фото", "flickr|unsplash|pexels",
+     "Публичная подборка фотографий Flickr по тегу.",
+     "Нет поиска по всем фотобанкам и проверки прав использования каждой фотографии.",
+     "flickr", ""),
+    ("Steam", "\\bsteam\\b",
+     "Поиск по магазину, информация об игре и отзывы на выбранном языке.",
+     "Нет истории цен по магазинам и странам.",
+     "steamsearch steamgame steamreviews", ""),
+    ("Кино и сериалы", "imdb|letterboxd|tvmaze|\\bmovies?\\b",
+     "Поиск по IMDb, данные фильма, эпизоды из TVmaze и открытый кинодневник Letterboxd.",
+     "Нет единого каталога стриминговых платформ и их региональной доступности.",
+     "imdbsearch moviedetails showsearch showepisodes letterboxd", ""),
+    ("Музыка и подкасты", "spotify|soundcloud|apple music|podcast",
+     "Поиск подкастов и альбомов в каталоге Apple, список эпизодов, чарт Spotify.",
+     "Нет полного поиска по Spotify и SoundCloud. Методы возвращают метаданные.",
+     "podsearch episodes albums", "spotifychart podcasts"),
+    ("Города и места", "maps|places|tripadvisor|attraction|tourism",
+     "Поиск города, мест и статей поблизости по координатам или названию.",
+     "Результаты из открытых карт и Википедии не содержат рейтинги и отзывы Google Maps.",
+     "citysearch places wikinear", ""),
+    ("Авиаперелёты", "flight|airport|airline",
+     "Ближайшие аэропорты, прямое расстояние, динамика цен Авиасейлс и доступные тарифы Ryanair.",
+     "Нет расписания рейсов всех авиакомпаний и проверки остатка билетов.",
+     "airports airdistance", "flightyear flightoffers flightdays"),
+    ("Жильё и бронирования", "airbnb|booking|hotel|hostel|vrbo|agoda",
+     "На карте можно найти гостиницы и хостелы в выбранной точке.",
+     "Нет цен за ночь, доступности по датам и карточек жилья из Airbnb и Booking.",
+     "places", ""),
+    ("Snapchat", "snapchat",
+     "Поиск профиля по имени и показатели доступных роликов Spotlight.",
+     "Нет общего поиска по Spotlight и выгрузки Stories.",
+     "snapprofile snapspotlight", ""),
+    ("Twitch", "twitch",
+     "Статус канала, длительность трансляции, название и категория.",
+     "Нет поиска по всем эфирам, истории чата и базы клипов.",
+     "twitch", ""),
+    ("Мессенджеры и сообщества", "discord|whatsapp|skool|wechat",
+     "По коду приглашения Discord можно узнать размер сообщества и сколько участников онлайн.",
+     "Нет выгрузки личных сообщений, списков участников и данных групп WhatsApp и Skool.",
+     "discord", ""),
+    ("Китайские площадки", "xiaohongshu|rednote|douyin|weibo|bilibili",
+     "Статистика видео и список популярных роликов Bilibili.",
+     "Нет общего поиска по роликам Douyin, публикациям Xiaohongshu и Weibo.",
+     "bilipopular bilivideo", ""),
+    ("Мероприятия", "\\bevents?\\b|eventbrite|meetup|\\bconferences?\\b",
+     "Встречи сообщества WordPress по городу и календарь технических конференций по теме. Расписание можно сохранить в формате ICS.",
+     "Нет общего поиска по всем встречам Meetup, Eventbrite и Facebook.",
+     "wpmeetups conferences", ""),
+    ("Приложения", "google play|app store",
+     "Поиск по App Store и Google Play, отзывы и позиции в рейтингах.",
+     "Нет истории установок за каждую дату.",
+     "", "playsearch applesearch playreviews applereviews apprank"),
+    ("Страницы и ссылки", "\\burls?\\b|\\blinks?\\b|domain|\\bwebsites?\\b|linktree",
+     "Ссылки из Telegram и открытых профилей Linktree, разбор доменов из своей выборки.",
+     "Нет универсального обхода сайтов по произвольному адресу.",
+     "linktree tglinks domains", ""),
+    ("Дизайн и фотостоки", "behance|adobe stock|500px|dribbble|shutterstock",
+     "",
+     "Нет поиска по работам Behance, Dribbble и каталогам Adobe Stock. Теги фотографий можно искать во Flickr.",
+     "", "flickr"),
+    ("Маркетплейсы и цены", "amazon|ebay|\\bproducts?\\b|\\bmarketplaces?\\b|ecommerce|shopify",
+     "",
+     "Нет мониторинга цен и наличия товаров сразу на нескольких площадках.",
+     "", ""),
+    ("Объявления о недвижимости", "zillow|realtor|real estate|\\brentals?\\b",
+     "",
+     "Нет поиска объявлений о покупке, аренде жилья и динамике цен на конкретный объект.",
+     "", ""),
+    ("Страницы с подпиской", "patreon|fansly|onlyfans|paywall",
+     "",
+     "Нет выгрузки закрытых публикаций по подписке и статистики чужих выплат.",
+     "", ""),
+    ("Адреса и контакты", "\\be-?mails?\\b|phone|contacts?|leads?",
+     "",
+     "Контакты людей и базы подписчиков не собираем. Доступны ссылки, которые автор разместил в открытом профиле Linktree.",
+     "", "linktree"),
+]
+
+
+def index(raw):
+    if hashlib.sha256(raw).hexdigest() != DIGEST:
+        raise ValueError("Исходный README изменился. Уточните версию и проверьте соответствия.")
+    entries = {}
+    counts = Counter()
+    section = None
+    for line_no, line in enumerate(raw.decode("utf-8").splitlines(),1):
+        if line.startswith("## "):
+            section = line[3:].strip()
+        match = URL.match(line) if section in SECTIONS else None
+        if match:
+            title, slug = match.groups()
+            counts[section] += 1
+            entries.setdefault(slug,(title,section,line_no))
+    trends = {slug for slug,(title,_,_) in entries.items() if "trend" in title.lower()}
+    linked = json.loads((SITE/"alternatives.json").read_text("utf-8"))
+    mapped = {slug for group in linked["groups"] for task in group["tasks"] for slug in task["actors"]}
+    if trends != mapped:
+        raise ValueError("Набор трендов расходится с alternatives.json.")
+    return counts, entries, trends
+
+
+def generate(raw):
+    counts, entries, trends = index(raw)
+    methods=json.loads((SITE/"catalog.json").read_text("utf-8"))
+    rows = sum(counts.values())
+    actors = [[slug,SECTIONS.index(section),line] for slug,(_,section,line) in entries.items() if slug not in trends]
+    grouped = set()
+    added = set()
+    groups = []
+    for name,pattern,scope,gap,new,old in GROUPS:
+        regex = re.compile(pattern, re.I)
+        matching = [i for i,(slug,_,_) in enumerate(actors) if regex.search(entries[slug][0])]
+        if not matching or not set((new+" "+old).split()) <= methods.keys():
+            raise ValueError(name)
+        added.update(new.split())
+        grouped.update(matching)
+        groups.append(dict(name=name,count=len(matching),scope=scope,gap=gap,tools=new.split(),
+                           existing=old.split(),matches=matching))
+    others=sorted(set(range(len(actors))) - grouped)
+    return dict(asOf="2026-12-29",source=f"https://github.com/{REPO}/blob/{REVISION}/README.md",
+                rows=rows,unique=len(entries),duplicates=rows-len(entries),trends=len(trends),remaining=len(actors),
+                sections=SECTIONS,sectionRows=counts,added=len(added),groups=groups,
+                actorFields=["slug","sectionIndex","sourceLine"],actors=actors,other=others)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("readme",nargs="?",type=Path)
+    args=parser.parse_args()
+    if args.readme:
+        raw=args.readme.read_bytes()
+    else:
+        with urlopen(f"https://raw.githubusercontent.com/{REPO}/{REVISION}/README.md",timeout=30) as reply:
+            raw=reply.read(4_000_000)
+    data=generate(raw)
+    (SITE/"directory.json").write_text(json.dumps(data,ensure_ascii=False,separators=(",",":"))+"\n",
+                                       encoding="utf-8",newline="\n")
+    print("Сервисов",data["remaining"],"· Тем",len(data["groups"]),"· Новых методов",data["added"])
+
+
+if __name__ == "__main__":
+    main()

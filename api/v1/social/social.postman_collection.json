@@ -44,6 +44,190 @@
               ]
             }
           }
+        },
+        {
+          "name": "Поиск в канале · tgsearch",
+          "request": {
+            "method": "GET",
+            "description": "Ищет по архиву открытого канала. Внизу можно перейти к предыдущей странице результатов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tgsearch&q=telegram&term=bot",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tgsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "telegram"
+                },
+                {
+                  "key": "term",
+                  "value": "bot"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Лента каналов · tgfeed",
+          "request": {
+            "method": "GET",
+            "description": "До пяти каналов через запятую. Укажите тему для поиска или оставьте поле пустым, чтобы собрать свежие записи по дате.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tgfeed&q=telegram%2Ctrydarkside",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tgfeed"
+                },
+                {
+                  "key": "q",
+                  "value": "telegram,trydarkside"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Сравнение каналов · tgchannels",
+          "request": {
+            "method": "GET",
+            "description": "До пяти каналов через запятую. Среднее и медиана по доступным просмотрам последних постов. Telegram округляет счётчики.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tgchannels&q=telegram%2Cdurov",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tgchannels"
+                },
+                {
+                  "key": "q",
+                  "value": "telegram,durov"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Один пост · tgpost",
+          "request": {
+            "method": "GET",
+            "description": "Текст, дата, просмотры и доступные изображения из открытой публикации.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tgpost&q=telegram%2F400",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tgpost"
+                },
+                {
+                  "key": "q",
+                  "value": "telegram/400"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Популярные посты · tgtop",
+          "request": {
+            "method": "GET",
+            "description": "Рейтинг по просмотрам среди последних публикаций на открытой странице канала.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tgtop&q=telegram",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tgtop"
+                },
+                {
+                  "key": "q",
+                  "value": "telegram"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ссылки из постов · tglinks",
+          "request": {
+            "method": "GET",
+            "description": "Внешние HTTPS-ссылки из последних публикаций. Для каждой есть ссылка на исходный пост.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tglinks&q=telegram",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tglinks"
+                },
+                {
+                  "key": "q",
+                  "value": "telegram"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -409,6 +593,156 @@
               ]
             }
           }
+        },
+        {
+          "name": "Поиск видео · ytsearch",
+          "request": {
+            "method": "GET",
+            "description": "Обычные видео из первой страницы выдачи. Откройте карточку ролика или перейдите к комментариям.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytsearch&q=python+tutorial",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "python tutorial"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Поиск каналов · ytchannels",
+          "request": {
+            "method": "GET",
+            "description": "Найдите канал по названию или теме. В результатах можно сразу открыть его публикации.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytchannels&q=telegram",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytchannels"
+                },
+                {
+                  "key": "q",
+                  "value": "telegram"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "О ролике · ytinfo",
+          "request": {
+            "method": "GET",
+            "description": "Канал, дата, теги, обложка, длительность и просмотры. Набор полей зависит от ролика.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytinfo&q=jNQXAC9IVRw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytinfo"
+                },
+                {
+                  "key": "q",
+                  "value": "jNQXAC9IVRw"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Плейлист · ytplaylist",
+          "request": {
+            "method": "GET",
+            "description": "До 15 видео в порядке открытой ленты YouTube. В длинном плейлисте это только часть роликов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytplaylist&q=PL590L5WQmH8fJ54F369BLDSqIwcs-TCfs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytplaylist"
+                },
+                {
+                  "key": "q",
+                  "value": "PL590L5WQmH8fJ54F369BLDSqIwcs-TCfs"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Популярные видео канала · ytchanneltop",
+          "request": {
+            "method": "GET",
+            "description": "Сравнение по просмотрам среди последних 15 роликов в открытой ленте канала.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ytchanneltop&q=UC_x5XG1OV2P6uZZ5FSM9Ttw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ytchanneltop"
+                },
+                {
+                  "key": "q",
+                  "value": "UC_x5XG1OV2P6uZZ5FSM9Ttw"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -714,6 +1048,66 @@
               ]
             }
           }
+        },
+        {
+          "name": "Статистика ролика · ttinfo",
+          "request": {
+            "method": "GET",
+            "description": "Просмотры, лайки, сохранения, комментарии и репосты из открытой карточки. Если счётчики недоступны, попробуйте плеер.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ttinfo&q=%40_tusya_kiskis%2Fvideo%2F7035722352948186369",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ttinfo"
+                },
+                {
+                  "key": "q",
+                  "value": "@_tusya_kiskis/video/7035722352948186369"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Сравнение авторов · ttcompare",
+          "request": {
+            "method": "GET",
+            "description": "До четырёх открытых профилей через запятую. Среднее число лайков равно общему числу лайков, делённому на число видео.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ttcompare&q=tiktok%2Cnetflix%2Cduolingo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ttcompare"
+                },
+                {
+                  "key": "q",
+                  "value": "tiktok,netflix,duolingo"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -775,6 +1169,96 @@
                 {
                   "key": "q",
                   "value": "art"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Сравнение профилей · igprofiles",
+          "request": {
+            "method": "GET",
+            "description": "До четырёх открытых профилей через запятую. Вовлечённость равна среднему числу лайков и комментариев на пост в процентах от подписчиков. Выборка до шести постов с открытыми счётчиками.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=igprofiles&q=nasa%2Cinstagram%2Cnatgeo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "igprofiles"
+                },
+                {
+                  "key": "q",
+                  "value": "nasa,instagram,natgeo"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Публикации профиля · igposts",
+          "request": {
+            "method": "GET",
+            "description": "До шести записей из открытой карточки, включая закреплённые. Вовлечённость равна сумме лайков и комментариев в процентах от подписчиков.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=igposts&q=nasa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "igposts"
+                },
+                {
+                  "key": "q",
+                  "value": "nasa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Фото и теги поста · igpreview",
+          "request": {
+            "method": "GET",
+            "description": "Доступное изображение, подпись, место и хештеги публикации. Ссылка на изображение временная.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=igpreview&q=CUbHfhpswxt",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "igpreview"
+                },
+                {
+                  "key": "q",
+                  "value": "CUbHfhpswxt"
                 }
               ]
             }
@@ -1059,6 +1543,126 @@
               ]
             }
           }
+        },
+        {
+          "name": "Поиск авторов · bskyfind",
+          "request": {
+            "method": "GET",
+            "description": "Поиск открытых профилей по имени и описанию. Из результата можно перейти к постам.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=bskyfind&q=python",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "bskyfind"
+                },
+                {
+                  "key": "q",
+                  "value": "python"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Карточка автора · bskyprofile",
+          "request": {
+            "method": "GET",
+            "description": "Описание, дата создания, число подписчиков, подписок и публикаций.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=bskyprofile&q=bsky.app",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "bskyprofile"
+                },
+                {
+                  "key": "q",
+                  "value": "bsky.app"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Авторские ленты · bskyfeeds",
+          "request": {
+            "method": "GET",
+            "description": "Какие ленты собрал автор, что в них публикуют и сколько у них отметок «Нравится».",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=bskyfeeds&q=bsky.app",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "bskyfeeds"
+                },
+                {
+                  "key": "q",
+                  "value": "bsky.app"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Популярные публикации · bskytop",
+          "request": {
+            "method": "GET",
+            "description": "До 25 своих постов из последних 75 записей автора. Сортировка по сумме лайков, репостов и ответов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=bskytop&q=bsky.app",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "bskytop"
+                },
+                {
+                  "key": "q",
+                  "value": "bsky.app"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -1214,6 +1818,126 @@
               ]
             }
           }
+        },
+        {
+          "name": "Поиск авторов · mastofind",
+          "request": {
+            "method": "GET",
+            "description": "Поиск по профилям, известным серверу mastodon.social. Нажмите на автора, чтобы открыть его ленту.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=mastofind&q=mozilla",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "mastofind"
+                },
+                {
+                  "key": "q",
+                  "value": "mozilla"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Посты автора · mastofeed",
+          "request": {
+            "method": "GET",
+            "description": "До 30 открытых записей автора без ответов и репостов. Для другого сервера укажите имя вместе с доменом.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=mastofeed&q=Mastodon",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "mastofeed"
+                },
+                {
+                  "key": "q",
+                  "value": "Mastodon"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Обсуждение поста · mastodiscuss",
+          "request": {
+            "method": "GET",
+            "description": "До 80 открытых ответов, видимых на mastodon.social. Для других серверов откройте обсуждение из ленты автора.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=mastodiscuss&q=117824890129817707",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "mastodiscuss"
+                },
+                {
+                  "key": "q",
+                  "value": "117824890129817707"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Поиск хештегов · mastotags",
+          "request": {
+            "method": "GET",
+            "description": "Похожие теги и количество упоминаний за семь дней по данным mastodon.social.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=mastotags&q=python",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "mastotags"
+                },
+                {
+                  "key": "q",
+                  "value": "python"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -1245,6 +1969,66 @@
                 {
                   "key": "q",
                   "value": "pinterest"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Доски профиля · pinboards",
+          "request": {
+            "method": "GET",
+            "description": "Публичные доски на первой странице профиля. Выберите доску в результатах, чтобы посмотреть пины.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=pinboards&q=etsy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "pinboards"
+                },
+                {
+                  "key": "q",
+                  "value": "etsy"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Пины доски · pinfeed",
+          "request": {
+            "method": "GET",
+            "description": "Свежие пины из открытой RSS-ленты доски с датами, описанием и ссылками на миниатюры.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=pinfeed&q=etsy%2Fhome-decor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "pinfeed"
+                },
+                {
+                  "key": "q",
+                  "value": "etsy/home-decor"
                 }
               ]
             }
@@ -1284,6 +2068,36 @@
               ]
             }
           }
+        },
+        {
+          "name": "Видео канала · vimeofeed",
+          "request": {
+            "method": "GET",
+            "description": "Публикации из открытой RSS-ленты канала Vimeo.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=vimeofeed&q=staffpicks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "vimeofeed"
+                },
+                {
+                  "key": "q",
+                  "value": "staffpicks"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -1315,6 +2129,66 @@
                 {
                   "key": "q",
                   "value": "x84sh87"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Поиск видео · dmsearch",
+          "request": {
+            "method": "GET",
+            "description": "До 25 видео по теме с датой, просмотрами и обложкой.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=dmsearch&q=travel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "dmsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "travel"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Видео автора · dmfeed",
+          "request": {
+            "method": "GET",
+            "description": "Публикации из RSS автора. Охват и свежесть зависят от канала.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=dmfeed&q=france24",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "dmfeed"
+                },
+                {
+                  "key": "q",
+                  "value": "france24"
                 }
               ]
             }
@@ -1539,6 +2413,74 @@
               ]
             }
           }
+        },
+        {
+          "name": "Новости по запросу · newssearch",
+          "request": {
+            "method": "GET",
+            "description": "До 50 публикаций с датой и изданием из региональной ленты Google Новостей.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=newssearch&q=%D1%82%D0%B5%D0%BB%D0%B5%D0%B3%D1%80%D0%B0%D0%BC&country=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "newssearch"
+                },
+                {
+                  "key": "q",
+                  "value": "телеграм"
+                },
+                {
+                  "key": "country",
+                  "value": "RU"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Поисковые подсказки · suggest",
+          "request": {
+            "method": "GET",
+            "description": "Варианты продолжения запроса в порядке Google. Число запросов в этом списке не измеряется.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=suggest&q=%D1%82%D0%B5%D0%BB%D0%B5%D0%B3%D1%80%D0%B0%D0%BC&kind=ru",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "suggest"
+                },
+                {
+                  "key": "q",
+                  "value": "телеграм"
+                },
+                {
+                  "key": "kind",
+                  "value": "ru"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -1736,6 +2678,36 @@
               ]
             }
           }
+        },
+        {
+          "name": "Публикация по ссылке · xpost",
+          "request": {
+            "method": "GET",
+            "description": "Текст и автор записи, для которой X разрешает публичное встраивание.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=xpost&q=jack%2Fstatus%2F20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "xpost"
+                },
+                {
+                  "key": "q",
+                  "value": "jack/status/20"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -1806,6 +2778,74 @@
               ]
             }
           }
+        },
+        {
+          "name": "Поиск статей · wikisearch",
+          "request": {
+            "method": "GET",
+            "description": "До 25 статей по фразе, с фрагментом текста, числом слов и датой изменения.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=wikisearch&q=%D0%A2%D0%B5%D0%BB%D0%B5%D0%B3%D1%80%D0%B0%D0%BC&kind=ru",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "wikisearch"
+                },
+                {
+                  "key": "q",
+                  "value": "Телеграм"
+                },
+                {
+                  "key": "kind",
+                  "value": "ru"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Статьи о местах рядом · wikinear",
+          "request": {
+            "method": "GET",
+            "description": "До 30 статей о местах в радиусе 5 км. При совпадении названий берём крупнейший город. Для точного выбора укажите ID.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=wikinear&q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&kind=ru",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "wikinear"
+                },
+                {
+                  "key": "q",
+                  "value": "Москва"
+                },
+                {
+                  "key": "kind",
+                  "value": "ru"
+                }
+              ]
+            }
+          }
         }
       ]
     },
@@ -1837,6 +2877,96 @@
                 {
                   "key": "q",
                   "value": "daily"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Поиск проектов · gitsearch",
+          "request": {
+            "method": "GET",
+            "description": "Публичные репозитории по числу звёзд. Для каждого можно посмотреть версии и участников.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=gitsearch&q=telegram",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "gitsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "telegram"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Релизы · gitreleases",
+          "request": {
+            "method": "GET",
+            "description": "Последние 25 релизов. Скачивания суммируются по файлам релиза и не включают автоматически созданные архивы кода.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=gitreleases&q=yt-dlp%2Fyt-dlp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "gitreleases"
+                },
+                {
+                  "key": "q",
+                  "value": "yt-dlp/yt-dlp"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Участники проекта · gitcontributors",
+          "request": {
+            "method": "GET",
+            "description": "Участники первой страницы GitHub и число их вкладов в проект. Скрыты боты и анонимные записи.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=gitcontributors&q=yt-dlp%2Fyt-dlp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "gitcontributors"
+                },
+                {
+                  "key": "q",
+                  "value": "yt-dlp/yt-dlp"
                 }
               ]
             }
@@ -2490,6 +3620,126 @@
               }
             }
           }
+        },
+        {
+          "name": "Разобрать SRT или VTT · captiontext",
+          "request": {
+            "method": "POST",
+            "description": "Загрузите файл в UTF-8 или вставьте текст с таймкодами. Можно выгрузить реплики в виде текста или субтитров.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=captiontext",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "captiontext"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"format\": \"srt\",\n  \"text\": \"1\\n00:00:01,010 --> 00:00:02,300\\nНачало встречи\\n\\n2\\n00:00:03,000 --> 00:00:04,000\\nВопросы участников\\n\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Частые домены · domains",
+          "request": {
+            "method": "POST",
+            "description": "Считает ссылки и долю публикаций, в которых встречается домен. Вставьте один текст на строку.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=domains",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "domains"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    \"https://tools.crrl.ru/ и https://tools.crrl.ru/social/\",\n    \"https://tools.crrl.ru/ и https://cenpad.ru/\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Активность по часам · posthours",
+          "request": {
+            "method": "POST",
+            "description": "Группирует по часам UTC. Вставьте дату с часовым поясом и число просмотров через табуляцию. Без просмотров посчитаем только публикации.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=posthours",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "posthours"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"date\": \"2026-03-04T12:23:00+03:00\",\n      \"views\": 160\n    },\n    {\n      \"date\": \"2026-03-05T09:00:00Z\"\n    },\n    {\n      \"date\": \"2026-03-05T10:07:00Z\",\n      \"views\": 320\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -2646,6 +3896,1309 @@
                 {
                   "key": "q",
                   "value": "STN-DUB-next"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Threads",
+      "item": [
+        {
+          "name": "Карточка профиля · threads",
+          "request": {
+            "method": "GET",
+            "description": "Описание и округлённые счётчики из публичной карточки Threads.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=threads&q=instagram",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "threads"
+                },
+                {
+                  "key": "q",
+                  "value": "instagram"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PeerTube",
+      "item": [
+        {
+          "name": "Поиск видео · peersearch",
+          "request": {
+            "method": "GET",
+            "description": "Поиск по открытым серверам PeerTube через Sepia Search. Показываем до 25 результатов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=peersearch&q=python",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "peersearch"
+                },
+                {
+                  "key": "q",
+                  "value": "python"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medium",
+      "item": [
+        {
+          "name": "Статьи по теме · mediumtag",
+          "request": {
+            "method": "GET",
+            "description": "Свежие публикации Medium с выбранным тегом. Укажите тег как в адресе страницы.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=mediumtag&q=python",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "mediumtag"
+                },
+                {
+                  "key": "q",
+                  "value": "python"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Статьи автора · mediumauthor",
+          "request": {
+            "method": "GET",
+            "description": "Заголовки, теги и даты из открытой ленты автора.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=mediumauthor&q=NetflixTechBlog",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "mediumauthor"
+                },
+                {
+                  "key": "q",
+                  "value": "NetflixTechBlog"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Substack",
+      "item": [
+        {
+          "name": "Публикации издания · substack",
+          "request": {
+            "method": "GET",
+            "description": "Публикации из RSS на поддомене substack.com. Издания с собственным доменом могут не отдавать ленту.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=substack&q=garymarcus",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "substack"
+                },
+                {
+                  "key": "q",
+                  "value": "garymarcus"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flickr",
+      "item": [
+        {
+          "name": "Фото по тегу · flickr",
+          "request": {
+            "method": "GET",
+            "description": "Последние открытые фотографии по метке. Условия использования смотрите на странице автора.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=flickr&q=landscape",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "flickr"
+                },
+                {
+                  "key": "q",
+                  "value": "landscape"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jobicy",
+      "item": [
+        {
+          "name": "Удалённая работа · jobs",
+          "request": {
+            "method": "GET",
+            "description": "Фильтр по названию, компании, направлению и региону среди 100 последних объявлений Jobicy. Для всех вакансий введите all.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=jobs&q=all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "jobs"
+                },
+                {
+                  "key": "q",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Компании",
+      "item": [
+        {
+          "name": "Вакансии компании · companyjobs",
+          "request": {
+            "method": "GET",
+            "description": "До 150 свежих вакансий из открытой доски работодателя. Вставьте адрес страницы компании на Greenhouse или Ashby.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=companyjobs&q=airbnb&kind=greenhouse",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "companyjobs"
+                },
+                {
+                  "key": "q",
+                  "value": "airbnb"
+                },
+                {
+                  "key": "kind",
+                  "value": "greenhouse"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Steam",
+      "item": [
+        {
+          "name": "Поиск игр · steamsearch",
+          "request": {
+            "method": "GET",
+            "description": "Поиск игр и приложений Steam. Выберите результат, чтобы посмотреть карточку или отзывы.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=steamsearch&q=Portal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "steamsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "Portal"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Об игре · steamgame",
+          "request": {
+            "method": "GET",
+            "description": "Описание, разработчик, жанры и число рекомендаций в американском магазине Steam.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=steamgame&q=620",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "steamgame"
+                },
+                {
+                  "key": "q",
+                  "value": "620"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Отзывы игроков · steamreviews",
+          "request": {
+            "method": "GET",
+            "description": "Свежие отзывы с первой страницы сообщества Steam, рекомендация и время в игре. Даты показаны как на сайте.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=steamreviews&q=620&kind=russian",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "steamreviews"
+                },
+                {
+                  "key": "q",
+                  "value": "620"
+                },
+                {
+                  "key": "kind",
+                  "value": "russian"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apple Podcasts",
+      "item": [
+        {
+          "name": "Поиск подкастов · podsearch",
+          "request": {
+            "method": "GET",
+            "description": "Поиск шоу по названию или теме. Откройте выпуски прямо из результатов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=podsearch&q=science&country=US",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "podsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "science"
+                },
+                {
+                  "key": "country",
+                  "value": "US"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Выпуски подкаста · episodes",
+          "request": {
+            "method": "GET",
+            "description": "До 35 выпусков с датой, длительностью и кратким описанием. Для просмотра откройте страницу выпуска.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=episodes&q=1200361736&country=US",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "episodes"
+                },
+                {
+                  "key": "q",
+                  "value": "1200361736"
+                },
+                {
+                  "key": "country",
+                  "value": "US"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apple Music",
+      "item": [
+        {
+          "name": "Поиск альбомов · albums",
+          "request": {
+            "method": "GET",
+            "description": "Сведения об альбомах, исполнителях, жанрах и числе треков из каталога Apple.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=albums&q=Radiohead&country=US",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "albums"
+                },
+                {
+                  "key": "q",
+                  "value": "Radiohead"
+                },
+                {
+                  "key": "country",
+                  "value": "US"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Кино",
+      "item": [
+        {
+          "name": "Поиск по IMDb · imdbsearch",
+          "request": {
+            "method": "GET",
+            "description": "Подсказки IMDb по названию фильма или сериала. Из выдачи можно перейти к актёрам и рейтингу.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=imdbsearch&q=Matrix",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "imdbsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "Matrix"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Карточка фильма · moviedetails",
+          "request": {
+            "method": "GET",
+            "description": "Режиссёр, актёры, жанр и рейтинг из каталога Cinemeta. Укажите ID IMDb или ссылку на фильм.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=moviedetails&q=tt0133093",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "moviedetails"
+                },
+                {
+                  "key": "q",
+                  "value": "tt0133093"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TVmaze",
+      "item": [
+        {
+          "name": "Поиск сериалов · showsearch",
+          "request": {
+            "method": "GET",
+            "description": "Найдите сериал по оригинальному названию и откройте список серий. Рейтинг и дата премьеры по TVmaze.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=showsearch&q=Sherlock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "showsearch"
+                },
+                {
+                  "key": "q",
+                  "value": "Sherlock"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Сезоны и серии · showepisodes",
+          "request": {
+            "method": "GET",
+            "description": "До 500 обычных серий по порядку с датой выхода, длительностью и рейтингом TVmaze.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=showepisodes&q=82",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "showepisodes"
+                },
+                {
+                  "key": "q",
+                  "value": "82"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Города",
+      "item": [
+        {
+          "name": "Поиск города · citysearch",
+          "request": {
+            "method": "GET",
+            "description": "Справочник GeoNames с разными вариантами названий. Выберите город, чтобы найти аэропорты или места рядом.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=citysearch&q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "citysearch"
+                },
+                {
+                  "key": "q",
+                  "value": "Москва"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Аэропорты",
+      "item": [
+        {
+          "name": "Поиск аэропортов · airports",
+          "request": {
+            "method": "GET",
+            "description": "Коды IATA и ICAO, координаты и часовой пояс. Для города покажем аэропорты в радиусе 150 км, включая небольшие.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=airports&q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "airports"
+                },
+                {
+                  "key": "q",
+                  "value": "Москва"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Расстояние между аэропортами · airdistance",
+          "request": {
+            "method": "GET",
+            "description": "Кратчайшее расстояние по поверхности Земли и часовые пояса аэропортов. Фактический маршрут полёта может быть длиннее.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=airdistance&q=SVO-LED",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "airdistance"
+                },
+                {
+                  "key": "q",
+                  "value": "SVO-LED"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "OpenStreetMap",
+      "item": [
+        {
+          "name": "Места рядом · places",
+          "request": {
+            "method": "GET",
+            "description": "До 35 мест из выборки OpenStreetMap в радиусе 2 км. Для точного поиска укажите ID города или координаты.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=places&q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&kind=museum",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "places"
+                },
+                {
+                  "key": "q",
+                  "value": "Москва"
+                },
+                {
+                  "key": "kind",
+                  "value": "museum"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Facebook",
+      "item": [
+        {
+          "name": "Сравнение страниц · fbpages",
+          "request": {
+            "method": "GET",
+            "description": "До трёх открытых страниц. Если Facebook недоступен, ищем точное совпадение в Wikidata и показываем источник. Число подписчиков и обсуждений в этом случае неизвестно.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=fbpages&q=NASA%2CMeta%2CMicrosoft",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "fbpages"
+                },
+                {
+                  "key": "q",
+                  "value": "NASA,Meta,Microsoft"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Snapchat",
+      "item": [
+        {
+          "name": "Профиль автора · snapprofile",
+          "request": {
+            "method": "GET",
+            "description": "Описание, число подписчиков и дата обновления публичного профиля. Из результата можно перейти к роликам Spotlight.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=snapprofile&q=nasa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "snapprofile"
+                },
+                {
+                  "key": "q",
+                  "value": "nasa"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ролики Spotlight · snapspotlight",
+          "request": {
+            "method": "GET",
+            "description": "Просмотры, лайки, комментарии и репосты роликов, которые автор показывает в открытом профиле.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=snapspotlight&q=nasa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "snapspotlight"
+                },
+                {
+                  "key": "q",
+                  "value": "nasa"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Discord",
+      "item": [
+        {
+          "name": "Аудитория сервера · discord",
+          "request": {
+            "method": "GET",
+            "description": "По открытой ссылке-приглашению покажем описание и примерное число участников, в том числе онлайн. Вступать в сообщество не нужно.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=discord&q=python",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "discord"
+                },
+                {
+                  "key": "q",
+                  "value": "python"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Twitch",
+      "item": [
+        {
+          "name": "Статус трансляции · twitch",
+          "request": {
+            "method": "GET",
+            "description": "Заголовок и категория канала, идёт ли эфир и сколько он длится. Данные могут отставать на 15 минут.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=twitch&q=nasa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "twitch"
+                },
+                {
+                  "key": "q",
+                  "value": "nasa"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Linktree",
+      "item": [
+        {
+          "name": "Ссылки из профиля · linktree",
+          "request": {
+            "method": "GET",
+            "description": "До 100 видимых ссылок, их подписи и домены. Подходит для сверки переходов между площадками.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=linktree&q=khanacademy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "linktree"
+                },
+                {
+                  "key": "q",
+                  "value": "khanacademy"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tumblr",
+      "item": [
+        {
+          "name": "Записи блога · tumblr",
+          "request": {
+            "method": "GET",
+            "description": "Последние записи, даты и теги из открытой RSS-ленты Tumblr.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tumblr&q=staff",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tumblr"
+                },
+                {
+                  "key": "q",
+                  "value": "staff"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Letterboxd",
+      "item": [
+        {
+          "name": "Кинодневник · letterboxd",
+          "request": {
+            "method": "GET",
+            "description": "Публичные записи и списки из RSS. Если автор указал день просмотра и оценку по пятибалльной шкале, они будут в отдельных столбцах.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=letterboxd&q=dave",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "letterboxd"
+                },
+                {
+                  "key": "q",
+                  "value": "dave"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bilibili",
+      "item": [
+        {
+          "name": "Популярные видео · bilipopular",
+          "request": {
+            "method": "GET",
+            "description": "По 20 роликов на странице. Выберите страницу с 1 по 50, чтобы сравнить просмотры, лайки и сохранения.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=bilipopular&q=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "bilipopular"
+                },
+                {
+                  "key": "q",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Статистика видео · bilivideo",
+          "request": {
+            "method": "GET",
+            "description": "Название, автор, длительность и счётчики по ссылке на конкретный ролик Bilibili.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=bilivideo&q=BV1xx411c7mD",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "bilivideo"
+                },
+                {
+                  "key": "q",
+                  "value": "BV1xx411c7mD"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Urban Dictionary",
+      "item": [
+        {
+          "name": "Словарь сленга · urban",
+          "request": {
+            "method": "GET",
+            "description": "Значения и примеры из пользовательского словаря на английском. Встречается ненормативная лексика.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=urban&q=debugging",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "urban"
+                },
+                {
+                  "key": "q",
+                  "value": "debugging"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "WordPress",
+      "item": [
+        {
+          "name": "Встречи и WordCamp · wpmeetups",
+          "request": {
+            "method": "GET",
+            "description": "До 30 встреч сообщества WordPress рядом с городом. Время показано в часовом поясе устройства. Расписание можно сохранить в календарь.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=wpmeetups&q=Berlin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "wpmeetups"
+                },
+                {
+                  "key": "q",
+                  "value": "Berlin"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confs.tech",
+      "item": [
+        {
+          "name": "Календарь конференций · conferences",
+          "request": {
+            "method": "GET",
+            "description": "Конференции по теме и году с 2013 года. Есть даты, место, язык и сроки подачи докладов. События можно сохранить в календарь.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=conferences&q=2027&kind=javascript",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "conferences"
+                },
+                {
+                  "key": "q",
+                  "value": "2027"
+                },
+                {
+                  "key": "kind",
+                  "value": "javascript"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wikidata",
+      "item": [
+        {
+          "name": "Поиск организации · brandfind",
+          "request": {
+            "method": "GET",
+            "description": "Найдите запись по названию и сверьте описание. Из результата можно перейти к публичным аккаунтам организации или к замерам аудитории.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=brandfind&q=Microsoft",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "brandfind"
+                },
+                {
+                  "key": "q",
+                  "value": "Microsoft"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Соцсети организации · brandlinks",
+          "request": {
+            "method": "GET",
+            "description": "Ссылки на аккаунты из Wikidata. Проверяйте владельца на самой площадке. Карточки физических лиц исключены.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=brandlinks&q=Q23548",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "brandlinks"
+                },
+                {
+                  "key": "q",
+                  "value": "Q23548"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "История подписчиков · brandaudience",
+          "request": {
+            "method": "GET",
+            "description": "Датированные замеры из Wikidata по отдельным площадкам. Между замерами возможны большие перерывы.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=brandaudience&q=Q23548",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "brandaudience"
+                },
+                {
+                  "key": "q",
+                  "value": "Q23548"
                 }
               ]
             }

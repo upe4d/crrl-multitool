@@ -6,9 +6,9 @@
   <meta name="description" content="Публикации, тренды, комментарии, отзывы и реклама. Поиск по площадкам, анализ текстов и экспорт в CSV или JSON.">
   <title>Соцсети и аналитика · Мультитул</title>
   <link rel="icon" type="image/png" sizes="192x192" href="/pwa/avatar-192.png?v=20261108-1">
-  <link rel="stylesheet" href="style.css?v=29i">
+  <link rel="stylesheet" href="style.css?v=29m">
   <script defer src="lib/papaparse.min.js"></script>
-  <script type="module" src="app.js?v=29i"></script>
+  <script type="module" src="app.js?v=29m"></script>
 </head>
 <body>
 <main>
@@ -16,8 +16,9 @@
     <a class="home" href="/"><span aria-hidden="true">←</span> Мультитул</a>
     <div class="row links">
       <a href="https://github.com/cporter202/social-media-scraping-apis" target="_blank" rel="noopener noreferrer">Каталог на GitHub ↗</a>
-      <a class="source-link" href="#reference">81 сервис и аналоги</a>
-      <a class="api-link" href="#api">Документация API</a>
+      <a class="directory-link" href="#directory">Карта задач</a>
+      <a class="source-link" href="#reference" aria-label="Аналоги для трендов">Тренды<span> и аналоги</span></a>
+      <a class="api-link" href="#api" aria-label="Документация API"><span>Документация </span>API</a>
     </div>
   </header>
   <div class="titlebar">
@@ -40,6 +41,8 @@
         <form id="request">
           <div class="args">
             <label id="qWrap"><span id="label"></span><input id="q" required maxlength="500" autocomplete="off" spellcheck="false"></label>
+            <label id="termWrap" hidden>Поиск по тексту<input id="term" type="search" maxlength="90" autocomplete="off"></label>
+            <label id="kindWrap" hidden><span id="kindLabel"></span><select id="kind"></select></label>
             <label id="optionWrap" hidden><span id="optionName"></span><select id="option"></select></label>
             <label id="monthWrap" hidden>Когда лететь<select id="month">
               <option value="now">В этом месяце</option>
@@ -48,6 +51,7 @@
             </select></label>
             <label id="countryWrap" hidden><span id="countryLabel">Страна</span><select id="country"></select></label>
             <label id="cursorWrap" hidden>До поста №<input id="cursor" inputmode="numeric" pattern="[1-9][0-9]{0,9}" maxlength="10" title="Положительный ID поста" placeholder="Любой"></label>
+            <label id="captionImport" hidden>Файл субтитров в UTF-8<input id="captionFile" type="file" accept=".vtt,.srt,text/vtt,application/x-subrip"></label>
             <div class="pairs" id="texts" hidden>
               <label id="beforeWrap">Предыдущая выборка<textarea id="past" rows="4" placeholder="Один пост на строку"></textarea></label>
               <label><span id="linesLabel"></span><textarea rows="4" id="lines"></textarea></label>
@@ -112,6 +116,25 @@
         <button id="history" hidden>Посты раньше</button>
       </div>
     </section>
+    <details class="fold" id="directory">
+      <summary>Карта задач <span>За пределами трендов</span></summary>
+      <div class="ref-line">
+        <p id="directoryNote">Сопоставляем сервисы из каталога GitHub с возможностями Мультитула.</p>
+        <input type="search" id="taskFilter" placeholder="Например, Telegram или отзывы" aria-label="Найти площадку, задачу или сервис" aria-controls="taskGrid">
+      </div>
+      <div class="row" id="directoryModes" role="group" aria-label="Отбор задач"></div>
+      <div class="row directory-feedback">
+        <p id="directoryCount" role="status"></p>
+        <select id="directorySection" hidden aria-label="Раздел исходного каталога" aria-controls="taskGrid"><option value="">Все разделы</option></select>
+        <button id="directoryCsv" type="button" class="quiet" aria-label="Скачать список исходных сервисов выбранных тем в CSV" disabled>CSV</button>
+      </div>
+      <div id="taskGrid"></div>
+      <div class="row docs-links">
+        <a href="/api/v1/social/directory.json" download>Карта задач в JSON</a>
+        <a id="snapshot" target="_blank" rel="noopener noreferrer" href="https://github.com/cporter202/social-media-scraping-apis">Снимок каталога на GitHub ↗</a>
+      </div>
+      <p class="ref-note">Число рядом с площадкой показывает, сколько внешних сервисов упоминают её в названии. Один сервис может входить в несколько тем. Методы Мультитула решают отдельные задачи, их можно открыть с примером запроса.</p>
+    </details>
     <details class="fold" id="reference">
       <summary>Тренды и бесплатные аналоги <span>81 позиция в каталоге</span></summary>
       <div class="ref-line">
@@ -132,26 +155,37 @@
     <summary>Документация API <span id="total"></span></summary>
     <div class="row docs-links">
       <a href="/api/v1/social/">Методы JSON</a>
-      <a href="/api/v1/social/alternatives.json" download>Аналоги в JSON</a>
+      <a href="/api/v1/social/alternatives.json" download>Тренды в JSON</a>
+      <a href="/api/v1/social/directory.json" download>Карта задач в JSON</a>
       <a href="/api/v1/social/openapi.json" download>Скачать OpenAPI</a>
       <a href="/api/v1/social/social.postman_collection.json" download>Коллекция Postman</a>
       <a href="/api/v1/social/multitool-social-php.zip" download>Скачать PHP-клиент и примеры</a>
       <a href="https://github.com/upe4d/crrl-multitool/tree/main/server/social" target="_blank" rel="noopener noreferrer">Примеры PHP ↗</a>
     </div>
     <div class="docgrid">
-      <section><h3>Открытые данные</h3><p>Ключ не нужен. До 30 запросов в минуту с одного IP. GET возвращает <code>tool</code>, <code>q</code>, <code>fetchedAt</code> в UTC и массив <code>items</code>. Кеш до 10 минут. Время получения может отличаться от даты данных.</p></section>
-      <section><h3>История Telegram</h3><p>Подставьте <code>next_before_id</code> в <code>before_id</code>. Следующая страница содержит посты со строго меньшим ID. Остановитесь при <code>null</code>. Сохраняйте связку канала и ID. <a href="/api/v1/social/?tool=telegram&amp;q=trydarkside&amp;before_id=7019">Пример страницы</a></p></section>
-      <section><h3>Анализ текста</h3><p>POST принимает <code>application/json</code> с массивом <code>items</code>. Для <code>growth</code> нужен и <code>previous</code>. До 500 записей на массив, 4 000 символов на текст и 512 КиБ на запрос. Ответ содержит <code>summary</code>. Тон текста определён приблизительно.</p></section>
+      <section><h3>Открытые данные</h3><p>Ключ не нужен. До 30 запросов в минуту с одного IP. У отдельных источников свои лимиты. При перегрузке поиска Википедии или хештегов Mastodon <code>stale=true</code> отмечает копию за последний час. Её время указано в <code>fetchedAt</code>. GET возвращает <code>tool</code>, <code>q</code>, <code>fetchedAt</code> в UTC и массив <code>items</code>. Кеш до 10 минут. Время получения может отличаться от даты данных.</p></section>
+      <section><h3>История Telegram</h3><p>У <code>telegram</code> и <code>tgsearch</code> подставьте <code>next_before_id</code> в <code>before_id</code>. Следующая страница содержит посты со строго меньшим ID. Остановитесь при <code>null</code>. Сохраняйте связку канала и ID. <a href="/api/v1/social/?tool=telegram&amp;q=trydarkside&amp;before_id=7019">Пример страницы</a></p></section>
+      <section><h3>Анализ текста</h3><p>Для выборок POST принимает <code>application/json</code> с массивом <code>items</code>. Для <code>growth</code> нужен и <code>previous</code>. До 500 записей на массив, 4 000 символов на текст и 512 КиБ на запрос. Ответ содержит <code>summary</code>. Тон текста определён приблизительно.</p></section>
       <section><h3>История трендов</h3><p>Для <code>xhistory</code> и <code>xrelated</code> передайте тему в <code>q</code> и регион в <code>country</code>. По умолчанию выбрана тема на первом месте. В <code>xcompare</code> укажите два разных региона, например <a href="/api/v1/social/?tool=xcompare&amp;q=RU-moscow&amp;country=RU-saint-petersburg">Москву и Санкт-Петербург</a>. В <code>redditday</code> передавайте дату <code>YYYY-MM-DD</code> в UTC. Без даты откроется последний выпуск.</p></section>
       <section><h3>Показатели публикаций</h3><p>Метод <code>poststats</code> принимает целые <code>views</code>, <code>likes</code> и <code>comments</code>. Поле <code>text</code> необязательно. Лайки и комментарии делятся на просмотры, результат выражен в процентах. При нуле просмотров он равен <code>null</code>.</p></section>
+      <section><h3>Поиск в каналах</h3><p>В <code>tgsearch</code> укажите канал в <code>q</code> и поисковую фразу в <code>term</code>. Для нескольких каналов передайте до пяти имён через запятую в <code>tgfeed</code>. В нём фраза необязательна. <a href="/api/v1/social/?tool=tgsearch&amp;q=telegram&amp;term=bot">Пример поиска</a></p></section>
+      <section><h3>Субтитры и даты</h3><p>В <code>captiontext</code> отправьте <code>format</code> (srt или vtt) и <code>text</code> с таймкодами. В <code>posthours</code> у записи должен быть <code>date</code> ISO 8601 с часовым поясом. Укажите <code>views</code>, если знаете число просмотров.</p></section>
+      <section><h3>Дополнительные фильтры</h3><p>Параметр <code>kind</code> задаёт тему конференции, тип места, площадку вакансий или язык. Список значений есть в <a href="/api/v1/social/catalog.json">каталоге методов</a>. <a href="/api/v1/social/?tool=places&amp;q=Москва&amp;kind=museum">Музеи рядом с центром Москвы</a></p></section>
       <section><h3>Ограничения</h3><p>В Telegram <code>images</code> содержит временные ссылки, <code>views_count</code> может быть пустым или округлённым при <code>views_approximate=true</code>. Поиск рекламы зависит от открытой части библиотек. Пустая выборка не подтверждает отсутствие кампаний.</p></section>
     </div>
     <div class="row"><input type="search" id="apiFilter" aria-label="Найти метод API" placeholder="Метод, площадка или задача"></div>
     <div id="methods"></div>
-    <p>Ошибки возвращают <code>error</code>. 400 и 422 — проверьте данные, 405 — метод, 413 — размер, 415 — тип содержимого. При 429 подождите указанное в <code>Retry-After</code> число секунд. Коды 502, 503 и 504 означают сбой источника, занятость сервиса или таймаут.</p>
+    <p>Ошибки возвращают <code>error</code>. 400 — проверьте запрос, 422 — проверьте записи или доступность страницы, 405 — метод, 413 — размер, 415 — тип содержимого. При 429 подождите указанное в <code>Retry-After</code> число секунд. Коды 502, 503 и 504 означают сбой источника, занятость сервиса или таймаут.</p>
   </details>
   <footer>
     <span>Библиотеки и данные</span>
+    <a href="https://github.com/yaph/geonamescache">GeoNamesCache</a>
+    <a href="https://github.com/mborsetti/airportsdata">AirportsData</a>
+    <a href="https://github.com/tkarabela/pysubs2">pysubs2</a>
+    <a href="https://www.geonames.org/">GeoNames</a>
+    <a href="https://www.openstreetmap.org/copyright">© Участники OpenStreetMap</a>
+    <a href="https://jobicy.com/">Вакансии Jobicy</a>
+    <a href="https://www.tvmaze.com/api">TVmaze (CC BY-SA)</a>
     <a href="https://github.com/JoMingyu/google-play-scraper">Google Play Scraper</a>
     <a href="https://github.com/social-freak-ltd/adscope">Adscope</a>
     <a href="https://github.com/cjhutto/vaderSentiment">VADER</a>

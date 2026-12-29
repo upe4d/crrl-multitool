@@ -7,9 +7,10 @@ if (!defined('MT_SOCIAL_API')) {
 }
 
 require_once __DIR__.'/trends.php';
+require_once __DIR__.'/library.php';
 
 const INPUT_BYTES = 524288;
-const ANALYZERS = ['sentiment', 'reviewstats', 'hashtags', 'growth', 'adstats', 'topicmatch', 'tagpairs', 'poststats'];
+const ANALYZERS = ['sentiment', 'reviewstats', 'hashtags', 'growth', 'adstats', 'topicmatch', 'tagpairs', 'poststats', 'domains', 'posthours', 'captiontext'];
 const STORES = ['playreviews', 'applereviews', 'playsearch', 'applesearch'];
 const AD_LIBRARIES = ['adsgoogle', 'adslinkedin'];
 const GLOBAL_FEEDS = [
@@ -17,12 +18,17 @@ const GLOBAL_FEEDS = [
     'bskytrends', 'reddittop', 'producthunt', 'mastolinks', 'mastoposts', 'ytdaily', 'yttrailers',
 ];
 
-function insightPatterns(): array
+function insightQueryPattern(): string
+{
+    return '[\p{L}\p{N}][\p{L}\p{N}\p{M} ._+#&@\'-]{0,69}';
+}
+
+function insightPatterns(array $library=[]): array
 {
     $tag = '(?=[\p{L}\p{N}_]*\p{L})[\p{L}\p{N}_]{1,60}';
-    $query = '[\p{L}\p{N}][\p{L}\p{N}\p{M} ._+#&@\'-]{0,69}';
+    $query = insightQueryPattern();
     $regions = '(?:RU|US|GB|DE|FR|KZ)';
-    return array_fill_keys(GLOBAL_FEEDS, 'all') + trendPatterns($query) + [
+    return array_fill_keys(GLOBAL_FEEDS, 'all') + trendPatterns($query) + $library + [
         'googlenews'=>'(?:RU|US|GB|DE|FR)', 'apprank'=>$regions, 'podcasts'=>$regions,
         'ytregional'=>'(?:RU|US|GB|DE|FR)', 'ttcreators'=>'(?:ALL|RU|US)',
         'gittrends'=>'(?:daily|weekly|monthly)', 'wikitop'=>'(?:ru|en|de|fr|es)',
@@ -37,7 +43,7 @@ function insightCountry(string $tool): string
 {
     $allowed = in_array($tool, STORES, true) ? ['RU','US','DE','GB','KZ'] :
         (in_array($tool, AD_LIBRARIES, true) ? ['US','GB','DE','FR'] : []);
-    if (in_array($tool,['xhistory','xrelated','xcompare'],true)) {
+    if (in_array($tool,['xhistory','xrelated','xcompare','newssearch','podsearch','episodes','albums'],true)) {
         $allowed = trendCatalog()[$tool]['country'];
     }
     $country = $_GET['country'] ?? ($allowed[0] ?? '');
@@ -60,6 +66,10 @@ function analysisRows(mixed $rows, string $tool, string $field): array
         }
         if (!is_object($entry)) {
             send(422, ['error'=>"Проверьте запись $number в $field."]);
+        }
+        if ($tool === 'posthours') {
+            $result[] = timeMetrics($entry, $number);
+            continue;
         }
         $row = [];
         $fields = $tool==='adstats' ? ['text','advertiser','format','cta','status'] : ['text'];
@@ -104,6 +114,9 @@ function analysisInput(string $tool): string
     if (!is_object($body)) {
         send(400, ['error'=>'Нужен корректный объект JSON.']);
     }
+    if ($tool==='captiontext') {
+        return captionInput($body);
+    }
     $clean = ['items'=>analysisRows($body->items ?? null,$tool,'items')];
     if ($tool==='growth') {
         $clean['previous'] = analysisRows($body->previous ?? null,$tool,'previous');
@@ -111,7 +124,7 @@ function analysisInput(string $tool): string
     return json_encode($clean, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 }
 
-function runInsight(string $tool, string $q, string $region, ?string $input, string $dir): array
+function runInsight(string $tool, string $q, string $region, ?string $input, string $dir, ?array $options = null, ?string $cacheFile = null): array
 {
     $home='/opt/mt-insights29/';
     $isAds = in_array($tool, AD_LIBRARIES, true);
@@ -133,6 +146,9 @@ function runInsight(string $tool, string $q, string $region, ?string $input, str
     $args = $isAds ? ['/usr/bin/node',$home.'adlib/ads.mjs'] : [$home.'bin/python','-I',$home.'adlib/worker.py'];
     // Без shell и переменных приложения. POST передаётся по трубе, без временных файлов.
     $cmd = array_merge(['/usr/bin/timeout','-k','2','18'],$args,[$tool,$q,$region]);
+    if ($options !== null) {
+        $cmd[] = json_encode((object)$options, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+    }
     $proc = proc_open($cmd, [['pipe','r'],['pipe','w'],['file','/dev/null','a']], $pipes,
         $home.'adlib', ['PATH'=>'/usr/bin:/bin','LANG'=>'C.UTF-8','HOME'=>'/nonexistent']);
     if (!$proc) {
@@ -143,12 +159,40 @@ function runInsight(string $tool, string $q, string $region, ?string $input, str
     $raw = stream_get_contents($pipes[1],4194304);
     fclose($pipes[1]);
     $code = proc_close($proc);
+    // Ключ файла уже включает параметры и язык. Возвращаем исходную дату и не продлеваем срок копии.
+    if (in_array($code, [8,124,137], true) && $input===null && $cacheFile!==null
+        && in_array($tool,['wikinear','wikisearch','mastotags'],true)
+        && is_file($cacheFile) && filemtime($cacheFile)>time()-3600) {
+        $previous=json_decode((string)file_get_contents($cacheFile),true);
+        if (is_array($previous) && ($previous['tool']??null)===$tool && ($previous['q']??null)===$q
+            && !empty($previous['items']) && is_array($previous['items']) && !empty($previous['fetchedAt'])) {
+            $previous['stale']=true;
+            header('Cache-Control: no-store');
+            send(200,$previous);
+        }
+    }
+    if ($code===8) {
+        header('Retry-After: 30');
+        send(503,['error'=>'Источник занят. Повторите запрос через 30 секунд.']);
+    }
     if ($isAds && $code===4) {
         rewind($guard);
         ftruncate($guard,0);
         fwrite($guard,(string)(time()+60));
         header('Retry-After: 60');
         send(429,['error'=>'Рекламная библиотека временно ограничила доступ. Повторите через минуту.']);
+    }
+    if ($code===4) {
+        header("Retry-After: 60");
+        send(429, ['error'=>'Площадка ограничила частоту запросов. Попробуйте через минуту.']);
+    }
+    if ($code===6) {
+        send(422, ['error'=>$tool==='captiontext'
+            ? 'Проверьте таймкоды субтитров и число реплик. Допустимо от 1 до 5000.'
+            : 'Проверьте формат исходных записей.']);
+    }
+    if ($code===7) {
+        send(422, ['error'=>'Площадка не показывает эти данные публично. Проверьте адрес или выберите другую страницу.']);
     }
     if ($code===124 || $code===137) {
         send(504, ['error'=>'Время ожидания истекло. Повторите запрос позже.']);
@@ -160,7 +204,7 @@ function runInsight(string $tool, string $q, string $region, ?string $input, str
         }
         send(502,['error'=>'Источник не ответил или изменил формат данных. Повторите запрос позже.']);
     }
-    if (!$answer['items'] && $input===null && !$isAds &&
+    if (!$answer['items'] && $input===null && $options===null && !$isAds &&
         !in_array($tool,['playreviews','applereviews','playsearch','applesearch','tagfeed','taghistory','hncomments','hnsearch','bskyreplies',
             'redditday','redditsearch','xhistory','xrelated','tttagrank','xtags','googlehistory','flightyear','flightoffers','flightdays'],true)) {
         send(502,['error'=>'Источник не вернул рейтинг. Повторите запрос позже.']);

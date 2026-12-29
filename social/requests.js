@@ -1,4 +1,4 @@
-import {$,el,button,link,clipboard,tones} from './model.js?v=29h';
+import {$,el,button,link,clipboard,tones} from './model.js?v=29m';
 
 const base=location.origin+'/api/v1/social/';
 export function build(tool,meta,fields={}){
@@ -6,6 +6,8 @@ export function build(tool,meta,fields={}){
   if(meta.method==='POST')return {url:base+'?'+params,body:fields.body||meta.sample};
   params.set('q',fields.q||meta.sample);
   if(meta.country)params.set('country',fields.country||meta.country[0]);
+  if(meta.kind)params.set('kind',fields.kind||meta.kind[0]);
+  if(meta.term!==undefined&&(fields.term||meta.term))params.set('term',fields.term||meta.term);
   if(fields.before)params.set('before_id',fields.before);
   return {url:base+'?'+params};
 }
@@ -55,7 +57,7 @@ function weight([id,m],q){
 export function lookup(catalog,key){
   const q=key.trim().toLocaleLowerCase('ru').replaceAll('ё','е');
   return Object.entries(catalog).filter(([id,m])=>{
-    const tokens=[id,m.title,m.platform,m.description,m.label,m.method].join(' ').toLowerCase().replaceAll('ё','е');
+    const tokens=[id,m.title,m.platform,m.aliases,m.description,m.label,m.method].join(' ').toLowerCase().replaceAll('ё','е');
     return q.split(/\s+/).every(word=>tokens.includes(word));
   }).sort((a,b)=>weight(b,q)-weight(a,q));
 }
@@ -105,14 +107,15 @@ function matches(group,words){
   }
   return {...group,tasks,count:tasks.reduce((n,t)=>n+t.actors.length,0)};
 }
-function exampleRow(host,ex,catalog,go){
+export function exampleRow(host,ex,catalog,go,panel='reference'){
   const key=ex.tool, meta=catalog[key], params=new URL(ex.url).searchParams;
   const fields={q:params.get('q'),country:params.get('country')};
   const request=build(key,meta,fields);
   const row=el('div',host,'','task-method');
   const open=button(row,'',()=>{
-    $('#reference').open=false;
-    go(key,key==='tagpairs'?'tags':'charts',true);
+    $('#'+panel).open=false;
+    const group=panel==='reference'?(key==='tagpairs'?'tags':'charts'):null;
+    go(key,group,true);
     if(key==='redditday'&&fields.q==='latest')$('#q').value='';
     if(meta.choices&&meta.choices.includes(fields.q))$('#option').value=fields.q;
     if(meta.country&&meta.country.includes(fields.country))$('#country').value=fields.country;
@@ -156,7 +159,7 @@ export function reference(catalog,go){
     busy=true;
     host.textContent='Загружаем справочник…';
     try{
-      const data=await fetch('/api/v1/social/alternatives.json?v=29h');
+      const data=await fetch('/api/v1/social/alternatives.json?v=29m');
       if(!data.ok)throw Error();
       const {groups}=await data.json();
       let active=groups[0].name,filtered=groups;

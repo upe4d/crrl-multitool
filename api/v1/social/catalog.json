@@ -15,7 +15,8 @@
       "url",
       "views",
       "views_approximate"
-    ]
+    ],
+    "aliases": "телеграм телега тг"
   },
   "channel": {
     "method": "GET",
@@ -29,7 +30,8 @@
       "date",
       "views",
       "url"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "comments": {
     "method": "GET",
@@ -44,7 +46,8 @@
       "votes",
       "replies",
       "url"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "subtitles": {
     "method": "GET",
@@ -57,7 +60,8 @@
       "seconds",
       "text",
       "language"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "ttprofile": {
     "method": "GET",
@@ -73,7 +77,8 @@
       "videos",
       "likes",
       "url"
-    ]
+    ],
+    "aliases": "тикток тик ток"
   },
   "ttfeed": {
     "method": "GET",
@@ -91,7 +96,8 @@
       "replies",
       "reposts",
       "url"
-    ]
+    ],
+    "aliases": "тикток тик ток"
   },
   "tiktok": {
     "method": "GET",
@@ -104,7 +110,8 @@
       "author",
       "text",
       "url"
-    ]
+    ],
+    "aliases": "тикток тик ток"
   },
   "instagram": {
     "method": "GET",
@@ -119,7 +126,8 @@
       "activity",
       "comments",
       "url"
-    ]
+    ],
+    "aliases": "инстаграм инста"
   },
   "reddit": {
     "method": "GET",
@@ -132,7 +140,8 @@
       "text",
       "author",
       "url"
-    ]
+    ],
+    "aliases": "реддит"
   },
   "redditlinks": {
     "method": "GET",
@@ -145,7 +154,8 @@
       "text",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "реддит"
   },
   "bluesky": {
     "method": "GET",
@@ -161,7 +171,8 @@
       "replies",
       "reposts",
       "url"
-    ]
+    ],
+    "aliases": "блюскай"
   },
   "trends": {
     "method": "GET",
@@ -174,7 +185,8 @@
       "text",
       "posts",
       "url"
-    ]
+    ],
+    "aliases": "мастодон"
   },
   "pinterest": {
     "method": "GET",
@@ -187,7 +199,8 @@
       "text",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "пинтерест пинтерэст"
   },
   "vimeo": {
     "method": "GET",
@@ -201,7 +214,8 @@
       "author",
       "seconds",
       "url"
-    ]
+    ],
+    "aliases": "вимео"
   },
   "dailymotion": {
     "method": "GET",
@@ -215,7 +229,8 @@
       "author",
       "seconds",
       "url"
-    ]
+    ],
+    "aliases": "дейлимоушн"
   },
   "hn": {
     "method": "GET",
@@ -230,7 +245,8 @@
       "replies",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "хакер ньюс"
   },
   "googletrends": {
     "method": "GET",
@@ -303,7 +319,8 @@
       "MY",
       "PK",
       "NG"
-    ]
+    ],
+    "aliases": "гугл"
   },
   "googlenews": {
     "method": "GET",
@@ -325,7 +342,8 @@
       "GB",
       "DE",
       "FR"
-    ]
+    ],
+    "aliases": "гугл"
   },
   "tttags": {
     "method": "GET",
@@ -340,7 +358,8 @@
       "growth",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "тикток тик ток"
   },
   "ttsongs": {
     "method": "GET",
@@ -358,7 +377,8 @@
       "growth",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "тикток тик ток"
   },
   "ttsounds": {
     "method": "GET",
@@ -374,7 +394,8 @@
       "videos",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "тикток тик ток"
   },
   "ttcreators": {
     "method": "GET",
@@ -397,7 +418,8 @@
       "RU",
       "US",
       "ALL"
-    ]
+    ],
+    "aliases": "тикток тик ток"
   },
   "ytregional": {
     "method": "GET",
@@ -419,7 +441,8 @@
       "GB",
       "DE",
       "FR"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "ytchart": {
     "method": "GET",
@@ -436,7 +459,8 @@
       "move",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "ytcountries": {
     "method": "GET",
@@ -453,7 +477,8 @@
       "move",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "xtrends": {
     "method": "GET",
@@ -564,7 +589,8 @@
       "US-chicago",
       "US-charlotte",
       "US-el-paso"
-    ]
+    ],
+    "aliases": "твиттер икс"
   },
   "spotifychart": {
     "method": "GET",
@@ -620,7 +646,8 @@
       "stage",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "блюскай"
   },
   "reddittop": {
     "method": "GET",
@@ -636,7 +663,8 @@
       "hours",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "реддит"
   },
   "gittrends": {
     "method": "GET",
@@ -657,7 +685,8 @@
       "daily",
       "weekly",
       "monthly"
-    ]
+    ],
+    "aliases": "гитхаб проекты репозитории"
   },
   "producthunt": {
     "method": "GET",
@@ -671,7 +700,8 @@
       "text",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "продукт хант"
   },
   "apprank": {
     "method": "GET",
@@ -734,7 +764,8 @@
       "posts",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "мастодон"
   },
   "mastoposts": {
     "method": "GET",
@@ -750,7 +781,8 @@
       "reposts",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "мастодон"
   },
   "taghistory": {
     "method": "GET",
@@ -765,7 +797,8 @@
       "posts",
       "accounts",
       "url"
-    ]
+    ],
+    "aliases": "мастодон"
   },
   "tagfeed": {
     "method": "GET",
@@ -781,7 +814,8 @@
       "replies",
       "reposts",
       "url"
-    ]
+    ],
+    "aliases": "мастодон"
   },
   "bskyreplies": {
     "method": "GET",
@@ -797,7 +831,8 @@
       "replies",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "блюскай"
   },
   "hnsearch": {
     "method": "GET",
@@ -812,7 +847,8 @@
       "author",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "хакер ньюс"
   },
   "hncomments": {
     "method": "GET",
@@ -828,7 +864,8 @@
       "replies",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "хакер ньюс"
   },
   "playreviews": {
     "method": "GET",
@@ -923,7 +960,8 @@
       "GB",
       "DE",
       "FR"
-    ]
+    ],
+    "aliases": "линкедин линкед ин"
   },
   "sentiment": {
     "method": "POST",
@@ -1027,7 +1065,8 @@
       "share",
       "delta",
       "new"
-    ]
+    ],
+    "aliases": "аналитика"
   },
   "adstats": {
     "method": "POST",
@@ -1145,7 +1184,8 @@
       "small-business",
       "tech-ai",
       "travel"
-    ]
+    ],
+    "aliases": "тикток тик ток"
   },
   "tttagrank": {
     "method": "GET",
@@ -1179,7 +1219,8 @@
       "small-business",
       "tech-ai",
       "travel"
-    ]
+    ],
+    "aliases": "тикток тик ток"
   },
   "ttengagement": {
     "method": "GET",
@@ -1202,7 +1243,8 @@
       "RU",
       "US",
       "ALL"
-    ]
+    ],
+    "aliases": "тикток тик ток"
   },
   "igvideos": {
     "method": "GET",
@@ -1239,7 +1281,8 @@
       "travel",
       "weddings",
       "wellness"
-    ]
+    ],
+    "aliases": "инстаграм инста"
   },
   "ytvideos": {
     "method": "GET",
@@ -1277,7 +1320,8 @@
       "photography",
       "tech-ai",
       "travel"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "videomix": {
     "method": "GET",
@@ -1305,7 +1349,8 @@
       "music",
       "parenting",
       "travel"
-    ]
+    ],
+    "aliases": "аналитика"
   },
   "ytshorts": {
     "method": "GET",
@@ -1347,7 +1392,8 @@
       "AU",
       "HK",
       "TW"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "ytshorttags": {
     "method": "GET",
@@ -1387,7 +1433,8 @@
       "AU",
       "HK",
       "TW"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "ytrising": {
     "method": "GET",
@@ -1428,7 +1475,8 @@
       "AU",
       "HK",
       "TW"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "ytdaily": {
     "method": "GET",
@@ -1447,7 +1495,8 @@
       "move",
       "snapshot",
       "url"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "yttrailers": {
     "method": "GET",
@@ -1463,7 +1512,8 @@
       "views",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "ютуб ютюб youtube"
   },
   "xday": {
     "method": "GET",
@@ -1576,7 +1626,8 @@
       "US-chicago",
       "US-charlotte",
       "US-el-paso"
-    ]
+    ],
+    "aliases": "твиттер икс"
   },
   "xhistory": {
     "method": "GET",
@@ -1685,7 +1736,8 @@
       "US-chicago",
       "US-charlotte",
       "US-el-paso"
-    ]
+    ],
+    "aliases": "твиттер икс"
   },
   "xtags": {
     "method": "GET",
@@ -1793,7 +1845,8 @@
       "US-chicago",
       "US-charlotte",
       "US-el-paso"
-    ]
+    ],
+    "aliases": "твиттер икс"
   },
   "googlehistory": {
     "method": "GET",
@@ -1817,7 +1870,8 @@
       "fresh",
       "volume",
       "rising"
-    ]
+    ],
+    "aliases": "гугл"
   },
   "googlestories": {
     "method": "GET",
@@ -1890,7 +1944,8 @@
       "MY",
       "PK",
       "NG"
-    ]
+    ],
+    "aliases": "гугл"
   },
   "crosscharts": {
     "method": "GET",
@@ -1912,7 +1967,8 @@
       "GB",
       "DE",
       "FR"
-    ]
+    ],
+    "aliases": "аналитика"
   },
   "redditday": {
     "method": "GET",
@@ -1930,7 +1986,8 @@
       "peak",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "реддит"
   },
   "redditsearch": {
     "method": "GET",
@@ -1948,7 +2005,8 @@
       "peak",
       "date",
       "url"
-    ]
+    ],
+    "aliases": "реддит"
   },
   "redditsubs": {
     "method": "GET",
@@ -1969,7 +2027,8 @@
     "choices": [
       "week",
       "day"
-    ]
+    ],
+    "aliases": "реддит"
   },
   "flightyear": {
     "method": "GET",
@@ -1985,7 +2044,8 @@
       "changePct",
       "text",
       "url"
-    ]
+    ],
+    "aliases": "билеты перелет рейсы iata"
   },
   "flightoffers": {
     "method": "GET",
@@ -2002,7 +2062,8 @@
       "currency",
       "route",
       "url"
-    ]
+    ],
+    "aliases": "билеты перелет рейсы iata"
   },
   "flightdays": {
     "method": "GET",
@@ -2017,7 +2078,8 @@
       "currency",
       "text",
       "url"
-    ]
+    ],
+    "aliases": "билеты перелет рейсы iata"
   },
   "topicmatch": {
     "method": "POST",
@@ -2039,7 +2101,8 @@
       "count",
       "similarity",
       "rowIds"
-    ]
+    ],
+    "aliases": "аналитика"
   },
   "tagpairs": {
     "method": "POST",
@@ -2098,7 +2161,8 @@
       "comments",
       "engagement",
       "rowNumber"
-    ]
+    ],
+    "aliases": "аналитика"
   },
   "xcompare": {
     "method": "GET",
@@ -2303,7 +2367,8 @@
       "US-chicago",
       "US-charlotte",
       "US-el-paso"
-    ]
+    ],
+    "aliases": "твиттер икс"
   },
   "xrelated": {
     "method": "GET",
@@ -2414,6 +2479,1499 @@
       "US-chicago",
       "US-charlotte",
       "US-el-paso"
+    ],
+    "aliases": "твиттер икс"
+  },
+  "tgsearch": {
+    "method": "GET",
+    "platform": "Telegram",
+    "title": "Поиск в канале",
+    "description": "Ищет по архиву открытого канала. Внизу можно перейти к предыдущей странице результатов.",
+    "label": "Канал или ссылка на него",
+    "sample": "telegram",
+    "fields": [
+      "author",
+      "id",
+      "text",
+      "date",
+      "views_count",
+      "views_approximate",
+      "images",
+      "url"
+    ],
+    "term": "bot",
+    "aliases": "телеграм телега тг"
+  },
+  "tgfeed": {
+    "method": "GET",
+    "platform": "Telegram",
+    "title": "Лента каналов",
+    "description": "До пяти каналов через запятую. Укажите тему для поиска или оставьте поле пустым, чтобы собрать свежие записи по дате.",
+    "label": "Каналы",
+    "sample": "telegram,trydarkside",
+    "fields": [
+      "author",
+      "id",
+      "text",
+      "date",
+      "views_count",
+      "views_approximate",
+      "images",
+      "url"
+    ],
+    "term": "",
+    "optionalTerm": true,
+    "aliases": "телеграм телега тг"
+  },
+  "tgchannels": {
+    "method": "GET",
+    "platform": "Telegram",
+    "title": "Сравнение каналов",
+    "description": "До пяти каналов через запятую. Среднее и медиана по доступным просмотрам последних постов. Telegram округляет счётчики.",
+    "label": "Каналы",
+    "sample": "telegram,durov",
+    "fields": [
+      "author",
+      "text",
+      "followers",
+      "videos",
+      "photos",
+      "linkCount",
+      "posts",
+      "avgViews",
+      "medianViews",
+      "date",
+      "url"
+    ],
+    "aliases": "телеграм телега тг"
+  },
+  "tgpost": {
+    "method": "GET",
+    "platform": "Telegram",
+    "title": "Один пост",
+    "description": "Текст, дата, просмотры и доступные изображения из открытой публикации.",
+    "label": "Ссылка на пост",
+    "sample": "telegram/400",
+    "fields": [
+      "author",
+      "id",
+      "text",
+      "date",
+      "views_count",
+      "views_approximate",
+      "images",
+      "url"
+    ],
+    "aliases": "телеграм телега тг"
+  },
+  "tgtop": {
+    "method": "GET",
+    "platform": "Telegram",
+    "title": "Популярные посты",
+    "description": "Рейтинг по просмотрам среди последних публикаций на открытой странице канала.",
+    "label": "Канал или ссылка на него",
+    "sample": "telegram",
+    "fields": [
+      "rank",
+      "author",
+      "id",
+      "text",
+      "date",
+      "views_count",
+      "views_approximate",
+      "images",
+      "url"
+    ],
+    "aliases": "телеграм телега тг"
+  },
+  "tglinks": {
+    "method": "GET",
+    "platform": "Telegram",
+    "title": "Ссылки из постов",
+    "description": "Внешние HTTPS-ссылки из последних публикаций. Для каждой есть ссылка на исходный пост.",
+    "label": "Канал или ссылка на него",
+    "sample": "telegram",
+    "fields": [
+      "text",
+      "domain",
+      "date",
+      "views_count",
+      "postUrl",
+      "url"
+    ],
+    "aliases": "телеграм телега тг"
+  },
+  "ytsearch": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Поиск видео",
+    "description": "Обычные видео из первой страницы выдачи. Откройте карточку ролика или перейдите к комментариям.",
+    "label": "Слово или фраза",
+    "sample": "python tutorial",
+    "fields": [
+      "text",
+      "author",
+      "channelId",
+      "views",
+      "duration",
+      "images",
+      "url"
+    ],
+    "aliases": "ютуб ютюб youtube"
+  },
+  "ytchannels": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Поиск каналов",
+    "description": "Найдите канал по названию или теме. В результатах можно сразу открыть его публикации.",
+    "label": "Название или тема",
+    "sample": "telegram",
+    "fields": [
+      "text",
+      "author",
+      "channelId",
+      "followersLabel",
+      "bio",
+      "url"
+    ],
+    "aliases": "ютуб ютюб youtube"
+  },
+  "ytinfo": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "О ролике",
+    "description": "Канал, дата, теги, обложка, длительность и просмотры. Набор полей зависит от ролика.",
+    "label": "Ссылка на ролик или ID",
+    "sample": "jNQXAC9IVRw",
+    "fields": [
+      "text",
+      "author",
+      "channelId",
+      "views",
+      "lengthSec",
+      "date",
+      "category",
+      "tags",
+      "images",
+      "url"
+    ],
+    "aliases": "ютуб ютюб youtube"
+  },
+  "ytplaylist": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Плейлист",
+    "description": "До 15 видео в порядке открытой ленты YouTube. В длинном плейлисте это только часть роликов.",
+    "label": "Ссылка на плейлист или ID",
+    "sample": "PL590L5WQmH8fJ54F369BLDSqIwcs-TCfs",
+    "fields": [
+      "rank",
+      "text",
+      "author",
+      "date",
+      "views",
+      "ratings",
+      "images",
+      "url"
+    ],
+    "aliases": "ютуб ютюб youtube"
+  },
+  "ytchanneltop": {
+    "method": "GET",
+    "platform": "YouTube",
+    "title": "Популярные видео канала",
+    "description": "Сравнение по просмотрам среди последних 15 роликов в открытой ленте канала.",
+    "label": "Адрес или ID канала UC…",
+    "sample": "UC_x5XG1OV2P6uZZ5FSM9Ttw",
+    "fields": [
+      "rank",
+      "text",
+      "author",
+      "date",
+      "views",
+      "ratings",
+      "images",
+      "url"
+    ],
+    "aliases": "ютуб ютюб youtube"
+  },
+  "ttinfo": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Статистика ролика",
+    "description": "Просмотры, лайки, сохранения, комментарии и репосты из открытой карточки. Если счётчики недоступны, попробуйте плеер.",
+    "label": "Полная ссылка с /video/",
+    "sample": "@_tusya_kiskis/video/7035722352948186369",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "views",
+      "likes",
+      "comments",
+      "reposts",
+      "saves",
+      "lengthSec",
+      "url"
+    ],
+    "aliases": "тикток тик ток"
+  },
+  "ttcompare": {
+    "method": "GET",
+    "platform": "TikTok",
+    "title": "Сравнение авторов",
+    "description": "До четырёх открытых профилей через запятую. Среднее число лайков равно общему числу лайков, делённому на число видео.",
+    "label": "Имена профилей",
+    "sample": "tiktok,netflix,duolingo",
+    "fields": [
+      "author",
+      "text",
+      "followers",
+      "videos",
+      "likes",
+      "avgLikes",
+      "url"
+    ],
+    "aliases": "тикток тик ток"
+  },
+  "igprofiles": {
+    "method": "GET",
+    "platform": "Instagram",
+    "title": "Сравнение профилей",
+    "description": "До четырёх открытых профилей через запятую. Вовлечённость равна среднему числу лайков и комментариев на пост в процентах от подписчиков. Выборка до шести постов с открытыми счётчиками.",
+    "label": "Имена профилей",
+    "sample": "nasa,instagram,natgeo",
+    "fields": [
+      "author",
+      "text",
+      "followers",
+      "posts",
+      "sampleSize",
+      "fanRate",
+      "url"
+    ],
+    "aliases": "инстаграм инста"
+  },
+  "igposts": {
+    "method": "GET",
+    "platform": "Instagram",
+    "title": "Публикации профиля",
+    "description": "До шести записей из открытой карточки, включая закреплённые. Вовлечённость равна сумме лайков и комментариев в процентах от подписчиков.",
+    "label": "Профиль или ссылка",
+    "sample": "nasa",
+    "fields": [
+      "author",
+      "text",
+      "date",
+      "category",
+      "likes",
+      "comments",
+      "fanRate",
+      "images",
+      "url"
+    ],
+    "aliases": "инстаграм инста"
+  },
+  "igpreview": {
+    "method": "GET",
+    "platform": "Instagram",
+    "title": "Фото и теги поста",
+    "description": "Доступное изображение, подпись, место и хештеги публикации. Ссылка на изображение временная.",
+    "label": "Ссылка на пост или Reels",
+    "sample": "CUbHfhpswxt",
+    "fields": [
+      "text",
+      "author",
+      "place",
+      "tags",
+      "images",
+      "url"
+    ],
+    "aliases": "инстаграм инста"
+  },
+  "threads": {
+    "method": "GET",
+    "platform": "Threads",
+    "title": "Карточка профиля",
+    "description": "Описание и округлённые счётчики из публичной карточки Threads.",
+    "label": "Профиль или ссылка",
+    "sample": "instagram",
+    "fields": [
+      "text",
+      "author",
+      "followersLabel",
+      "postsLabel",
+      "bio",
+      "url"
+    ],
+    "aliases": "тредс тредз"
+  },
+  "xpost": {
+    "method": "GET",
+    "platform": "X / Twitter",
+    "title": "Публикация по ссылке",
+    "description": "Текст и автор записи, для которой X разрешает публичное встраивание.",
+    "label": "Адрес публикации",
+    "sample": "jack/status/20",
+    "fields": [
+      "text",
+      "author",
+      "language",
+      "posted",
+      "url"
+    ],
+    "aliases": "твиттер икс"
+  },
+  "dmsearch": {
+    "method": "GET",
+    "platform": "Dailymotion",
+    "title": "Поиск видео",
+    "description": "До 25 видео по теме с датой, просмотрами и обложкой.",
+    "label": "Слово или фраза",
+    "sample": "travel",
+    "fields": [
+      "text",
+      "author",
+      "views",
+      "date",
+      "lengthSec",
+      "images",
+      "url"
+    ],
+    "aliases": "дейлимоушн"
+  },
+  "peersearch": {
+    "method": "GET",
+    "platform": "PeerTube",
+    "title": "Поиск видео",
+    "description": "Поиск по открытым серверам PeerTube через Sepia Search. Показываем до 25 результатов.",
+    "label": "Слово или фраза",
+    "sample": "python",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "views",
+      "lengthSec",
+      "url"
+    ],
+    "aliases": "пиртуб"
+  },
+  "bskyfind": {
+    "method": "GET",
+    "platform": "Bluesky",
+    "title": "Поиск авторов",
+    "description": "Поиск открытых профилей по имени и описанию. Из результата можно перейти к постам.",
+    "label": "Фраза для поиска",
+    "sample": "python",
+    "fields": [
+      "author",
+      "text",
+      "bio",
+      "url"
+    ],
+    "aliases": "блюскай"
+  },
+  "bskyprofile": {
+    "method": "GET",
+    "platform": "Bluesky",
+    "title": "Карточка автора",
+    "description": "Описание, дата создания, число подписчиков, подписок и публикаций.",
+    "label": "Имя или ссылка на профиль",
+    "sample": "bsky.app",
+    "fields": [
+      "text",
+      "author",
+      "bio",
+      "followers",
+      "following",
+      "posts",
+      "date",
+      "url"
+    ],
+    "aliases": "блюскай"
+  },
+  "bskyfeeds": {
+    "method": "GET",
+    "platform": "Bluesky",
+    "title": "Авторские ленты",
+    "description": "Какие ленты собрал автор, что в них публикуют и сколько у них отметок «Нравится».",
+    "label": "Имя или ссылка на профиль",
+    "sample": "bsky.app",
+    "fields": [
+      "text",
+      "author",
+      "likes",
+      "bio",
+      "url"
+    ],
+    "aliases": "блюскай"
+  },
+  "bskytop": {
+    "method": "GET",
+    "platform": "Bluesky",
+    "title": "Популярные публикации",
+    "description": "До 25 своих постов из последних 75 записей автора. Сортировка по сумме лайков, репостов и ответов.",
+    "label": "Имя или ссылка на профиль",
+    "sample": "bsky.app",
+    "fields": [
+      "text",
+      "interactions",
+      "likes",
+      "reposts",
+      "replies",
+      "date",
+      "images",
+      "url"
+    ],
+    "aliases": "блюскай"
+  },
+  "mastofind": {
+    "method": "GET",
+    "platform": "Mastodon",
+    "title": "Поиск авторов",
+    "description": "Поиск по профилям, известным серверу mastodon.social. Нажмите на автора, чтобы открыть его ленту.",
+    "label": "Фраза для поиска",
+    "sample": "mozilla",
+    "fields": [
+      "text",
+      "author",
+      "followers",
+      "posts",
+      "lastPost",
+      "url"
+    ],
+    "aliases": "мастодон"
+  },
+  "mastofeed": {
+    "method": "GET",
+    "platform": "Mastodon",
+    "title": "Посты автора",
+    "description": "До 30 открытых записей автора без ответов и репостов. Для другого сервера укажите имя вместе с доменом.",
+    "label": "Имя или имя@сервер",
+    "sample": "Mastodon",
+    "fields": [
+      "author",
+      "text",
+      "date",
+      "likes",
+      "reposts",
+      "replies",
+      "statusId",
+      "images",
+      "url"
+    ],
+    "aliases": "мастодон"
+  },
+  "mastodiscuss": {
+    "method": "GET",
+    "platform": "Mastodon",
+    "title": "Обсуждение поста",
+    "description": "До 80 открытых ответов, видимых на mastodon.social. Для других серверов откройте обсуждение из ленты автора.",
+    "label": "Ссылка или ID на mastodon.social",
+    "sample": "117824890129817707",
+    "fields": [
+      "author",
+      "text",
+      "date",
+      "likes",
+      "reposts",
+      "replies",
+      "statusId",
+      "images",
+      "url"
+    ],
+    "aliases": "мастодон"
+  },
+  "mastotags": {
+    "method": "GET",
+    "platform": "Mastodon",
+    "title": "Поиск хештегов",
+    "description": "Похожие теги и количество упоминаний за семь дней по данным mastodon.social.",
+    "label": "Часть хештега",
+    "sample": "python",
+    "fields": [
+      "text",
+      "posts",
+      "url"
+    ],
+    "aliases": "мастодон"
+  },
+  "gitsearch": {
+    "method": "GET",
+    "platform": "GitHub",
+    "title": "Поиск проектов",
+    "description": "Публичные репозитории по числу звёзд. Для каждого можно посмотреть версии и участников.",
+    "label": "Фраза для поиска",
+    "sample": "telegram",
+    "fields": [
+      "text",
+      "stars",
+      "forks",
+      "language",
+      "bio",
+      "date",
+      "url"
+    ],
+    "aliases": "гитхаб проекты репозитории"
+  },
+  "gitreleases": {
+    "method": "GET",
+    "platform": "GitHub",
+    "title": "Релизы",
+    "description": "Последние 25 релизов. Скачивания суммируются по файлам релиза и не включают автоматически созданные архивы кода.",
+    "label": "Репозиторий",
+    "sample": "yt-dlp/yt-dlp",
+    "fields": [
+      "text",
+      "version",
+      "date",
+      "files",
+      "downloads",
+      "url"
+    ],
+    "aliases": "гитхаб проекты репозитории"
+  },
+  "gitcontributors": {
+    "method": "GET",
+    "platform": "GitHub",
+    "title": "Участники проекта",
+    "description": "Участники первой страницы GitHub и число их вкладов в проект. Скрыты боты и анонимные записи.",
+    "label": "Репозиторий",
+    "sample": "yt-dlp/yt-dlp",
+    "fields": [
+      "text",
+      "contributions",
+      "url"
+    ],
+    "aliases": "гитхаб проекты репозитории"
+  },
+  "newssearch": {
+    "method": "GET",
+    "platform": "Google",
+    "title": "Новости по запросу",
+    "description": "До 50 публикаций с датой и изданием из региональной ленты Google Новостей.",
+    "label": "Фраза для поиска",
+    "sample": "телеграм",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "url"
+    ],
+    "country": [
+      "RU",
+      "US",
+      "GB",
+      "DE",
+      "FR",
+      "KZ"
+    ],
+    "aliases": "гугл"
+  },
+  "suggest": {
+    "method": "GET",
+    "platform": "Google",
+    "title": "Поисковые подсказки",
+    "description": "Варианты продолжения запроса в порядке Google. Число запросов в этом списке не измеряется.",
+    "label": "Фраза для поиска",
+    "sample": "телеграм",
+    "fields": [
+      "rank",
+      "text",
+      "url"
+    ],
+    "kind": [
+      "ru",
+      "en",
+      "de",
+      "fr",
+      "es"
+    ],
+    "kindLabel": "Язык",
+    "aliases": "гугл"
+  },
+  "mediumtag": {
+    "method": "GET",
+    "platform": "Medium",
+    "title": "Статьи по теме",
+    "description": "Свежие публикации Medium с выбранным тегом. Укажите тег как в адресе страницы.",
+    "label": "Тег",
+    "sample": "python",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "tags",
+      "url"
+    ],
+    "aliases": "медиум блог статьи"
+  },
+  "mediumauthor": {
+    "method": "GET",
+    "platform": "Medium",
+    "title": "Статьи автора",
+    "description": "Заголовки, теги и даты из открытой ленты автора.",
+    "label": "Имя или ссылка на профиль",
+    "sample": "NetflixTechBlog",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "tags",
+      "url"
+    ],
+    "aliases": "медиум блог статьи"
+  },
+  "substack": {
+    "method": "GET",
+    "platform": "Substack",
+    "title": "Публикации издания",
+    "description": "Публикации из RSS на поддомене substack.com. Издания с собственным доменом могут не отдавать ленту.",
+    "label": "Название или адрес на Substack",
+    "sample": "garymarcus",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "tags",
+      "url"
+    ],
+    "aliases": "сабстек рассылка"
+  },
+  "vimeofeed": {
+    "method": "GET",
+    "platform": "Vimeo",
+    "title": "Видео канала",
+    "description": "Публикации из открытой RSS-ленты канала Vimeo.",
+    "label": "Название канала",
+    "sample": "staffpicks",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "url"
+    ],
+    "aliases": "вимео"
+  },
+  "dmfeed": {
+    "method": "GET",
+    "platform": "Dailymotion",
+    "title": "Видео автора",
+    "description": "Публикации из RSS автора. Охват и свежесть зависят от канала.",
+    "label": "Название канала",
+    "sample": "france24",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "url"
+    ],
+    "aliases": "дейлимоушн"
+  },
+  "wikisearch": {
+    "method": "GET",
+    "platform": "Википедия",
+    "title": "Поиск статей",
+    "description": "До 25 статей по фразе, с фрагментом текста, числом слов и датой изменения.",
+    "label": "Фраза для поиска",
+    "sample": "Телеграм",
+    "fields": [
+      "text",
+      "bio",
+      "words",
+      "date",
+      "url"
+    ],
+    "kind": [
+      "ru",
+      "en",
+      "de",
+      "fr",
+      "es"
+    ],
+    "kindLabel": "Язык"
+  },
+  "flickr": {
+    "method": "GET",
+    "platform": "Flickr",
+    "title": "Фото по тегу",
+    "description": "Последние открытые фотографии по метке. Условия использования смотрите на странице автора.",
+    "label": "Метка",
+    "sample": "landscape",
+    "fields": [
+      "text",
+      "date",
+      "tags",
+      "images",
+      "url"
+    ],
+    "aliases": "фликр фотографии"
+  },
+  "jobs": {
+    "method": "GET",
+    "platform": "Jobicy",
+    "title": "Удалённая работа",
+    "description": "Фильтр по названию, компании, направлению и региону среди 100 последних объявлений Jobicy. Для всех вакансий введите all.",
+    "label": "Фраза или all",
+    "sample": "all",
+    "fields": [
+      "text",
+      "company",
+      "region",
+      "category",
+      "date",
+      "expires",
+      "publisher",
+      "url"
+    ],
+    "aliases": "работа вакансии удаленка"
+  },
+  "companyjobs": {
+    "method": "GET",
+    "platform": "Компании",
+    "title": "Вакансии компании",
+    "description": "До 150 свежих вакансий из открытой доски работодателя. Вставьте адрес страницы компании на Greenhouse или Ashby.",
+    "label": "Адрес доски или код компании",
+    "sample": "airbnb",
+    "fields": [
+      "text",
+      "company",
+      "city",
+      "department",
+      "date",
+      "url"
+    ],
+    "kind": [
+      "greenhouse",
+      "ashby"
+    ],
+    "kindLabel": "Доска вакансий",
+    "aliases": "работа вакансии greenhouse ashby"
+  },
+  "steamsearch": {
+    "method": "GET",
+    "platform": "Steam",
+    "title": "Поиск игр",
+    "description": "Поиск игр и приложений Steam. Выберите результат, чтобы посмотреть карточку или отзывы.",
+    "label": "Название",
+    "sample": "Portal",
+    "fields": [
+      "text",
+      "appId",
+      "metascore",
+      "systems",
+      "url"
+    ],
+    "aliases": "стим игры"
+  },
+  "steamgame": {
+    "method": "GET",
+    "platform": "Steam",
+    "title": "Об игре",
+    "description": "Описание, разработчик, жанры и число рекомендаций в американском магазине Steam.",
+    "label": "Ссылка на игру или App ID",
+    "sample": "620",
+    "fields": [
+      "text",
+      "appId",
+      "studio",
+      "genre",
+      "released",
+      "recommendations",
+      "metascore",
+      "bio",
+      "url"
+    ],
+    "aliases": "стим игры"
+  },
+  "steamreviews": {
+    "method": "GET",
+    "platform": "Steam",
+    "title": "Отзывы игроков",
+    "description": "Свежие отзывы с первой страницы сообщества Steam, рекомендация и время в игре. Даты показаны как на сайте.",
+    "label": "Ссылка на игру или App ID",
+    "sample": "620",
+    "fields": [
+      "text",
+      "verdict",
+      "posted",
+      "playHours",
+      "url"
+    ],
+    "kind": [
+      "russian",
+      "english",
+      "german",
+      "french",
+      "spanish"
+    ],
+    "kindLabel": "Язык отзывов",
+    "aliases": "стим игры"
+  },
+  "podsearch": {
+    "method": "GET",
+    "platform": "Apple Podcasts",
+    "title": "Поиск подкастов",
+    "description": "Поиск шоу по названию или теме. Откройте выпуски прямо из результатов.",
+    "label": "Название",
+    "sample": "science",
+    "fields": [
+      "text",
+      "author",
+      "genre",
+      "collectionId",
+      "tracks",
+      "date",
+      "url"
+    ],
+    "country": [
+      "US",
+      "RU",
+      "GB",
+      "KZ",
+      "DE",
+      "FR"
+    ],
+    "aliases": "подкасты выпуски"
+  },
+  "episodes": {
+    "method": "GET",
+    "platform": "Apple Podcasts",
+    "title": "Выпуски подкаста",
+    "description": "До 35 выпусков с датой, длительностью и кратким описанием. Для просмотра откройте страницу выпуска.",
+    "label": "Ссылка на шоу или ID",
+    "sample": "1200361736",
+    "fields": [
+      "text",
+      "show",
+      "date",
+      "lengthSec",
+      "bio",
+      "url"
+    ],
+    "country": [
+      "US",
+      "RU",
+      "GB",
+      "KZ",
+      "DE",
+      "FR"
+    ],
+    "aliases": "подкасты выпуски"
+  },
+  "albums": {
+    "method": "GET",
+    "platform": "Apple Music",
+    "title": "Поиск альбомов",
+    "description": "Сведения об альбомах, исполнителях, жанрах и числе треков из каталога Apple.",
+    "label": "Исполнитель или альбом",
+    "sample": "Radiohead",
+    "fields": [
+      "text",
+      "author",
+      "genre",
+      "collectionId",
+      "tracks",
+      "date",
+      "url"
+    ],
+    "country": [
+      "US",
+      "RU",
+      "GB",
+      "KZ",
+      "DE",
+      "FR"
+    ],
+    "aliases": "эпл мьюзик"
+  },
+  "imdbsearch": {
+    "method": "GET",
+    "platform": "Кино",
+    "title": "Поиск по IMDb",
+    "description": "Подсказки IMDb по названию фильма или сериала. Из выдачи можно перейти к актёрам и рейтингу.",
+    "label": "Название",
+    "sample": "Matrix",
+    "fields": [
+      "text",
+      "imdbId",
+      "year",
+      "cast",
+      "category",
+      "url"
+    ],
+    "aliases": "imdb фильм актеры"
+  },
+  "moviedetails": {
+    "method": "GET",
+    "platform": "Кино",
+    "title": "Карточка фильма",
+    "description": "Режиссёр, актёры, жанр и рейтинг из каталога Cinemeta. Укажите ID IMDb или ссылку на фильм.",
+    "label": "IMDb ID или ссылка",
+    "sample": "tt0133093",
+    "fields": [
+      "text",
+      "imdbId",
+      "year",
+      "cast",
+      "director",
+      "countryName",
+      "genre",
+      "score",
+      "url"
+    ],
+    "aliases": "imdb фильм актеры"
+  },
+  "showsearch": {
+    "method": "GET",
+    "platform": "TVmaze",
+    "title": "Поиск сериалов",
+    "description": "Найдите сериал по оригинальному названию и откройте список серий. Рейтинг и дата премьеры по TVmaze.",
+    "label": "Название",
+    "sample": "Sherlock",
+    "fields": [
+      "text",
+      "showId",
+      "genre",
+      "language",
+      "date",
+      "score",
+      "url"
+    ],
+    "aliases": "сериалы серии сезоны"
+  },
+  "showepisodes": {
+    "method": "GET",
+    "platform": "TVmaze",
+    "title": "Сезоны и серии",
+    "description": "До 500 обычных серий по порядку с датой выхода, длительностью и рейтингом TVmaze.",
+    "label": "Ссылка на TVmaze или ID",
+    "sample": "82",
+    "fields": [
+      "season",
+      "episode",
+      "text",
+      "date",
+      "minutes",
+      "score",
+      "url"
+    ],
+    "aliases": "сериалы серии сезоны"
+  },
+  "citysearch": {
+    "method": "GET",
+    "platform": "Города",
+    "title": "Поиск города",
+    "description": "Справочник GeoNames с разными вариантами названий. Выберите город, чтобы найти аэропорты или места рядом.",
+    "label": "Название или ID GeoNames",
+    "sample": "Москва",
+    "fields": [
+      "text",
+      "cityId",
+      "countryCode",
+      "lat",
+      "lon",
+      "timezone",
+      "url"
+    ],
+    "aliases": "геоданные геокодирование координаты справочник"
+  },
+  "airports": {
+    "method": "GET",
+    "platform": "Аэропорты",
+    "title": "Поиск аэропортов",
+    "description": "Коды IATA и ICAO, координаты и часовой пояс. Для города покажем аэропорты в радиусе 150 км, включая небольшие.",
+    "label": "Город, аэропорт, код или координаты",
+    "sample": "Москва",
+    "fields": [
+      "iata",
+      "text",
+      "city",
+      "countryCode",
+      "icao",
+      "lat",
+      "lon",
+      "timezone",
+      "distanceKm",
+      "center",
+      "url"
+    ],
+    "aliases": "аэропорт iata icao геоданные"
+  },
+  "airdistance": {
+    "method": "GET",
+    "platform": "Аэропорты",
+    "title": "Расстояние между аэропортами",
+    "description": "Кратчайшее расстояние по поверхности Земли и часовые пояса аэропортов. Фактический маршрут полёта может быть длиннее.",
+    "label": "Два кода IATA",
+    "sample": "SVO-LED",
+    "fields": [
+      "text",
+      "origin",
+      "destination",
+      "distanceKm",
+      "originZone",
+      "destinationZone",
+      "firstUrl",
+      "url"
+    ],
+    "aliases": "аэропорт iata icao геоданные"
+  },
+  "places": {
+    "method": "GET",
+    "platform": "OpenStreetMap",
+    "title": "Места рядом",
+    "description": "До 35 мест из выборки OpenStreetMap в радиусе 2 км. Для точного поиска укажите ID города или координаты.",
+    "label": "Город, его ID или координаты",
+    "sample": "Москва",
+    "fields": [
+      "text",
+      "center",
+      "distanceKm",
+      "address",
+      "lat",
+      "lon",
+      "website",
+      "url"
+    ],
+    "kind": [
+      "museum",
+      "art",
+      "sights",
+      "hotel",
+      "hostel",
+      "cafe",
+      "food",
+      "park",
+      "theatre"
+    ],
+    "kindLabel": "Что искать",
+    "aliases": "карты osm музей места рядом"
+  },
+  "wikinear": {
+    "method": "GET",
+    "platform": "Википедия",
+    "title": "Статьи о местах рядом",
+    "description": "До 30 статей о местах в радиусе 5 км. При совпадении названий берём крупнейший город. Для точного выбора укажите ID.",
+    "label": "Город, его ID или координаты",
+    "sample": "Москва",
+    "fields": [
+      "text",
+      "center",
+      "distanceKm",
+      "lat",
+      "lon",
+      "url"
+    ],
+    "kind": [
+      "ru",
+      "en",
+      "de",
+      "fr",
+      "es"
+    ],
+    "kindLabel": "Язык"
+  },
+  "captiontext": {
+    "method": "POST",
+    "platform": "Субтитры",
+    "title": "Разобрать SRT или VTT",
+    "description": "Загрузите файл в UTF-8 или вставьте текст с таймкодами. Можно выгрузить реплики в виде текста или субтитров.",
+    "label": "Текст с таймкодами",
+    "sample": {
+      "format": "srt",
+      "text": "1\n00:00:01,010 --> 00:00:02,300\nНачало встречи\n\n2\n00:00:03,000 --> 00:00:04,000\nВопросы участников\n"
+    },
+    "fields": [
+      "rank",
+      "startMs",
+      "endMs",
+      "text"
+    ],
+    "aliases": "subtitles captions расшифровка srt vtt txt"
+  },
+  "domains": {
+    "method": "POST",
+    "platform": "Ссылки",
+    "title": "Частые домены",
+    "description": "Считает ссылки и долю публикаций, в которых встречается домен. Вставьте один текст на строку.",
+    "label": "Тексты со ссылками",
+    "sample": {
+      "items": [
+        "https://tools.crrl.ru/ и https://tools.crrl.ru/social/",
+        "https://tools.crrl.ru/ и https://cenpad.ru/"
+      ]
+    },
+    "fields": [
+      "text",
+      "occurrences",
+      "posts",
+      "share"
     ]
+  },
+  "posthours": {
+    "method": "POST",
+    "platform": "Публикации",
+    "title": "Активность по часам",
+    "description": "Группирует по часам UTC. Вставьте дату с часовым поясом и число просмотров через табуляцию. Без просмотров посчитаем только публикации.",
+    "label": "Дата и просмотры",
+    "sample": {
+      "items": [
+        {
+          "date": "2026-03-04T12:23:00+03:00",
+          "views": 160
+        },
+        {
+          "date": "2026-03-05T09:00:00Z"
+        },
+        {
+          "date": "2026-03-05T10:07:00Z",
+          "views": 320
+        }
+      ]
+    },
+    "fields": [
+      "text",
+      "posts",
+      "sampleSize",
+      "avgViews",
+      "totalViews"
+    ]
+  },
+  "fbpages": {
+    "method": "GET",
+    "platform": "Facebook",
+    "title": "Сравнение страниц",
+    "description": "До трёх открытых страниц. Если Facebook недоступен, ищем точное совпадение в Wikidata и показываем источник. Число подписчиков и обсуждений в этом случае неизвестно.",
+    "label": "Страницы через запятую",
+    "sample": "NASA,Meta,Microsoft",
+    "fields": [
+      "text",
+      "author",
+      "followers",
+      "talking",
+      "bio",
+      "images",
+      "url",
+      "provider",
+      "website",
+      "recordUrl"
+    ],
+    "aliases": "фейсбук фэйсбук фб"
+  },
+  "snapprofile": {
+    "method": "GET",
+    "platform": "Snapchat",
+    "title": "Профиль автора",
+    "description": "Описание, число подписчиков и дата обновления публичного профиля. Из результата можно перейти к роликам Spotlight.",
+    "label": "Имя или ссылка на профиль",
+    "sample": "nasa",
+    "fields": [
+      "text",
+      "author",
+      "bio",
+      "followers",
+      "date",
+      "images",
+      "url"
+    ],
+    "aliases": "снепчат снапчат спотлайт"
+  },
+  "snapspotlight": {
+    "method": "GET",
+    "platform": "Snapchat",
+    "title": "Ролики Spotlight",
+    "description": "Просмотры, лайки, комментарии и репосты роликов, которые автор показывает в открытом профиле.",
+    "label": "Имя или ссылка на профиль",
+    "sample": "nasa",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "views",
+      "likes",
+      "comments",
+      "reposts",
+      "images",
+      "url"
+    ],
+    "aliases": "снепчат снапчат спотлайт"
+  },
+  "discord": {
+    "method": "GET",
+    "platform": "Discord",
+    "title": "Аудитория сервера",
+    "description": "По открытой ссылке-приглашению покажем описание и примерное число участников, в том числе онлайн. Вступать в сообщество не нужно.",
+    "label": "Код публичного приглашения или ссылка",
+    "sample": "python",
+    "fields": [
+      "text",
+      "members",
+      "onlineMembers",
+      "bio",
+      "url"
+    ],
+    "aliases": "дискорд сервер сообщество"
+  },
+  "twitch": {
+    "method": "GET",
+    "platform": "Twitch",
+    "title": "Статус трансляции",
+    "description": "Заголовок и категория канала, идёт ли эфир и сколько он длится. Данные могут отставать на 15 минут.",
+    "label": "Канал или ссылка на Twitch",
+    "sample": "nasa",
+    "fields": [
+      "text",
+      "author",
+      "live",
+      "category",
+      "uptimeSec",
+      "url"
+    ],
+    "aliases": "твич трансляции стрим"
+  },
+  "linktree": {
+    "method": "GET",
+    "platform": "Linktree",
+    "title": "Ссылки из профиля",
+    "description": "До 100 видимых ссылок, их подписи и домены. Подходит для сверки переходов между площадками.",
+    "label": "Имя или ссылка на профиль",
+    "sample": "khanacademy",
+    "fields": [
+      "text",
+      "domain",
+      "url"
+    ],
+    "aliases": "линктри мультиссылка"
+  },
+  "pinboards": {
+    "method": "GET",
+    "platform": "Pinterest",
+    "title": "Доски профиля",
+    "description": "Публичные доски на первой странице профиля. Выберите доску в результатах, чтобы посмотреть пины.",
+    "label": "Имя или ссылка на профиль",
+    "sample": "etsy",
+    "fields": [
+      "text",
+      "pinsLabel",
+      "board",
+      "images",
+      "url"
+    ],
+    "aliases": "пинтерест пинтерэст"
+  },
+  "pinfeed": {
+    "method": "GET",
+    "platform": "Pinterest",
+    "title": "Пины доски",
+    "description": "Свежие пины из открытой RSS-ленты доски с датами, описанием и ссылками на миниатюры.",
+    "label": "Ссылка на доску или имя/доска",
+    "sample": "etsy/home-decor",
+    "fields": [
+      "text",
+      "date",
+      "board",
+      "images",
+      "url"
+    ],
+    "aliases": "пинтерест пинтерэст"
+  },
+  "tumblr": {
+    "method": "GET",
+    "platform": "Tumblr",
+    "title": "Записи блога",
+    "description": "Последние записи, даты и теги из открытой RSS-ленты Tumblr.",
+    "label": "Имя блога или ссылка",
+    "sample": "staff",
+    "fields": [
+      "text",
+      "author",
+      "date",
+      "tags",
+      "url"
+    ],
+    "aliases": "тамблер тумблер"
+  },
+  "letterboxd": {
+    "method": "GET",
+    "platform": "Letterboxd",
+    "title": "Кинодневник",
+    "description": "Публичные записи и списки из RSS. Если автор указал день просмотра и оценку по пятибалльной шкале, они будут в отдельных столбцах.",
+    "label": "Имя или ссылка на профиль",
+    "sample": "dave",
+    "fields": [
+      "text",
+      "year",
+      "filmRating",
+      "watched",
+      "date",
+      "url"
+    ],
+    "aliases": "леттербокс оценки фильмов"
+  },
+  "bilipopular": {
+    "method": "GET",
+    "platform": "Bilibili",
+    "title": "Популярные видео",
+    "description": "По 20 роликов на странице. Выберите страницу с 1 по 50, чтобы сравнить просмотры, лайки и сохранения.",
+    "label": "Номер страницы",
+    "sample": "1",
+    "fields": [
+      "text",
+      "author",
+      "category",
+      "date",
+      "views",
+      "likes",
+      "comments",
+      "saves",
+      "reposts",
+      "lengthSec",
+      "url"
+    ],
+    "aliases": "билибили"
+  },
+  "bilivideo": {
+    "method": "GET",
+    "platform": "Bilibili",
+    "title": "Статистика видео",
+    "description": "Название, автор, длительность и счётчики по ссылке на конкретный ролик Bilibili.",
+    "label": "Ссылка на видео или BV-код",
+    "sample": "BV1xx411c7mD",
+    "fields": [
+      "text",
+      "author",
+      "category",
+      "date",
+      "views",
+      "likes",
+      "comments",
+      "saves",
+      "reposts",
+      "lengthSec",
+      "url"
+    ],
+    "aliases": "билибили"
+  },
+  "urban": {
+    "method": "GET",
+    "platform": "Urban Dictionary",
+    "title": "Словарь сленга",
+    "description": "Значения и примеры из пользовательского словаря на английском. Встречается ненормативная лексика.",
+    "label": "Слово или фраза на английском",
+    "sample": "debugging",
+    "fields": [
+      "text",
+      "meaning",
+      "usage",
+      "likes",
+      "dislikes",
+      "date",
+      "url"
+    ],
+    "aliases": "словарь сленга"
+  },
+  "wpmeetups": {
+    "method": "GET",
+    "platform": "WordPress",
+    "title": "Встречи и WordCamp",
+    "description": "До 30 встреч сообщества WordPress рядом с городом. Время показано в часовом поясе устройства. Расписание можно сохранить в календарь.",
+    "label": "Город",
+    "sample": "Berlin",
+    "fields": [
+      "text",
+      "category",
+      "place",
+      "date",
+      "endDate",
+      "url"
+    ],
+    "aliases": "митапы вордпресс конференции календарь ics"
+  },
+  "conferences": {
+    "method": "GET",
+    "platform": "Confs.tech",
+    "title": "Календарь конференций",
+    "description": "Конференции по теме и году с 2013 года. Есть даты, место, язык и сроки подачи докладов. События можно сохранить в календарь.",
+    "label": "Год",
+    "sample": "2027",
+    "fields": [
+      "text",
+      "startDay",
+      "endDay",
+      "place",
+      "online",
+      "languages",
+      "cfpEnd",
+      "cfpUrl",
+      "url"
+    ],
+    "kind": [
+      "javascript",
+      "python",
+      "php",
+      "general",
+      "data",
+      "devops",
+      "java",
+      "ios",
+      "android",
+      "kotlin",
+      "leadership",
+      "accessibility",
+      "security",
+      "opensource",
+      "dotnet",
+      "api",
+      "product"
+    ],
+    "kindLabel": "Тема",
+    "aliases": "конференции доклады календарь ics"
+  },
+  "brandfind": {
+    "method": "GET",
+    "platform": "Wikidata",
+    "title": "Поиск организации",
+    "description": "Найдите запись по названию и сверьте описание. Из результата можно перейти к публичным аккаунтам организации или к замерам аудитории.",
+    "label": "Название компании или проекта",
+    "sample": "Microsoft",
+    "fields": [
+      "text",
+      "entityId",
+      "bio",
+      "url"
+    ],
+    "aliases": "викиданные викидата бренды компании"
+  },
+  "brandlinks": {
+    "method": "GET",
+    "platform": "Wikidata",
+    "title": "Соцсети организации",
+    "description": "Ссылки на аккаунты из Wikidata. Проверяйте владельца на самой площадке. Карточки физических лиц исключены.",
+    "label": "Код Q или ссылка на Wikidata",
+    "sample": "Q23548",
+    "fields": [
+      "text",
+      "author",
+      "url"
+    ],
+    "aliases": "викиданные викидата бренды компании"
+  },
+  "brandaudience": {
+    "method": "GET",
+    "platform": "Wikidata",
+    "title": "История подписчиков",
+    "description": "Датированные замеры из Wikidata по отдельным площадкам. Между замерами возможны большие перерывы.",
+    "label": "Код Q или ссылка на Wikidata",
+    "sample": "Q23548",
+    "fields": [
+      "text",
+      "author",
+      "observedOn",
+      "followers",
+      "url"
+    ],
+    "aliases": "викиданные викидата бренды компании"
   }
 }

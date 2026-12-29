@@ -41,7 +41,17 @@ def field(name, tool):
         kind = "integer"
     if name in "dailyViews viewsPerHour sourceRank appearances peak latestRank maxPosts trendScore queriesMin fourHoursAgo position rowNumber rankA rankB difference together observed".split():
         kind = "integer"
-    if name=="comments" and tool in {"ttvideos","tttagrank","igvideos","ytvideos","videomix","redditday","redditsearch","redditsubs","poststats"}:
+    if name in "photos linkCount medianViews lengthSec saves sampleSize following interactions forks files downloads contributions words metascore recommendations tracks year showId season episode minutes cityId startMs endMs totalViews".split():
+        kind = "integer"
+    if name in {"members","onlineMembers","talking","uptimeSec","dislikes"}:
+        kind = "integer"
+    if name in {"live","online"}:
+        kind = "boolean"
+    if name in {"filmRating","fanRate","distanceKm","playHours","lat","lon"}:
+        kind = "number"
+    if name=="ratings" and tool in {"ytplaylist","ytchanneltop"}:
+        kind = "integer"
+    if name=="comments" and tool in {"bilivideo","bilipopular","snapspotlight","ttinfo","igposts","ttvideos","tttagrank","igvideos","ytvideos","videomix","redditday","redditsearch","redditsubs","poststats"}:
         kind = "integer"
     if name in "engagement shareRate price changePct similarity overlap score share beforeShare delta hours seconds".split():
         kind = "number"
@@ -67,15 +77,25 @@ def envelope(tool, meta):
     props = {"tool":{"type":"string","enum":[tool]},"q":{"type":"string","nullable":True},
              "fetchedAt":{"type":"string","format":"date-time"},"items":array(obj(fields)),
              "source":{"type":"string","format":"uri"}}
-    if tool in {"crosscharts","xcompare"}:
+    if tool=="mastotags":
+        props["exactOnly"]={"type":"boolean","description":"Доступен точный тег без похожих вариантов."}
+    if tool in {"wikinear","wikisearch","mastotags"}:
+        props["stale"]={"type":"boolean","description":"При временном сбое выдана копия за последний час. Исходное время в fetchedAt."}
+    if tool in {"fbpages","tgfeed","tgchannels","igprofiles","ttcompare"}:
+        props["unavailable"] = array({"type":"string"})
+    if "kind" in meta:
+        props["kind"]={"type":"string","enum":meta["kind"]}
+    if "term" in meta:
+        props["term"]={"type":"string","maxLength":90}
+    if tool in {"crosscharts","xcompare","fbpages","tgfeed","tgchannels","igprofiles","ttcompare"}:
         props["sources"] = {"type":"object","additionalProperties":{"type":"string","format":"uri"}}
-    if tool in POST:
+    if tool in POST and tool not in {"posthours","domains","captiontext"}:
         props["summary"]={"type":"object","additionalProperties":{"type":"number"}}
         for name in ("topics","negativeTopics"):
             props[name]=array(obj({"text":{"type":"string"},"count":{"type":"integer"}}))
     if "country" in meta:
         props["country"]={"type":"string","enum":meta["country"]}
-    if tool=="telegram":
+    if tool in {"telegram","tgsearch"}:
         props.update({k:{"type":"integer","nullable":True} for k in ("before_id","next_before_id")})
     return {"description":meta["description"],**obj(props,"tool","q","fetchedAt","items")}
 
@@ -83,6 +103,13 @@ def envelope(tool, meta):
 def request_schema(tool):
     text = {"type":"string","maxLength":4000}
     row = {"oneOf":[text,obj({"text":text},"text")]}
+    if tool=="captiontext":
+        return {"title":tool,**obj({"format":{"type":"string","enum":["srt","vtt"]},
+                "text":{"type":"string","minLength":1,"description":"Субтитры с таймкодами, до 5000 реплик."}},"format","text")}
+    if tool=="posthours":
+        views={"type":"integer","minimum":0,"maximum":10**12,"nullable":True}
+        row=obj({"date":{"type":"string","description":"ISO 8601 с часовым поясом, например 2026-03-05T07:21:00Z"},
+                 "views":views,"views_count":views},"date")
     if tool=="poststats":
         fields = {k:{"type":"integer","minimum":0,"maximum":10**12} for k in ("views","likes","comments")}
         row = obj({**fields,"text":text}, *fields)
@@ -110,9 +137,14 @@ def operation(post):
         params += [
             parameter("q","Идентификатор, ключевые слова, страна, период или all. Формат зависит от tool, см. catalog.json.",
                       {"type":"string"},examples={k:{"summary":k,"value":m["sample"]} for k,m in group.items()}),
-            parameter("country","Поиск приложений и отзывы (RU, US, DE, GB, KZ, по умолчанию RU), реклама (US, GB, DE, FR, по умолчанию US), xhistory и xrelated (регион, по умолчанию ALL), xcompare (второй регион). Коды городов чувствительны к регистру, см. catalog.json.",
+            parameter("country","Регион поиска, магазина или рейтинга. Для xcompare это второй регион. Допустимые значения по методам и первый регион по умолчанию указаны в catalog.json.",
                       {"type":"string","enum":sorted({v for m in GET.values() for v in m.get("country",[])})}),
-            parameter("before_id","Telegram. Только посты старше заданного ID.",
+            parameter("kind","Тема конференции, категория места, система вакансий или язык. Допустимые значения зависят от метода.",
+                      {"type":"string","enum":sorted({v for m in GET.values() for v in m.get("kind",[])})},
+                      examples={k:{"summary":k,"value":m["kind"][0]} for k,m in GET.items() if "kind" in m}),
+            parameter("term","Поисковая фраза. Обязательна для tgsearch, необязательна для tgfeed.",
+                      {"type":"string","maxLength":90},example="bot"),
+            parameter("before_id","telegram и tgsearch. Только посты старше заданного ID.",
                       {"type":"integer","minimum":1,"maximum":2147483647})]
     result = [ref("Result_"+k) for k in group]
     if not post:
@@ -120,14 +152,17 @@ def operation(post):
     responses={"200":{"description":"Результат или справочник методов.",
                       "content":{"application/json":{"schema":{"oneOf":result}}}}}
     for code,desc in {400:"Параметры или JSON",405:"HTTP-метод",413:"Запрос больше 512 КиБ",
-                      415:"Ожидается application/json",422:"Формат записей",429:"Лимит, см. Retry-After",
-                      502:"Ошибка источника",503:"Обработчики заняты",504:"Таймаут"}.items():
+                      415:"Ожидается application/json",422:"Неверные записи или нет публичных данных для выбранного объекта",429:"Лимит, см. Retry-After",
+                      502:"Ошибка источника",503:"Обработчики или источник заняты",504:"Таймаут"}.items():
         responses[str(code)]={"description":desc,"content":{"application/json":{"schema":ref("Error")}}}
     responses["429"]["headers"]={"Retry-After":{"schema":{"type":"integer"},"description":"Секунды до повторного запроса."}}
     op={"summary":"Анализ записей" if post else "Открытые данные",
         "operationId":"analyzeSocial" if post else "fetchSocial","parameters":params,"responses":responses,
         "description":"\n\n".join("**"+k+"** · "+v["platform"]+" · "+v["title"]+
-                                  (". q = "+", ".join(v["choices"]) if "choices" in v else "") for k,v in group.items())}
+                                  (". q = "+", ".join(v["choices"]) if "choices" in v else "")+
+                                  (". kind = "+", ".join(v["kind"]) if "kind" in v else "")+
+                                  (". term "+("необязателен" if v.get("optionalTerm") else "обязателен") if "term" in v else "")
+                                  for k,v in group.items())}
     if post:
         op["requestBody"]={"required":True,"content":{"application/json":{
             "schema":{"anyOf":[request_schema(k) for k in group]},
@@ -139,10 +174,10 @@ def spec():
     schemas = {"Error":obj({"error":{"type":"string"}},"error"),
                "Directory":obj({"tools":array({"type":"string"}),"postTools":array({"type":"string"}),
                                 "total":{"type":"integer"},
-                                **{key:{"type":"string","format":"uri"} for key in ("docs","catalog","openapi","postman","phpKit","alternatives")}}, "tools","postTools")}
+                                **{key:{"type":"string","format":"uri"} for key in ("docs","catalog","openapi","postman","phpKit","alternatives","directory")}}, "tools","postTools")}
     schemas.update({"Result_"+k:envelope(k,m) for k,m in CATALOG.items()})
-    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.3.0",
-            "description":"Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous. Подробные примеры в catalog.json."},
+    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.4.0",
+            "description":"Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous, для captiontext передайте format и text. Отдельные источники имеют собственный лимит. Параметры каждого метода в catalog.json."},
             "servers":[{"url":BASE}],"externalDocs":{"url":BASE+"/social/#api"},
             "paths":{PATH:{"get":operation(False),"post":operation(True)}},"components":{"schemas":schemas}}
 
@@ -155,6 +190,10 @@ def collection():
             params["q"] = m["sample"]
             if "country" in m:
                 params["country"] = m["country"][0]
+            if m.get("term"):
+                params["term"] = m["term"]
+            if m.get("kind"):
+                params["kind"] = m["kind"][0]
         request = {"method":m["method"],"description":m["description"],"header":[],
                    "url":{"raw":"{{baseUrl}}"+PATH+"?"+urlencode(params),"host":["{{baseUrl}}"],
                           "path":["api","v1","social",""],"query":[{"key":k,"value":v} for k,v in params.items()]}}
@@ -179,7 +218,7 @@ def write_php_kit():
     intro = intro.replace("[Скачать комплект PHP](multitool-social-php.zip)", "[Обновить комплект PHP]("+BASE+PATH+"multitool-social-php.zip)")
     files = {"README.md": intro.rstrip()+"\n"}
     for path in (source/"Client.php", source/"example.php", ROOT/"catalog.json", ROOT/"alternatives.json",
-                 ROOT/"openapi.json", ROOT/"social.postman_collection.json"):
+                 ROOT/"directory.json", ROOT/"openapi.json", ROOT/"social.postman_collection.json"):
         files[path.name] = path.read_text(encoding="utf-8")
     # Фиксированная дата версии и порядок записей позволяют повторить сборку архива.
     with ZipFile(ROOT/"multitool-social-php.zip", "w") as archive:
@@ -198,11 +237,6 @@ def update_search():
         raise ValueError("Ожидался список инструментов")
     entries = [e for e in entries if e.get("source") != "multitool-social"]
     existing = {row["url"] for row in entries}
-    aliases = {
-        "X / Twitter": "твиттер икс", "YouTube": "ютуб ютюб", "TikTok": "тикток тик ток",
-        "Telegram": "телеграм телега тг", "Instagram": "инстаграм инста", "Reddit": "реддит",
-        "Авиабилеты": "билеты перелет рейсы iata", "Google": "гугл", "Сравнение": "аналитика",
-    }
     for key, meta in CATALOG.items():
         url = "/social/#"+key
         if url in existing:
@@ -211,7 +245,7 @@ def update_search():
         title = meta["title"]
         if platform.casefold() not in title.casefold():
             title = platform+" · "+title
-        words = ["соцсети", "api", "апи", key, aliases.get(platform, "")]
+        words = ["соцсети", "api", "апи", key, meta.get("aliases", "")]
         if key=="xcompare":
             words += ["город города сравнить города Москва Петербург Нью-Йорк регионы"]
         if key=="xrelated":
@@ -222,6 +256,10 @@ def update_search():
             words += ["ролики", "видео"]
         entries.append(dict(title=title, description=meta["description"], url=url,
                             keywords=" ".join(words).strip(), source="multitool-social"))
+    if "/social/#directory" not in existing:
+        entries.append(dict(title="Соцсети · Карта задач", url="/social/#directory",
+                            description="Сопоставление каталога с инструментами Мультитула и примерами API.",
+                            keywords="соцсети каталог аналоги apify github social api",source="multitool-social"))
     content = json.dumps(entries, ensure_ascii=False, indent=2)+"\n"
     if b"\r\n" in previous:
         content = content.replace("\n", "\r\n")

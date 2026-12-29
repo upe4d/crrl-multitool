@@ -15,12 +15,25 @@ final class Client
     private const API = 'https://tools.crrl.ru/api/v1/social/';
 
     /** Публичный GET. У разных методов q задаёт ID, страну, период или слово. */
-    public function fetch(string $tool, string $q='all', ?string $country=null, ?int $beforeId=null): array
-    {
+    public function fetch(
+        string $tool, string $q='all', ?string $country=null, ?int $beforeId=null,
+        ?string $term=null, ?string $kind=null
+    ): array {
         $params = ['tool'=>$tool, 'q'=>$q];
         if ($country!==null) $params['country']=$country;
         if ($beforeId!==null) $params['before_id']=$beforeId;
+        if ($term!==null) $params['term']=$term;
+        if ($kind!==null) $params['kind']=$kind;
         return $this->request($params);
+    }
+
+    /** Для разбора передайте содержимое файла в UTF-8. Чтение файлов остаётся у вызывающей стороны. */
+    public function captions(string $text, string $format='srt'): array
+    {
+        if (!in_array($format, ['srt', 'vtt'], true)) {
+            throw new InvalidArgumentException('Допустимы srt и vtt.');
+        }
+        return $this->request(['tool'=>'captiontext'], ['format'=>$format, 'text'=>$text]);
     }
 
     /** POST. В growth items относится к текущему периоду, previous — к предыдущему. */
@@ -32,14 +45,15 @@ final class Client
     }
 
     /** От новых публикаций к старым. Для следующего запуска сохраните последний ID отдельно для каждого канала. */
-    public function telegram(string $channel, int $maxPages=1, ?int $beforeId=null): \Generator
+    public function telegram(string $channel, int $maxPages=1, ?int $beforeId=null, ?string $term=null): \Generator
     {
         if ($maxPages<1 || $maxPages>25) {
             throw new InvalidArgumentException('За один вызов можно запросить от 1 до 25 страниц.');
         }
+        $tool = $term===null ? 'telegram' : 'tgsearch';
         $seen = [];
         for ($i=0; $i<$maxPages; $i++) {
-            $page = $this->fetch('telegram', $channel, beforeId:$beforeId);
+            $page = $this->fetch($tool, $channel, beforeId:$beforeId, term:$term);
             foreach ($page['items'] as $post) {
                 if (isset($seen[$post['id']])) continue;
                 $seen[$post['id']]=true;

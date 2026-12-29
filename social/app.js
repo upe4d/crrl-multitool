@@ -1,9 +1,10 @@
-import {$,el,button,sections,tones,options,normalize,payload,validate,toLines} from './model.js?v=29h';
-import {build,preview,lookup,docs,reference} from './requests.js?v=29h';
-import {show} from './results.js?v=29i';
+import {$,el,button,sections,tones,options,normalize,payload,validate,toLines} from './model.js?v=29m';
+import {build,preview,lookup,docs,reference} from './requests.js?v=29m';
+import {directory} from './directory.js?v=29m';
+import {show} from './results.js?v=29m';
 
 const form=$('#request'),info=$('#status'),search=$('#find'),choices=$('#matches');
-const inputs=['q','option','cursor','country','month','lines','past'];
+const inputs=['q','option','cursor','country','month','lines','past','term','kind'];
 let catalog,tools,tool,section,source,meta,abort,backup;
 let lastRetry=null;
 const remember=new Map();
@@ -21,6 +22,7 @@ function busy(value){
   form.setAttribute('aria-busy',String(value));
   for(const id of inputs)$('#'+id).disabled=value||$('#'+id).parentElement.hidden;
   $('#restore').disabled=value;
+  $('#captionFile').disabled=value;
 }
 function stop(){
   abort?.abort();
@@ -135,7 +137,23 @@ function select(key,preferred){
   $('#countryLabel').textContent=key==='xcompare'?'Второй регион':
     ['xhistory','xrelated'].includes(key)?'Страна или город':'Страна';
   form.classList.toggle('compare',key==='xcompare');
-  $('#cursorWrap').hidden=tool!=='telegram';
+  $('#termWrap').hidden=meta.term===undefined;
+  $('#term').required=meta.term!==undefined&&!meta.optionalTerm;
+  $('#term').value='';
+  $('#term').placeholder=meta.optionalTerm?'Все публикации':meta.term||'';
+  $('#kindWrap').hidden=!meta.kind;
+  $('#kindLabel').textContent=meta.kindLabel||'Тип';
+  options($('#kind'),meta.kind);
+  if(tool==='places'){
+    const labels={art:'Галереи',food:'Рестораны'};
+    for(const opt of $('#kind').options)if(labels[opt.value])opt.textContent=labels[opt.value];
+  }
+  $('#cursorWrap').hidden=!['telegram','tgsearch'].includes(tool);
+  $('#captionImport').hidden=tool!=='captiontext';
+  $('#captionFile').value='';
+  $('#privacy').textContent=tool==='captiontext'
+    ?'До 5 000 реплик и 512 КиБ на запрос. Текст отправится на сервер только после запуска анализа. Результат не кешируется.'
+    :'До 500 строк на выборку. Текст отправится на сервер только после запуска анализа. Результат не кешируется.';
   $('#cursor').value='';
   $('#texts').hidden=$('#privacy').hidden=!post;
   $('#beforeWrap').hidden=tool!=='growth';
@@ -143,7 +161,7 @@ function select(key,preferred){
   $('#lines').value=$('#past').value='';
   $('#lines').required=post;
   $('#past').required=tool==='growth';
-  $('#lines').placeholder=post?toLines(tool,meta.sample.items):'';
+  $('#lines').placeholder=post?meta.sample.text??toLines(tool,meta.sample.items):'';
   $('#example').hidden=$('#qWrap').hidden&&!post;
   $('#submit').textContent=post?'Анализировать':section.key==='charts'?'Показать':section.key==='ads'?'Найти':'Получить';
   busy(false);
@@ -164,6 +182,12 @@ function load(){
     $('#reference').scrollIntoView();
     return;
   }
+  if(key==='directory'){
+    if(!tool)select('telegram');
+    $('#directory').open=true;
+    $('#directory').scrollIntoView();
+    return;
+  }
   if(key==='api'){
     if(!tool)select('telegram');
     $('#api').open=true;$('#api').scrollIntoView();
@@ -174,7 +198,7 @@ function load(){
 }
 function example(){
   if(meta.method==='POST'){
-    $('#lines').value=toLines(tool,meta.sample.items);
+    $('#lines').value=meta.sample.text??toLines(tool,meta.sample.items);
     $('#past').value=tool==='growth'?toLines(tool,meta.sample.previous):'';
   }else if(meta.choices)$('#option').value=meta.sample;
   else if(tool==='flightdays'){
@@ -184,6 +208,8 @@ function example(){
   else if(['xhistory','xrelated'].includes(tool))$('#q').value='';
   else if(meta.label)$('#q').value=meta.sample;
   if(meta.country)$('#country').value=meta.country[0];
+  if(meta.kind)$('#kind').value=meta.kind[0];
+  $('#term').value=meta.term||'';
   $('#cursor').value='';
   sample();
 }
@@ -191,34 +217,34 @@ function current(){
   if(meta.method==='POST')return {body:payload(tool,$('#lines').value,$('#past').value)};
   const value=meta.choices?$('#option').value:meta.label?normalize(tool,$('#q').value):'all';
   return {q:tool==='flightdays'&&value?value+'-'+$('#month').value:value,
-    country:$('#country').value,before:$('#cursor').value};
+    kind:$('#kind').value,term:$('#term').value.trim(),country:$('#country').value,before:$('#cursor').value};
 }
 function sample(reset=false){
   if(tool==='file')return;
   const fields=current();
-  const useExample=meta.method==='POST'?!fields.body.items.length&&!fields.body.previous?.length:!fields.q;
+  const useExample=fields.body?!fields.body.text&&!fields.body.items?.length&&!fields.body.previous?.length:
+    !fields.q||Boolean(meta.term&&!fields.term);
   preview(tool,meta,build(tool,meta,useExample&&fields.body?{}:fields),useExample,reset);
 }
 function display(data,state){
-  show(data,{convert,history:earlier,drill:(title,region,view)=>{
+  // При переходе в связанный инструмент сохраняем исходную выдачу вместе с фильтром и сортировкой.
+  function jump(key,value,view,region=data.country,preferred=null){
+    if(abort)return;
     const origin={tool,section:section.key,data,state:view,
       fields:Object.fromEntries(inputs.map(id=>[id,$('#'+id).value]))};
-    go('xhistory','charts');
+    go(key,preferred);
     backup=origin;
     $('#restore').hidden=false;
-    $('#q').value=title;
-    $('#country').value=region;
+    $('#q').value=String(value);
+    if(meta.country?.includes(region))$('#country').value=region;
     sample();
     form.requestSubmit();
     $('.work').scrollIntoView({block:'start'});
-  },review:(id,region)=>{
-    go(tool==='playsearch'?'playreviews':'applereviews');
-    $('#q').value=id;
-    if(meta.country.includes(region))$('#country').value=region;
-    sample();
-    form.requestSubmit();
-    $('.work').scrollIntoView({block:'start'});
-  }},state);
+  }
+  show(data,{convert,jump,history:earlier,
+    drill:(title,region,view)=>jump('xhistory',title,view,region,'charts'),
+    review:(id,region,view)=>jump(tool==='playsearch'?'playreviews':'applereviews',id,view,region)
+  },state);
 }
 function convert(key,items,data,state,skipped=0){
   const text=toLines(key,items);
@@ -248,7 +274,7 @@ function restore(){
 }
 function earlier(data,state){
   if(!data.next_before_id)return;
-  request({q:data.q,before:data.next_before_id},data,state);
+  request({q:data.q,term:data.term,before:data.next_before_id},data,state);
 }
 async function request(fields,data=null,state=null){
   if(abort)return;
@@ -293,7 +319,8 @@ async function request(fields,data=null,state=null){
       $('#results').scrollIntoView({block:'start'});
       $('#resultHeading').focus({preventScroll:true});
     }
-    setStatus(result.items.length?'':'Для этого запроса нет записей.');
+    setStatus(result.unavailable?.length?'Нет ответа от части источников. Пропущены '+result.unavailable.join(', ')+'.':
+      result.items.length?'':'Для этого запроса нет записей.');
   }catch(error){
     if(abort===task)setStatus(task.signal.aborted?'Сервис не ответил за 26 секунд.':'Не удалось получить ответ сервиса.',true,retry);
   }finally{
@@ -338,6 +365,20 @@ function finder(){
     }
   });
 }
+async function importCaptions(){
+  const input=$('#captionFile'),file=input.files[0];
+  if(!file)return;
+  if(file.size>524288||!/[.](?:vtt|srt)$/i.test(file.name)){setStatus('Выберите SRT или VTT до 512 КиБ.',true);return}
+  try{
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(tool!=='captiontext'||file!==input.files[0]||abort)return;
+    validate(payload('captiontext',text));
+    $('#lines').value=text;
+    $('#results').hidden=true;
+    sample();
+    setStatus('Текст прочитан. Нажмите «Анализировать», чтобы разобрать реплики.');
+  }catch(e){if(tool==='captiontext')setStatus(e instanceof TypeError?'Нужен файл в кодировке UTF-8.':e.message,true)}
+}
 async function importFile(){
   const file=$('#file').files[0];
   $('#results').hidden=true;
@@ -357,7 +398,7 @@ async function importFile(){
 }
 
 async function start(){
-  const response=await fetch('/api/v1/social/catalog.json?v=29h');
+  const response=await fetch('/api/v1/social/catalog.json?v=29m');
   if(!response.ok)throw Error('catalog');
   catalog=await response.json();
   tools={...catalog,file:{platform:'CSV',title:'Импорт CSV',description:''}};
@@ -370,9 +411,16 @@ async function start(){
   };
   docs(catalog,go);
   reference(catalog,go);
+  directory(catalog,go);
   form.addEventListener('input',()=>sample());
   form.onsubmit=e=>{e.preventDefault();request(current())};
   $('#file').onchange=importFile;
+  $('#captionFile').onchange=importCaptions;
+  $('#q').addEventListener('input',()=>{
+    if(tool!=='companyjobs')return;
+    if($('#q').value.includes('jobs.ashbyhq.com/'))$('#kind').value='ashby';
+    if($('#q').value.includes('greenhouse.io/'))$('#kind').value='greenhouse';
+  });
   $('#example').onclick=example;
   $('#retry').onclick=()=>lastRetry?.();
   $('#cancel').onclick=()=>{stop();setStatus('Запрос отменён.')};
@@ -384,6 +432,7 @@ async function start(){
   });
   window.addEventListener('hashchange',load);
   $('.api-link').onclick=()=>{$('#api').open=true};
+  $('.directory-link').onclick=()=>{if(location.hash==='#directory')load()};
   $('.source-link').onclick=()=>{if(location.hash==='#reference')load()};
   load();
 }

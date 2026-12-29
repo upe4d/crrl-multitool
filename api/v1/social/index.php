@@ -25,7 +25,8 @@ function cacheResult(string $file, array $response): void {
 }
 define('MT_SOCIAL_API', true);
 require_once __DIR__.'/insights.php';
-$insights = insightPatterns();
+$library = libraryPatterns(insightQueryPattern());
+$insights = insightPatterns($library);
 $rules += $extra + $insights;
 header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
@@ -47,6 +48,7 @@ if ($tool==='' && $verb==='GET') {
         'phpKit'=>'https://tools.crrl.ru/api/v1/social/multitool-social-php.zip',
         'catalog'=>'https://tools.crrl.ru/api/v1/social/catalog.json',
         'alternatives'=>'https://tools.crrl.ru/api/v1/social/alternatives.json',
+        'directory'=>'https://tools.crrl.ru/api/v1/social/directory.json',
     ]);
 }
 $post = in_array($tool,ANALYZERS,true);
@@ -65,8 +67,9 @@ checkTrendQuery($tool, $q);
 $country=insightCountry($tool);
 if ($tool==='xcompare' && $q===$country) send(400,['error'=>'Выберите два разных региона.']);
 $before=$_GET['before_id']??null;
-if($before!==null && ($tool!=='telegram'||!is_string($before)||!preg_match('/^[1-9][0-9]{0,9}$/D',$before)||(int)$before>2147483647))send(400,['error'=>'before_id должен быть положительным ID поста Telegram.']);
+if($before!==null && (!in_array($tool,['telegram','tgsearch'],true)||!is_string($before)||!preg_match('/^[1-9][0-9]{0,9}$/D',$before)||(int)$before>2147483647))send(400,['error'=>'before_id должен быть положительным ID поста Telegram.']);
 $before=(int)$before;
+$options = isset($library[$tool]) ? libraryOptions($tool,$q,$before) : null;
 $dir='/var/cache/mt-social29/';
 if(!is_writable($dir)) send(503,['error'=>'Сервис временно недоступен.']);
 // 256 файлов блокировок. Счётчик отдельный для каждого адреса, данные только за текущую минуту.
@@ -91,6 +94,9 @@ fclose($rate);
 // Для X используем один кеш срезов на регион внутри обработчика, без копий по каждой теме.
 $regional=in_array($tool,['xtrends','xday','xtags','xhistory','xrelated','xcompare'],true);
 $key=hash('sha256',json_encode([$tool==='crosscharts'?'v4':'v3',$tool,$q,$country,$before],JSON_THROW_ON_ERROR));
+if ($options!==null) {
+    $key=hash('sha256',$key.json_encode($options,JSON_THROW_ON_ERROR));
+}
 $file=$dir.'data-'.$key;
 if(!$post && !$regional && is_file($file)&&filemtime($file)>time()-600){readfile($file);exit;}
 // Не запускаем больше трёх обработчиков одновременно.
@@ -100,10 +106,17 @@ for($i=0;$i<3;$i++){
 }
 if($i===3)send(503,['error'=>'Все обработчики заняты. Повторите через несколько секунд.']);
 if ($post || isset($insights[$tool])) {
-    $answer = runInsight($tool, $q, $country, $post ? analysisInput($tool) : null, $dir);
+    // Защищаем общие квоты площадок. Чтение из кеша не занимает лимит.
+    if ($options!==null) libraryGuard($dir,$tool);
+    $answer = runInsight($tool, $q, $country, $post ? analysisInput($tool) : null, $dir, $options, $post ? null : $file);
     $response = ['tool'=>$tool,'q'=>$post?null:$q,'fetchedAt'=>gmdate('c')] + $answer;
     if ($country!=='') $response['country']=$country;
-    if (!$post && !$regional && $answer['items']) cacheResult($file, $response);
+    if ($options!==null) {
+        foreach (['kind','term'] as $name) {
+            if (isset($options[$name])) $response[$name]=$options[$name];
+        }
+    }
+    if (!$post && !$regional && $answer['items'] && empty($answer['unavailable'])) cacheResult($file, $response);
     send(200,$response);
 }
 if($tool==='tiktok'){

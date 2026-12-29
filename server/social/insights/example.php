@@ -18,6 +18,47 @@ $place = static fn(string $id): string => str_contains($id, '-') ? strtoupper(su
 $mode = $argv[1] ?? '';
 try {
     switch ($mode) {
+        case 'profiles':
+            // Сначала найдите код через brandfind. Он отличает компанию от её одноимённых продуктов.
+            $data = $client->fetch('brandlinks', $argv[2] ?? 'Q23548');
+            break;
+        case 'audience':
+            $data = $client->fetch('brandaudience', $argv[2] ?? 'Q23548');
+            break;
+        case 'pins':
+            $data = $client->fetch('pinfeed', $argv[2] ?? 'etsy/home-decor');
+            break;
+        case 'conferences':
+            $data = $client->fetch('conferences', $argv[2] ?? '2027', kind:$argv[3] ?? 'javascript');
+            break;
+        case 'tgsearch':
+            $data = iterator_to_array($client->telegram($argv[2] ?? 'telegram', maxPages:2, term:$argv[3] ?? 'bot'), false);
+            break;
+        case 'tgfeed':
+            $data = $client->fetch('tgfeed', $argv[2] ?? 'telegram,trydarkside', term:$argv[3] ?? null);
+            break;
+        case 'hours':
+            // Считаем только записи, у которых есть отметка времени с часовым поясом.
+            $page = $client->fetch('tgfeed', $argv[2] ?? 'telegram,trydarkside');
+            $rows = [];
+            foreach ($page['items'] as $row) {
+                if (!empty($row['date'])) $rows[]=['date'=>$row['date'], 'views'=>$row['views_count']];
+            }
+            if (!$rows) throw new RuntimeException('Нет постов с датой.');
+            $data = $client->analyze('posthours', $rows);
+            break;
+        case 'subtitles':
+            $data = $client->captions("WEBVTT\n\n00:00:00.500 --> 00:00:03.200\nПервая реплика\n", 'vtt');
+            break;
+        case 'places':
+            $data = $client->fetch('places', $argv[2] ?? 'Москва', kind:$argv[3] ?? 'museum');
+            break;
+        case 'company':
+            $data = $client->fetch('companyjobs', $argv[2] ?? 'linear', kind:$argv[3] ?? 'ashby');
+            break;
+        case 'video':
+            $data = $client->fetch('ytsearch', $argv[2] ?? 'python tutorial');
+            break;
         case 'trends':
             // Список актуальных запросов по коду страны.
             $data = $client->fetch('googletrends', strtoupper($argv[2] ?? 'RU'));
@@ -74,7 +115,7 @@ try {
             );
             break;
         default:
-            fwrite(STDERR, "php example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\nphp example.php xhistory top RU\nphp example.php cities RU-moscow RU-saint-petersburg\nphp example.php related top RU\nphp example.php reddit r/pics\nphp example.php flights MOW-LED\nphp example.php videos food\n");
+            fwrite(STDERR, "php example.php profiles Q23548\nphp example.php audience Q23548\nphp example.php pins etsy/home-decor\nphp example.php conferences 2027 javascript\nphp example.php tgsearch telegram bot\nphp example.php tgfeed telegram,trydarkside\nphp example.php hours\nphp example.php subtitles\nphp example.php places Москва museum\nphp example.php company linear ashby\nphp example.php video\nphp example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\nphp example.php xhistory top RU\nphp example.php cities RU-moscow RU-saint-petersburg\nphp example.php related top RU\nphp example.php reddit r/pics\nphp example.php flights MOW-LED\nphp example.php videos food\n");
             exit($mode === '' ? 0 : 1);
     }
     echo json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), PHP_EOL;

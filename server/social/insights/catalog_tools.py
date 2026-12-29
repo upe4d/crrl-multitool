@@ -1,0 +1,80 @@
+"""Маршрутизация дополнительных методов общего API. Неизвестный метод никогда не выбирает модуль."""
+
+TELEGRAM={"tgsearch","tgpost","tgchannels","tgfeed","tgtop","tglinks"}
+VIDEOS={"ytsearch","ytchannels","ytinfo","ytplaylist","ytchanneltop","dmsearch","ttinfo",
+        "igpreview","igprofiles","igposts","xpost","peersearch"}
+RSS={"newssearch","mediumtag","mediumauthor","substack","vimeofeed","dmfeed"}
+
+
+def fetch(tool,q,country,options):
+    kind=options.get('kind','')
+    if tool in {"brandfind","brandlinks","brandaudience"}:
+        from catalog_brands import fetch as brands
+        return brands(tool,q)
+    if tool in {"fbpages","snapprofile","snapspotlight","twitch","discord","linktree"}:
+        from catalog_community import facebook,snapchat,discord,twitch,linktree
+        if tool.startswith("snap"):
+            return snapchat(tool,q)
+        return {"fbpages":facebook,"discord":discord,"twitch":twitch,"linktree":linktree}[tool](q)
+    if tool in {"pinboards","pinfeed","tumblr","letterboxd","urban","bilivideo","bilipopular"}:
+        from catalog_feeds import boards,feed,dictionary,bilibili
+        if tool in {"pinfeed","tumblr","letterboxd"}:
+            return feed(tool,q)
+        if tool in {"bilivideo","bilipopular"}:
+            return bilibili(tool,q)
+        return (boards if tool=="pinboards" else dictionary)(q)
+    if tool in {"wpmeetups","conferences"}:
+        from catalog_events import meetups,conferences
+        return meetups(q) if tool=="wpmeetups" else conferences(q,kind)
+    if tool in TELEGRAM:
+        from catalog_telegram import fetch as telegram
+        return telegram(tool,q,options.get("term",""),options.get("before",0))
+    if tool in VIDEOS:
+        from catalog_video import fetch as video
+        return video(tool,q)
+    if tool in {"citysearch","places","wikinear","airports","airdistance"}:
+        from catalog_places import fetch as travel
+        return travel(tool,q,kind)
+    if tool in {"bskyfind","bskyprofile","bskyfeeds","bskytop"}:
+        from catalog_networks import blue
+        return blue(tool,q)
+    if tool in {"mastofind","mastofeed","mastotags","mastodiscuss"}:
+        from catalog_networks import mastodon
+        return mastodon(tool,q)
+    if tool in {"gitsearch","gitcontributors","gitreleases"}:
+        from catalog_networks import github
+        return github(tool,q)
+    if tool=="threads":
+        from catalog_networks import threads
+        return threads(q)
+    if tool=="ttcompare":
+        from catalog_networks import tiktok
+        return tiktok(q)
+    if tool in {"jobs","companyjobs"}:
+        from catalog_work import jobs,board
+        return jobs(q) if tool=="jobs" else board(q,kind)
+    if tool in {"steamsearch","steamgame","steamreviews"}:
+        from catalog_entertainment import steam
+        return steam(tool,q,kind)
+    if tool in {"podsearch","episodes","albums"}:
+        from catalog_entertainment import apple
+        return apple(tool,q,country)
+    if tool in {"imdbsearch","moviedetails"}:
+        from catalog_entertainment import imdb
+        return imdb(tool,q)
+    if tool in {"showsearch","showepisodes"}:
+        from catalog_entertainment import shows
+        return shows(tool,q)
+    if tool in RSS:
+        from catalog_reading import rss
+        return rss(tool,q,country)
+    if tool=="wikisearch":
+        from catalog_reading import wiki
+        return wiki(q,kind)
+    if tool=="suggest":
+        from catalog_reading import suggestions
+        return suggestions(q,kind)
+    if tool=="flickr":
+        from catalog_reading import flickr
+        return flickr(q)
+    raise ValueError("Неизвестный метод")
