@@ -69,6 +69,8 @@ function addMap(host,field,fields,mapping,onChange){
   select.onchange=()=>{mapping[field]=select.value;onChange()};
 }
 function save(tool,items,asCSV,data){
+  // Вне интерфейса названия городов должны оставаться рядом с колонками rankA и rankB.
+  if(tool==='xcompare')items=items.map(row=>({regionA:data.q,regionB:data.country,...row}));
   const blob=asCSV?'\ufeff'+Papa.unparse(items,{delimiter:';',escapeFormulae:/^[\s]*[=+\-@\t\r]/}):
     JSON.stringify(data.summary?{...data,items,exportedCount:items.length}:items,null,2);
   const a=document.createElement('a');
@@ -234,6 +236,37 @@ function compactRow(parent,row,tool,keys,review,country,position,drill){
 }
 
 // Храним только активную выборку и состояние сортировки в памяти вкладки.
+// Фильтры работают по исходной паре регионов. При поиске и экспорте используем пересечение.
+function compareFilters(rows,state,refresh){
+  const host=el('div',$('#topics'),'','row rank-filters');
+  host.setAttribute('role','group');
+  host.setAttribute('aria-label','Сравнение регионов');
+  const tests={
+    all:['Все',()=>true],
+    both:['В обоих топах',row=>row.difference!=null],
+    shifted:['Разные места',row=>row.difference!=null&&row.difference!==0],
+    first:['Только '+labels.rankA,row=>row.rankB==null],
+    second:['Только '+labels.rankB,row=>row.rankA==null]
+  };
+  if(!Object.hasOwn(tests,state.regionFilter))state.regionFilter='all';
+  const controls=[];
+  for(const [key,[title,test]] of Object.entries(tests)){
+    const count=rows.filter(test).length;
+    const node=button(host,title+' · '+count,()=>{
+      state.regionFilter=key;
+      state.limit=30;
+      for(const entry of controls)entry.setAttribute('aria-pressed',String(entry===node));
+      refresh();
+    },state.regionFilter===key);
+    node.disabled=count===0;
+    node.dataset.view=key;
+    controls.push(node);
+  }
+  if(rows.length&&rows.every(row=>row.difference===0))
+    el('small',$('#topics'),'В этих двух срезах совпадают все темы и места.');
+  return row=>tests[state.regionFilter][1](row);
+}
+
 export function show(data,{convert,history,review,drill},restore){
   const tool=data.tool,rows=data.items;
   const host=$('#results'),origin=$('#origin'),table=$('table'),search=$('#search');
@@ -283,6 +316,10 @@ export function show(data,{convert,history,review,drill},restore){
   $('#mapping').replaceChildren();
   if(csv)for(const key of Object.keys(columns))addMap($('#mapping'),key,fields,mapping,render);
   summary(data,tool);
+  const regionFilter=tool==='xcompare'?compareFilters(rows,state,()=>{
+    render();
+    table.parentElement.scrollTop=0;
+  }):null;
   drawTimeline(data);
   player(data);
   const filters=$('.filters');
@@ -305,13 +342,13 @@ export function show(data,{convert,history,review,drill},restore){
       if(metrics.length)button(node,'Вовлечённость'+(metrics.length===filtered.length?'':' · '+metrics.length),()=>pass('poststats',metrics));
     }
     if(mapping.text&&!['tiktok','flightyear','flightoffers','flightdays','xhistory'].includes(tool)){
-      button(node,'Тон и вопросы',()=>pass('sentiment'));
+      if(tool!=='xcompare')button(node,'Тон и вопросы',()=>pass('sentiment'));
       if(filtered.some(row=>/#[\p{L}\d_]+/u.test(row[mapping.text]))||csv){
         button(node,'Хештеги',()=>pass('hashtags'));
         button(node,'Пары тегов',()=>pass('tagpairs'));
       }
       if(filtered.length>1)button(node,'Похожие',()=>pass('topicmatch'));
-      button(node,'Сравнить',()=>pass('growth'));
+      if(tool!=='xcompare')button(node,'Сравнить',()=>pass('growth'));
     }
     if(mapping.rating&&(csv||['applereviews','playreviews'].includes(tool)))button(node,'Сводка оценок',()=>pass('reviewstats'));
     if((csv||['adslinkedin','adsgoogle'].includes(tool))&&(mapping.advertiser||mapping.format||mapping.cta||mapping.status))button(node,'Сводка рекламы',()=>pass('adstats'));
@@ -321,6 +358,7 @@ export function show(data,{convert,history,review,drill},restore){
     filtered=q?rows.filter(row=>Object.entries(row).some(([field,x])=>String(
       !csv&&['tone','stage','group','model','status','format'].includes(field)&&Object.hasOwn(enumText,x)?enumText[x]+' '+x:x
     ).toLowerCase().includes(q))):rows.slice();
+    if(regionFilter)filtered=filtered.filter(regionFilter);
     if(state.sort){
       const key=state.sort;
       filtered.sort((a,b)=>{

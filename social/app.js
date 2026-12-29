@@ -1,6 +1,6 @@
 import {$,el,button,sections,tones,options,normalize,payload,validate,toLines} from './model.js?v=29h';
 import {build,preview,lookup,docs,reference} from './requests.js?v=29h';
-import {show} from './results.js?v=29h';
+import {show} from './results.js?v=29i';
 
 const form=$('#request'),info=$('#status'),search=$('#find'),choices=$('#matches');
 const inputs=['q','option','cursor','country','month','lines','past'];

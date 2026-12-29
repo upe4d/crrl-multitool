@@ -389,3 +389,12 @@ footer a{color:#b4c1b6}
   .task-open code{font-size:11px}
   #request.compare #countryWrap,#request.compare #optionWrap{max-width:none}
 }
+#topics .rank-filters{margin-top:14px}
+.rank-filters button{min-height:36px;font-size:14px;padding:6px 10px}
+.rank-filters button[data-view="first"]{--tone:#8bdcfd}
+.rank-filters button[data-view="second"]{--tone:#dac4ff}
+.rank-filters button[data-view="shifted"]{--tone:#ffdb91}
+.rank-filters button:not(:disabled):hover{border-color:var(--tone)}
+@media(max-width:570px){
+  .rank-filters button{flex:auto;min-height:42px}
+}
