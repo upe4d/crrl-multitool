@@ -148,6 +148,8 @@ summary{font-size:15px;font-weight:600}
 .fold>summary::marker{color:var(--tone)}
 .fold>summary span{margin-left:7px;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap}
 .fold p{max-width:95ch}
+.breakdown-note{margin-top:7px}
+#resultHeading:focus{outline:none}
 #actors,.docgrid,#methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:16px 0}
 #breakdown{margin-top:12px;gap:7px}
 #actors,#methods{max-height:min(480px,65vh);overflow:auto;padding-right:6px;align-items:start}
@@ -266,4 +268,35 @@ footer a{color:#b4c1b6}
   .sample-header{gap:5px}
   #copy,#toggleCode{font-size:12px}
   #copy{padding-inline:4px}
+}
+
+/* На больших экранах сохраняем обычную таблицу с сортировкой. */
+#compact,#switchView{display:none}
+@media(max-width:700px){
+  #results.has-list #switchView{display:inline-flex;align-items:center;margin-left:0}
+  #results.has-list .filters input{flex:1 1 92px}
+  #results.has-list #actions{flex-basis:100%}
+  #results.has-list #actions:empty{display:none}
+  #results.has-list.list-mode .table{display:none}
+  #results.has-list.list-mode #compact{display:block}
+  #compact{background:#151a17;border:1px solid var(--border);border-radius:11px;overflow:hidden}
+  .compact-row+.compact-row{border-top:1px solid var(--border)}
+  .compact-row>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 11px;font-size:14px;min-height:54px}
+  .compact-row>summary:focus-visible{outline-offset:-3px}
+  .compact-row>summary::-webkit-details-marker{display:none}
+  .compact-row>summary::after{content:"";flex:none;width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 4px 1px}
+  .compact-row[open]>summary::after{transform:rotate(225deg);margin:4px 3px 0 1px}
+  .compact-title{display:flex;gap:9px;min-width:0;align-items:center;flex:1}
+  .compact-title .rank{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;min-width:15px}
+  .compact-title>span:last-child{min-width:0}
+  .compact-title b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.45;font-weight:600}
+  .compact-row[open] .compact-title b{display:block}
+  .compact-row[open]{background:#1b231d}
+  #compact small{display:block;font-weight:450;font-size:12px;color:#acb9af}
+  .compact-value{max-width:36%;text-align:right;font-size:14px;color:var(--tone);overflow-wrap:anywhere}
+  .compact-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:0 12px 15px 34px;font-size:14px;overflow-wrap:anywhere}
+  .compact-info .full{grid-column:1/-1}
+  .compact-info .medium,.compact-info .long{min-width:0}
+  .compact-info a{display:inline-block;margin:4px 8px 0 0}
+  .compact-info .quiet{display:block;text-decoration:underline;text-underline-offset:3px}
 }

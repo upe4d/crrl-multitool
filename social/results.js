@@ -1,10 +1,10 @@
-import {$,el,button,link,clipboard} from './model.js?v=29d';
+import {$,el,button,link,clipboard} from './model.js?v=29f';
 
 const labels={
   id:'ID',images:'Изображения',views_count:'Просмотры',activity:'Реакции',comments:'Комментарии',
   followers:'Подписчики',videos:'Видео',text:'Текст',author:'Автор',views:'Просмотры',date:'Дата',
   url:'Источник',likes:'Лайки',replies:'Ответы',reposts:'Репосты',votes:'Оценки',seconds:'Секунды',
-  language:'Язык',posts:'Посты',ratings:'Оценки',rank:'Место',traffic:'Запросы',news:'Новость',
+  language:'Язык',posts:'Посты',ratings:'Оценки',rank:'Место',traffic:'Объём поиска',news:'Новость',
   publisher:'Издание',growth:'Рост',genre:'Жанр',daily:'Видео за день',avgViews:'Просмотры¹',
   avgLikes:'Лайки¹',avgComments:'Комментарии¹',avgShares:'Репосты¹',countries:'Страны',highlights:'В чартах',
   movement:'Сдвиг',previous:'Ранее',move:'Сдвиг',streams:'За день',streamChange:'Прирост',
@@ -139,6 +139,56 @@ function cell(td,tool,key,row,review,country){
   td.textContent=display;
 }
 
+// На телефоне показываем основное значение, остальные поля доступны без горизонтальной прокрутки.
+const primaryValues={
+  googletrends:'traffic',tttags:'growth',ttsongs:'daily',ttsounds:'daily',ttcreators:'followers',
+  xtrends:'posts',ytchart:'views',ytcountries:'countries',ytregional:'move',spotifychart:'streams',
+  bskytrends:'posts',wikitop:'views',gittrends:'stars',taghistory:'posts',trends:'posts',telegram:'views_count',
+  channel:'views',comments:'votes',ttprofile:'followers',ttfeed:'views',hn:'votes',mastolinks:'posts',
+  playreviews:'rating',applereviews:'rating',sentiment:'tone',hashtags:'count',growth:'delta',
+  reviewstats:'share',adstats:'count',adsgoogle:'format',adslinkedin:'format'
+};
+function compactRow(parent,row,tool,keys,review,country,position){
+  const primary=tool==='reviewstats'?'rating':tool==='taghistory'?'date':
+    ['ttcreators','ttprofile'].includes(tool)?'author':
+    ['adsgoogle','adslinkedin'].includes(tool)?'advertiser':
+    ['producthunt','gittrends'].includes(tool)?'project':
+    row.text?'text':keys[0];
+  const value=primaryValues[tool];
+  const group=el('details',parent,'','compact-row');
+  const head=el('summary',group);
+  const title=el('span',head,'','compact-title');
+  el('span',title,String(row.rank??position),'rank');
+  const content=el('span',title);
+  let name=row[primary]||row.text||'Запись '+position;
+  if(primary==='date')name=niceDate(name);
+  if(primary==='rating')name='Оценка '+name;
+  if(tool==='adstats')name=(enumText[row.group]||row.group)+' · '+name;
+  el('b',content,name);
+  if(primary!=='date'&&row.date)el('small',content,niceDate(row.date));
+  if(value&&row[value]!=null){
+    const metric=el('span',head,'','compact-value');
+    const display=el('b',metric);
+    cell(display,tool,value,row,review,country);
+    el('small',metric,labels[value]||value);
+  }
+  const card=el('div',group,'','compact-info');
+  for(const key of keys){
+    if(['rank',primary,value,'date'].includes(key)||row[key]==null||row[key]===''||
+       (Array.isArray(row[key])&&!row[key].length))continue;
+    const field=el('div',card);
+    if(['text','news','story','highlights','url'].includes(key))field.className='full';
+    el('small',field,labels[key]||key);
+    const detail=el('div',field);
+    if(key==='text')detail.textContent=row[key];
+    else cell(detail,tool,key,row,review,country);
+  }
+  if(!card.children.length){
+    group.classList.add('single');
+    el('div',card,labels[primary]+' · '+name,'full');
+  }
+}
+
 // Храним только активную выборку и состояние сортировки в памяти вкладки.
 export function show(data,{convert,history,review},restore){
   const tool=data.tool,rows=data.items;
@@ -156,6 +206,13 @@ export function show(data,{convert,history,review},restore){
     state.mapping=mapping;
   }
   host.hidden=false;
+  const compact=$('#compact');
+  function syncView(){
+    host.classList.toggle('list-mode',!state.table);
+    $('#switchView').textContent=state.table?'Список':'Таблица';
+  }
+  $('#switchView').onclick=()=>{state.table=!state.table;syncView()};
+  syncView();
   search.value=state.query;
   origin.replaceChildren();
   if(data.fileName)el('small',origin,data.fileName);
@@ -212,6 +269,9 @@ export function show(data,{convert,history,review},restore){
       if(top)el('small',$('#topics'),'Теги в файле · '+top);
     }
     table.replaceChildren();
+    compact.replaceChildren();
+    const hasList=!csv&&filtered.length>0&&keys.length>=3;
+    host.classList.toggle('has-list',hasList);
     const head=el('tr',el('thead',table)),body=el('tbody',table);
     for(const key of keys){
       const th=el('th',head);th.scope='col';
@@ -236,6 +296,7 @@ export function show(data,{convert,history,review},restore){
     }
     function append(from){
       for(const row of filtered.slice(from,state.limit)){
+        if(hasList)compactRow(compact,row,tool,keys,review,data.country||data.q,compact.children.length+1);
         const tr=el('tr',body);
         for(const key of keys)cell(el('td',tr),tool,key,row,review,data.country||data.q);
       }

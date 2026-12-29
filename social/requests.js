@@ -1,4 +1,4 @@
-import {$,el,button,link,clipboard} from './model.js?v=29d';
+import {$,el,button,link,clipboard} from './model.js?v=29f';
 
 const base=location.origin+'/api/v1/social/';
 export function build(tool,meta,fields={}){
@@ -61,7 +61,8 @@ export function lookup(catalog,key){
 }
 export function docs(catalog,go){
   const api=$('#api');
-  $('#total').textContent=Object.keys(catalog).length+' метода';
+  const n=Object.keys(catalog).length;
+  $('#total').textContent=n+' '+({one:'метод',few:'метода',many:'методов'})[new Intl.PluralRules('ru').select(n)];
   function render(){
     const host=$('#methods');
     host.replaceChildren();
@@ -99,7 +100,7 @@ export function reference(){
     if(!fold.open||ready)return;
     const host=$('#actors');
     try{
-      const data=await fetch('./references.json?v=29d');
+      const data=await fetch('./references.json?v=29f');
       if(!data.ok)throw Error();
       const names=await data.json();
       ready=true;

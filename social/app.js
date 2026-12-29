@@ -1,6 +1,6 @@
-import {$,el,button,sections,tones,choiceNames,options,normalize,payload,validate,toLines} from './model.js?v=29d';
-import {build,preview,lookup,docs,reference} from './requests.js?v=29d';
-import {show} from './results.js?v=29d';
+import {$,el,button,sections,tones,choiceNames,options,normalize,payload,validate,toLines} from './model.js?v=29f';
+import {build,preview,lookup,docs,reference} from './requests.js?v=29f';
+import {show} from './results.js?v=29f';
 
 const form=$('#request'),info=$('#status'),search=$('#find'),choices=$('#matches');
 const inputs=['q','option','cursor','country','lines','past'];
@@ -110,6 +110,12 @@ function go(key,preferred,fill=false){
 }
 function load(){
   const key=location.hash.slice(1);
+  if(key==='reference'){
+    if(section?.key!=='charts')select('googletrends','charts');
+    $('#reference').open=true;
+    $('#reference').scrollIntoView();
+    return;
+  }
   if(key==='api'){
     if(!tool)select('telegram');
     $('#api').open=true;$('#api').scrollIntoView();
@@ -210,6 +216,10 @@ async function request(fields,data=null,state=null){
     }
     info.textContent='';
     display(result,state);
+    if(!data&&matchMedia('(max-width: 820px)').matches&&$('#results').getBoundingClientRect().top>innerHeight*.45){
+      $('#results').scrollIntoView({block:'start'});
+      $('#resultHeading').focus({preventScroll:true});
+    }
     setStatus(result.items.length?'':'Для этого запроса нет записей.');
   }catch(error){
     if(abort===task)setStatus(task.signal.aborted?'Сервис не ответил за 26 секунд.':'Не удалось получить ответ сервиса.',true,retry);
@@ -274,7 +284,7 @@ async function importFile(){
 }
 
 async function start(){
-  const response=await fetch('/api/v1/social/catalog.json?v=29d');
+  const response=await fetch('/api/v1/social/catalog.json?v=29f');
   if(!response.ok)throw Error('catalog');
   catalog=await response.json();
   tools={...catalog,file:{platform:'CSV',title:'Импорт CSV',description:''}};
@@ -295,6 +305,10 @@ async function start(){
   $('#cancel').onclick=()=>{stop();setStatus('Запрос отменён.')};
   $('#restore').onclick=restore;
   $('#workspace').hidden=false;
+  // Один метод может быть доступен из нескольких задач с одним и тем же хешем.
+  window.addEventListener('popstate',e=>{
+    if(e.state?.section&&location.hash==='#'+tool&&section?.key!==e.state.section)load();
+  });
   window.addEventListener('hashchange',load);
   $('.api-link').onclick=()=>{$('#api').open=true};
   load();

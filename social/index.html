@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Публикации, тренды, комментарии, отзывы и реклама. Поиск по площадкам, анализ текстов и экспорт в CSV или JSON.">
   <title>Соцсети и аналитика · Мультитул</title>
-  <link rel="stylesheet" href="style.css?v=29d">
+  <link rel="icon" type="image/png" sizes="192x192" href="/pwa/avatar-192.png?v=20261108-1">
+  <link rel="stylesheet" href="style.css?v=29f">
   <script defer src="lib/papaparse.min.js"></script>
-  <script type="module" src="app.js?v=29d"></script>
+  <script type="module" src="app.js?v=29f"></script>
 </head>
 <body>
 <main>
@@ -78,7 +79,7 @@
 
     <section id="results" aria-labelledby="resultHeading" hidden>
       <div class="results-head row">
-        <h2 id="resultHeading">Результаты</h2>
+        <h2 id="resultHeading" tabindex="-1">Результаты</h2>
         <div id="origin" class="row"></div>
         <div class="row exports">
           <button id="csv">Скачать CSV</button>
@@ -90,11 +91,13 @@
       <div class="row" id="player"></div>
       <div class="row" id="mapping"></div>
       <div class="row filters">
-        <input type="search" id="search" aria-label="Поиск по результатам" placeholder="Найти в результатах">
+        <input type="search" id="search" aria-label="Поиск по результатам" placeholder="Найти в выдаче">
         <span id="stats"></span>
+        <button id="switchView" type="button" aria-controls="compact gridView">Таблица</button>
         <div class="row" id="actions"></div>
       </div>
-      <div class="table" tabindex="0" role="region" aria-label="Таблица результатов">
+      <div id="compact"></div>
+      <div id="gridView" class="table" tabindex="0" role="region" aria-label="Таблица результатов">
         <table aria-labelledby="resultHeading"></table>
       </div>
       <div class="row pager">
@@ -104,7 +107,8 @@
     </section>
     <details class="fold" id="reference">
       <summary>Тренды в исходном каталоге <span>81 позиция</span></summary>
-      <p>В названиях 81 позиции в каталоге встречается trend. Несколько разработчиков предлагают одну и ту же функцию. Это внешние сервисы Apify, часть из них платная.</p>
+      <p>В каталоге на GitHub нашлась 81 позиция со словом trend в названии. У разных авторов функции повторяются. Ссылки ведут на внешние сервисы Apify, часть из них платная.</p>
+      <p class="breakdown-note">Из них 43 посвящены TikTok. В том числе 14 позиций про хештеги, 13 про видео, 8 про авторов, 4 про музыку и звуки, ещё 4 охватывают сразу несколько форматов.</p>
       <div id="breakdown" class="row"></div>
       <div id="actors"></div>
       <a href="https://github.com/cporter202/social-media-scraping-apis" target="_blank" rel="noopener noreferrer">Весь каталог Social Media Scraping APIs ↗</a>
