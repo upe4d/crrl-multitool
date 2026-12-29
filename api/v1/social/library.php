@@ -22,10 +22,22 @@ function libraryPatterns(string $query): array
     $several=$group.'(?:,'.$group.'){1,3}';
     $metro="[a-zA-Z][a-zA-Z 0-9.,'-]{0,78}";
     return array_fill_keys([
+        'rusearch','coursera','mitcourses','tasty','photosearch','wikiimages',
         'products','gamedeals','behance','wpplugins','wpthemes','wppatterns','atlassian','books','applebooks',
         'ytsearch','ytchannels','dmsearch','peersearch','bskyfind','mastofind','gitsearch','newssearch',
         'suggest','wikisearch','brandfind','urban','jobs','steamsearch','podsearch','albums','imdbsearch','showsearch',
     ], $query) + [
+        'ruchannel'=>$id,'ruvideo'=>'[a-f0-9]{32}','rucomments'=>'[a-f0-9]{32}',
+        'pressfeed'=>'wired|aljazeera|newyorker|vogue|dining',
+        'nhlgames'=>'now|20[0-9]{2}-[0-9]{2}-[0-9]{2}','nhlstandings'=>'now|20[0-9]{2}-[0-9]{2}-[0-9]{2}',
+        'ingredients'=>'[a-z0-9][a-z0-9-]{0,179}',
+        'countries'=>'all|[A-Z]{2,3}(?:,[A-Z]{2,3}){0,14}',
+        'postal'=>'[A-Z]{2} [A-Z0-9][A-Z0-9 -]{1,11}',
+        'carmodels'=>'[A-Za-z0-9][A-Za-z0-9 -]{0,40} (?:19[89][0-9]|20[0-9]{2})',
+        'cartypes'=>'[A-Za-z0-9][A-Za-z0-9 -]{0,40}',
+        'weather'=>$name,'weatherdays'=>$name,
+        'rates'=>'all|[A-Z]{3}(?:,[A-Z]{3}){0,14}','ratehistory'=>'(?!RUB)[A-Z]{3}',
+        'currencycalc'=>'[0-9]{1,10}(?:[.,][0-9]{1,6})? [A-Z]{3} [A-Z]{3}',
         'vkgroup'=>$vk,'vkposts'=>$vk,'okgroup'=>$ok,'okposts'=>$ok,
         'groupcompare'=>$several,'communityfeed'=>$several,
         'patreon'=>'[A-Za-z0-9_][A-Za-z0-9_.-]{0,80}',
@@ -37,7 +49,7 @@ function libraryPatterns(string $query): array
         'snapprofile'=>'[a-zA-Z][a-zA-Z0-9._-]{1,28}[a-zA-Z0-9]',
         'snapspotlight'=>'[a-zA-Z][a-zA-Z0-9._-]{1,28}[a-zA-Z0-9]',
         'discord'=>'[A-Za-z0-9_-]{2,64}', 'twitch'=>'[A-Za-z0-9_]{2,25}',
-        'linktree'=>'[A-Za-z0-9_][A-Za-z0-9_.-]{0,49}', 'pinboards'=>'[A-Za-z0-9_]{1,40}',
+        'linktree'=>'[A-Za-z0-9_][A-Za-z0-9_.-]{0,49}', 'pinterest'=>'[A-Za-z0-9_]{1,40}', 'pinboards'=>'[A-Za-z0-9_]{1,40}',
         'pinfeed'=>'[A-Za-z0-9_]{1,40}/[\p{L}\p{N}][\p{L}\p{N}_-]{0,119}',
         'letterboxd'=>'[A-Za-z0-9_]{1,40}', 'tumblr'=>'[a-zA-Z0-9][a-zA-Z0-9-]{0,62}',
         'bilivideo'=>'BV[A-Za-z0-9]{10}', 'bilipopular'=>'[1-9]|[1-4][0-9]|50',
@@ -77,13 +89,20 @@ function libraryOptions(string $tool, string $q, int $before): array
     } elseif (isset($_GET['kind'])) {
         send(400, ['error'=>'Параметр kind не используется в этом методе.']);
     }
+    if (in_array($tool,['nhlgames','nhlstandings'],true) && $q!=='now') {
+        $day=DateTimeImmutable::createFromFormat('!Y-m-d',$q);
+        if (!$day || $day->format('Y-m-d')!==$q) send(400,['error'=>'Укажите существующую дату в формате ГГГГ-ММ-ДД.']);
+    }
+    if ($tool==='carmodels' && (int)substr($q,-4)>(int)gmdate('Y')+1) {
+        send(400,['error'=>'Проверьте модельный год автомобиля.']);
+    }
     if (in_array($tool,['groupcompare','communityfeed'],true)) {
         $keys=explode(',',$q);
         if (count($keys)!==count(array_unique($keys))) {
             send(400,['error'=>'Укажите разные группы VK или ОК.']);
         }
     }
-    if (in_array($tool,['tgsearch','tgfeed','communityfeed'],true)) {
+    if (in_array($tool,['tgsearch','tgfeed','communityfeed','pressfeed','pinboards','pinterest','pinfeed'],true)) {
         $term = $_GET['term'] ?? '';
         if (!is_string($term) || !preg_match('/\A[^\p{Cc}]{0,90}\z/u', $term)
             || ($tool === 'tgsearch' && !preg_match('/\S/u', $term))) {
@@ -92,7 +111,7 @@ function libraryOptions(string $tool, string $q, int $before): array
         $result['term'] = trim($term);
         $result['before'] = $before;
     } elseif (isset($_GET['term'])) {
-        send(400, ['error'=>'Поисковая фраза term доступна в tgsearch, tgfeed и communityfeed.']);
+        send(400, ['error'=>'Поисковая фраза term доступна в tgsearch, tgfeed, communityfeed, pressfeed, pinterest, pinboards и pinfeed.']);
     }
     if ($tool==='conferences' && ((int)$q<2013 || (int)$q>(int)gmdate('Y')+1)) {
         send(400, ['error'=>'Укажите год с 2013 по '.((int)gmdate('Y')+1).'.']);
@@ -106,7 +125,7 @@ function libraryOptions(string $tool, string $q, int $before): array
             send(400, ['error'=>'Широта должна быть от −90 до 90, долгота от −180 до 180.']);
         }
     }
-    if (in_array($tool,['airports','places','wikinear','citysearch'],true) && preg_match('/^\d{11,}$/D',$q)) {
+    if (in_array($tool,['airports','places','wikinear','citysearch','weather','weatherdays'],true) && preg_match('/^\d{11,}$/D',$q)) {
         send(400, ['error'=>'Проверьте ID города.']);
     }
     return $result;
@@ -162,10 +181,21 @@ function libraryGuard(string $dir, string $tool): void
         'fbpages'=>['fb-pages', 6, 60],
         'brandfind','brandlinks','brandaudience'=>['wikidata', 18, 60],
         'twitch'=>['twitch', 10, 60],
-        'pinboards','pinfeed'=>['pin-feed', 12, 60],
+        'pinterest','pinboards','pinfeed'=>['pin-feed', 12, 60],
+        'photosearch','flickr'=>['flickr', 12, 60],
+        'wikiimages'=>['wiki-images', 16, 60],
         'snapprofile','snapspotlight'=>['snap', 15, 60],
         'bilivideo','bilipopular'=>['bili', 15, 60],
         'gitsearch','gitreleases','gitcontributors'=>['github', 45, 3600],
+        'rusearch','ruvideo','ruchannel','rucomments'=>['rutube', 16, 60],
+        'mitcourses'=>['mit-learn', 15, 60],
+        'coursera'=>['coursera', 8, 60],
+        'tasty','ingredients'=>['tasty', 10, 60],
+        'nhlgames','nhlstandings'=>['nhl', 12, 60],
+        'weather','weatherdays'=>['weather', 10, 60],
+        'carmodels','cartypes'=>['nhtsa', 10, 60],
+        'postal'=>['postal', 12, 60],
+        'ratehistory'=>['cbr-history', 10, 60],
         'vkposts','vkgroup','okposts','okgroup','groupcompare','communityfeed'=>['groups', 12, 60],
         'patreon','patreontop'=>['patron-pages', 8, 60],
         'books','bookeditions'=>['book-api', 24, 60],

@@ -5,9 +5,13 @@ from pathlib import Path
 import json
 import re
 import sqlite3
+from time import monotonic
+from urllib.parse import unquote
+
+from requests import RequestException
 
 from build_places import key
-from catalog_http import wiki_search, read, public, link
+from catalog_http import SourceBusy, wiki_search, read, public, link
 
 DB = Path(__file__).with_name("places.sqlite")
 GEO = "https://www.geonames.org/"
@@ -129,6 +133,60 @@ def articles(lat,lon,center,lang):
             for r in data["query"]["geosearch"]]
 
 
+def nearby(lat,lon,center,lang):
+    base=f"https://{lang}.wikipedia.org/"
+    start=monotonic()
+    try:
+        return public(articles(lat,lon,center,lang),base)
+    except SourceBusy:
+        if monotonic()-start>5:
+            raise
+
+    # Если геопоиск перегружен, ищем объекты с координатами и статьёй того же языка.
+    # В запрос попадают только числа и домен из фиксированного списка.
+    # Одинаковая точка из справочника и из формы даёт одинаковый ключ для кеша источника.
+    x0,y0=(f"{n:.7f}".rstrip("0").rstrip(".") for n in (lon,lat))
+    query=f"""SELECT DISTINCT ?article ?point ?distance WHERE {{
+  SERVICE wikibase:around {{
+    ?item wdt:P625 ?point .
+    bd:serviceParam wikibase:center "Point({x0} {y0})"^^geo:wktLiteral ;
+                    wikibase:radius "5" ;
+                    wikibase:distance ?distance .
+  }}
+  ?article schema:about ?item ; schema:isPartOf <{base}> .
+}}
+ORDER BY ASC(?distance)
+LIMIT 30"""
+    params={"query":query,"format":"json"}
+    try:
+        content=read("https://query.wikidata.org/sparql",params,timeout=8,limit=500000)
+        matches=json.loads(content)["results"]["bindings"]
+        if not isinstance(matches,list):
+            raise SourceBusy
+    except (ValueError,TypeError,KeyError,ConnectionError,RequestException) as error:
+        raise SourceBusy from error
+    rows,seen=[],set()
+    for entry in matches[:30]:
+        try:
+            url=link(entry["article"]["value"])
+            point=re.fullmatch(r"Point\(([^ ]+) ([^ ]+)\)",entry["point"]["value"])
+            if not point or not url.startswith(base+"wiki/") or url in seen:
+                continue
+            x,y=map(float,point.groups())
+            km=float(entry["distance"]["value"])
+        except (ValueError,KeyError,TypeError):
+            continue
+        if not (-90<=y<=90 and -180<=x<=180 and 0<=km<=5 and distance(lat,lon,y,x)<=5):
+            continue
+        title=unquote(url.split("/wiki/",1)[1]).replace("_"," ").strip()
+        if title:
+            rows.append(dict(text=title,center=center,distanceKm=round(km,3),lat=y,lon=x,url=url))
+            seen.add(url)
+    if matches and not rows:
+        raise SourceBusy
+    return public(rows,"https://query.wikidata.org/")
+
+
 def fetch(tool,q,kind):
     with closing(sqlite3.connect(DB.as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
         db.row_factory=sqlite3.Row
@@ -141,7 +199,7 @@ def fetch(tool,q,kind):
             return public(flight(db,q),AIR)
         point=location(db,q)
     if tool=="wikinear" and kind in {"ru","en","fr","de","es"}:
-        return public(articles(*point,kind) if point else [],f"https://{kind}.wikipedia.org/")
+        return nearby(*point,kind) if point else public([],f"https://{kind}.wikipedia.org/")
     if tool!="places" or kind not in CATEGORIES:
         raise ValueError("Категория")
     return public(places(*point,kind) if point else [],OSM+"copyright")

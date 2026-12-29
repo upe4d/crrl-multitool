@@ -41,9 +41,25 @@ def rss_address(tool,q):
         return "https://"+q.lower()+".tumblr.com/rss"
     if tool=="letterboxd" and re.fullmatch(r"[A-Za-z0-9_]{1,40}",q):
         return "https://letterboxd.com/"+q+"/rss/"
+    if tool=="pinterest" and re.fullmatch(r"[a-zA-Z0-9_]{1,40}",q):
+        return PINS+q.lower()+"/feed.rss"
     if tool=="pinfeed" and re.fullmatch(r"[a-zA-Z0-9_]{1,40}/[^\W_][\w-]{0,119}",q):
         return PINS+quote(q)+".rss"
     raise ValueError("Формат адреса ленты")
+
+
+def pinterest(tool,q,term):
+    """Фильтр ограничен публичными записями конкретной страницы или RSS."""
+    try:
+        data=boards(q) if tool=="pinboards" else feed(tool,q)
+    except ConnectionError as error:
+        if error.args in {(404,),(410,)}:
+            raise NoPublicData from error
+        raise
+    if term:
+        query=term.casefold()
+        data["items"]=[row for row in data["items"] if query in row["text"].casefold()]
+    return data
 
 
 def feed(tool,q):
@@ -55,20 +71,21 @@ def feed(tool,q):
     if not data.version or (data.bozo and not data.entries):
         raise ValueError("Источник не передал RSS")
     result=[]
-    for e in data.entries[:50]:
+    for e in data.entries[:40 if tool=="pinterest" else 50]:
         href=link(e.get("link"))
         if not href:
             continue
         date=e.get("published_parsed") or e.get("updated_parsed")
         title=plain(e.get("title"),300)
         row=dict(text=title,date=iso(timegm(date)) if date else None,url=href)
-        if tool=="pinfeed":
+        if tool in {"pinterest","pinfeed"}:
             body=BeautifulSoup(e.get("description","")[:14000],"html.parser")
             thumbs=images(*(img["src"] for img in body.select('img[src]')[:2]))
             if not urlsplit(href).path.startswith("/pin/"):
                 continue
-            row.update(text=plain(body.get_text(" ",strip=True),500) or title or "Пин",
-                       images=thumbs,board=q)
+            row.update(text=plain(body.get_text(" ",strip=True),500) or title or "Пин",images=thumbs)
+            if tool=="pinfeed":
+                row["board"]=q
         elif tool=="letterboxd":
             rating=e.get("letterboxd_memberrating","")
             row.update(text=plain(e.get("letterboxd_filmtitle")) or title,year=numeric(e.get("letterboxd_filmyear")),

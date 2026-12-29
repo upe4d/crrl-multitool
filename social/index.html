@@ -6,9 +6,9 @@
   <meta name="description" content="Публикации, тренды, комментарии, отзывы и реклама. Поиск по площадкам, анализ текстов и экспорт в CSV или JSON.">
   <title>Соцсети и аналитика · Мультитул</title>
   <link rel="icon" type="image/png" sizes="192x192" href="/pwa/avatar-192.png?v=20261108-1">
-  <link rel="stylesheet" href="style.css?v=29n">
+  <link rel="stylesheet" href="style.css?v=29r">
   <script defer src="lib/papaparse.min.js"></script>
-  <script type="module" src="app.js?v=29n"></script>
+  <script type="module" src="app.js?v=29s"></script>
 </head>
 <body>
 <main>
@@ -40,8 +40,8 @@
         <p id="description"></p>
         <form id="request">
           <div class="args">
-            <label id="qWrap"><span id="label"></span><input id="q" required maxlength="500" autocomplete="off" spellcheck="false"></label>
-            <label id="termWrap" hidden>Поиск по тексту<input id="term" type="search" maxlength="90" autocomplete="off"></label>
+            <label id="qWrap"><span id="label"></span><input id="q" aria-describedby="description queryHelp" required maxlength="500" autocomplete="off" spellcheck="false"></label>
+            <label id="termWrap" hidden><span id="termLabel">Поиск по тексту</span><input id="term" type="search" maxlength="90" autocomplete="off"></label>
             <label id="kindWrap" hidden><span id="kindLabel"></span><select id="kind"></select></label>
             <label id="optionWrap" hidden><span id="optionName"></span><select id="option"></select></label>
             <label id="monthWrap" hidden>Когда лететь<select id="month">
@@ -58,7 +58,9 @@
             </div>
             <button type="submit" class="primary" id="submit">Получить</button>
           </div>
+          <div id="queryHelp" role="status" aria-live="polite" hidden></div>
           <div class="assist row">
+            <button type="button" class="quiet" id="byTopic" hidden>Поиск по теме</button>
             <button type="button" class="quiet" id="example">Вставить пример</button>
             <button type="button" class="quiet" id="restore" hidden>Вернуться к выдаче</button>
             <button type="button" class="quiet" id="cancel" hidden>Отменить</button>
@@ -164,7 +166,7 @@
       <a href="https://github.com/upe4d/crrl-multitool/tree/main/server/social" target="_blank" rel="noopener noreferrer">Примеры PHP ↗</a>
     </div>
     <div class="docgrid">
-      <section><h3>Открытые данные</h3><p>Ключ не нужен. До 30 запросов в минуту с одного IP. У отдельных источников свои лимиты. При перегрузке поиска Википедии или хештегов Mastodon <code>stale=true</code> отмечает копию за последний час. Её время указано в <code>fetchedAt</code>. GET возвращает <code>tool</code>, <code>q</code>, <code>fetchedAt</code> в UTC и массив <code>items</code>. Кеш до 10 минут. Время получения может отличаться от даты данных.</p></section>
+      <section><h3>Открытые данные</h3><p>Ключ не нужен. До 30 запросов в минуту с одного IP. У отдельных источников свои лимиты. Если временно недоступен поиск в Википедии, Mastodon или YouTube, <code>stale=true</code> отмечает копию за последний час. Её время указано в <code>fetchedAt</code>. GET возвращает <code>tool</code>, <code>q</code>, <code>fetchedAt</code> в UTC и массив <code>items</code>. Кеш до 10 минут. Время получения может отличаться от даты данных.</p></section>
       <section><h3>История Telegram</h3><p>У <code>telegram</code> и <code>tgsearch</code> подставьте <code>next_before_id</code> в <code>before_id</code>. Следующая страница содержит посты со строго меньшим ID. Остановитесь при <code>null</code>. Сохраняйте связку канала и ID. <a href="/api/v1/social/?tool=telegram&amp;q=trydarkside&amp;before_id=7019">Пример страницы</a></p></section>
       <section><h3>Анализ текста</h3><p>Для выборок POST принимает <code>application/json</code> с массивом <code>items</code>. Для <code>growth</code> нужен и <code>previous</code>. До 500 записей на массив, 4 000 символов на текст и 512 КиБ на запрос. Ответ содержит <code>summary</code>. Тон текста определён приблизительно.</p></section>
       <section><h3>История трендов</h3><p>Для <code>xhistory</code> и <code>xrelated</code> передайте тему в <code>q</code> и регион в <code>country</code>. По умолчанию выбрана тема на первом месте. В <code>xcompare</code> укажите два разных региона, например <a href="/api/v1/social/?tool=xcompare&amp;q=RU-moscow&amp;country=RU-saint-petersburg">Москву и Санкт-Петербург</a>. В <code>redditday</code> передавайте дату <code>YYYY-MM-DD</code> в UTC. Без даты откроется последний выпуск.</p></section>
@@ -172,6 +174,10 @@
       <section><h3>Поиск в каналах</h3><p>В <code>tgsearch</code> укажите канал в <code>q</code> и поисковую фразу в <code>term</code>. Для нескольких каналов передайте до пяти имён через запятую в <code>tgfeed</code>. В нём фраза необязательна. <a href="/api/v1/social/?tool=tgsearch&amp;q=telegram&amp;term=bot">Пример поиска</a></p></section>
       <section><h3>Субтитры и даты</h3><p>В <code>captiontext</code> отправьте <code>format</code> (srt или vtt) и <code>text</code> с таймкодами. В <code>posthours</code> у записи должен быть <code>date</code> ISO 8601 с часовым поясом. Укажите <code>views</code>, если знаете число просмотров.</p></section>
       <section><h3>Дополнительные фильтры</h3><p>Параметр <code>kind</code> задаёт тему конференции, тип места, площадку вакансий или язык. Список значений есть в <a href="/api/v1/social/catalog.json">каталоге методов</a>. <a href="/api/v1/social/?tool=places&amp;q=Москва&amp;kind=museum">Музеи рядом с центром Москвы</a></p></section>
+      <section><h3>Пины и фотографии</h3><p>Для <code>pinterest</code> и <code>pinboards</code> нужен логин, для <code>pinfeed</code> — путь к доске. Параметр <code>term</code> отбирает совпадения в выбранной ленте. Для поиска по фразе есть <a href="/api/v1/social/?tool=photosearch&amp;q=японский%20сад">фотографии Flickr</a>.</p></section>
+      <section><h3>Видео RuTube</h3><p>В ответе <code>rusearch</code> есть <code>videoKey</code> для <code>ruvideo</code> и <code>rucomments</code>, а также номер канала <code>channelId</code> для <code>ruchannel</code>. <a href="/api/v1/social/?tool=rusearch&amp;q=python">Пример поиска</a></p></section>
+      <section><h3>Погода и курсы валют</h3><p>Из <code>citysearch</code> передайте ID города в <code>weatherdays</code>. Сохраняйте подпись источника и лицензию. Для <code>currencycalc</code> укажите сумму и два кода. <a href="/api/v1/social/?tool=currencycalc&amp;q=100%20USD%20RUB">100 долларов в рублях</a></p></section>
+      <section><h3>Ошибки ввода</h3><p>Если данные не подходят для выбранного поля, в ответе HTTP 400 есть подсказка <code>hint</code> и пример <code>example</code>. Пустой список при HTTP 200 означает, что в полученной выборке нет совпадений.</p></section>
       <section><h3>Ограничения</h3><p>В Telegram <code>images</code> содержит временные ссылки, <code>views_count</code> может быть пустым или округлённым при <code>views_approximate=true</code>. Поиск рекламы зависит от открытой части библиотек. Пустая выборка не подтверждает отсутствие кампаний.</p></section>
     </div>
     <div class="row"><input type="search" id="apiFilter" aria-label="Найти метод API" placeholder="Метод, площадка или задача"></div>

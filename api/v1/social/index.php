@@ -13,7 +13,7 @@ $rules=['telegram'=>'[A-Za-z][A-Za-z0-9_]{3,31}','comments'=>'[\w-]{11}','subtit
 'trends'=>'all','tiktok'=>'@[\w.]{1,32}/video/[0-9]{15,22}'];
 $extra=['instagram'=>'[A-Za-z0-9_-]{5,32}','reddit'=>'[A-Za-z0-9_]{2,30}/comments/[a-z0-9]{3,12}',
 'redditlinks'=>'[A-Za-z0-9_]{2,30}','ttprofile'=>'[A-Za-z0-9_][A-Za-z0-9_.]{0,31}','ttfeed'=>'all',
-'pinterest'=>'[A-Za-z0-9_]{1,40}','vimeo'=>'[0-9]{5,14}','dailymotion'=>'[A-Za-z0-9]{4,16}','hn'=>'all'];
+'vimeo'=>'[0-9]{5,14}','dailymotion'=>'[A-Za-z0-9]{4,16}','hn'=>'all'];
 // Сохраняем только публичные GET-ответы. Атомарная замена исключает чтение неполной выдачи.
 function cacheResult(string $file, array $response): void {
     $tmp=tempnam(dirname($file),'part-');
@@ -25,6 +25,7 @@ function cacheResult(string $file, array $response): void {
 }
 define('MT_SOCIAL_API', true);
 require_once __DIR__.'/insights.php';
+require_once __DIR__.'/input.php';
 $library = libraryPatterns(insightQueryPattern());
 $insights = insightPatterns($library);
 $rules += $extra + $insights;
@@ -60,8 +61,9 @@ if ($verb!==($post?'POST':'GET')) {
     send(405,['error'=>'Для этого метода используйте '.$expected.'.']);
 }
 $q = $_GET['q'] ?? TREND_DEFAULTS[$tool] ?? (in_array($tool,array_merge(['trends','ttfeed','hn'],GLOBAL_FEEDS),true)?'all':'');
+if (!$post && is_string($q)) $q=socialInput($tool,$q);
 if (!is_string($q) || strlen($q)>(in_array($tool,['xhistory','xrelated'],true)?440:280) || ($post ? $q!=='' : !preg_match('~^(?:'.$rules[$tool].')$~'.(isset($insights[$tool])?'uD':'D'),$q))) {
-    send(400,['error'=>'Проверьте площадку и формат q. Пример запроса есть в документации API.']);
+    socialInputError($tool,$post);
 }
 checkTrendQuery($tool, $q);
 $country=insightCountry($tool);

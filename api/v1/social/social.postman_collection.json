@@ -1948,7 +1948,7 @@
           "name": "Пины профиля · pinterest",
           "request": {
             "method": "GET",
-            "description": "До 40 последних записей из открытой RSS-ленты.",
+            "description": "До 40 свежих пинов. Укажите профиль, чтобы получить его ленту. Слово для отбора пинов можно ввести отдельно.",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/social/?tool=pinterest&q=pinterest",
@@ -1978,7 +1978,7 @@
           "name": "Доски профиля · pinboards",
           "request": {
             "method": "GET",
-            "description": "Публичные доски на первой странице профиля. Выберите доску в результатах, чтобы посмотреть пины.",
+            "description": "Поиск среди открытых досок профиля. Выберите доску в результатах, чтобы посмотреть пины.",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/social/?tool=pinboards&q=etsy",
@@ -2008,7 +2008,7 @@
           "name": "Пины доски · pinfeed",
           "request": {
             "method": "GET",
-            "description": "Свежие пины из открытой RSS-ленты доски с датами, описанием и ссылками на миниатюры.",
+            "description": "Пины одной открытой доски с датами, описаниями и миниатюрами. Можно отобрать записи по слову.",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/social/?tool=pinfeed&q=etsy%2Fhome-decor",
@@ -2838,6 +2838,40 @@
                 {
                   "key": "q",
                   "value": "Москва"
+                },
+                {
+                  "key": "kind",
+                  "value": "ru"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Иллюстрации статьи · wikiimages",
+          "request": {
+            "method": "GET",
+            "description": "До 40 растровых изображений из статьи. Название должно совпасть с заголовком на выбранном языке. В результатах есть ссылка на страницу каждого файла.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=wikiimages&q=%D0%A1%D0%B0%D0%B4+%D0%BA%D0%B0%D0%BC%D0%BD%D0%B5%D0%B9&kind=ru",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "wikiimages"
+                },
+                {
+                  "key": "q",
+                  "value": "Сад камней"
                 },
                 {
                   "key": "kind",
@@ -4141,6 +4175,36 @@
                 {
                   "key": "q",
                   "value": "landscape"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Фото по теме · photosearch",
+          "request": {
+            "method": "GET",
+            "description": "Ищет фотографии на Flickr по словам или целой фразе. Откройте страницу снимка, чтобы посмотреть условия использования.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=photosearch&q=%D1%8F%D0%BF%D0%BE%D0%BD%D1%81%D0%BA%D0%B8%D0%B9+%D1%81%D0%B0%D0%B4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "photosearch"
+                },
+                {
+                  "key": "q",
+                  "value": "японский сад"
                 }
               ]
             }
@@ -5933,6 +5997,665 @@
                 {
                   "key": "q",
                   "value": "Austin, TX"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "RuTube",
+      "item": [
+        {
+          "name": "Поиск видео RuTube · rusearch",
+          "request": {
+            "method": "GET",
+            "description": "До 100 роликов в порядке выдачи. Откройте канал или комментарии к ролику из результатов.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=rusearch&q=python",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "rusearch"
+                },
+                {
+                  "key": "q",
+                  "value": "python"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Видео канала RuTube · ruchannel",
+          "request": {
+            "method": "GET",
+            "description": "Первая страница публичных роликов канала с датами, длительностью и просмотрами.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ruchannel&q=43277467",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ruchannel"
+                },
+                {
+                  "key": "q",
+                  "value": "43277467"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Карточка видео RuTube · ruvideo",
+          "request": {
+            "method": "GET",
+            "description": "Название, автор, категория, просмотры и обложка открытого видео.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ruvideo&q=fecbf6dae23b4e9edf33cd8a1c31b8fd",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ruvideo"
+                },
+                {
+                  "key": "q",
+                  "value": "fecbf6dae23b4e9edf33cd8a1c31b8fd"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Комментарии RuTube · rucomments",
+          "request": {
+            "method": "GET",
+            "description": "Первая страница открытых комментариев. Отфильтруйте реплики и передайте их в анализ текста.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=rucomments&q=fecbf6dae23b4e9edf33cd8a1c31b8fd",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "rucomments"
+                },
+                {
+                  "key": "q",
+                  "value": "fecbf6dae23b4e9edf33cd8a1c31b8fd"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Пресса",
+      "item": [
+        {
+          "name": "Ленты изданий · pressfeed",
+          "request": {
+            "method": "GET",
+            "description": "Свежие заголовки из выбранной RSS-ленты. Можно оставить только заголовки с нужным словом.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=pressfeed&q=wired",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "pressfeed"
+                },
+                {
+                  "key": "q",
+                  "value": "wired"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "НХЛ",
+      "item": [
+        {
+          "name": "Расписание НХЛ · nhlgames",
+          "request": {
+            "method": "GET",
+            "description": "Матчи на семь дней с выбранной даты, арена и счёт, если он известен. Сначала указаны гости, затем хозяева. Для текущей недели введите now.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=nhlgames&q=2026-12-29",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "nhlgames"
+                },
+                {
+                  "key": "q",
+                  "value": "2026-12-29"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Таблица НХЛ · nhlstandings",
+          "request": {
+            "method": "GET",
+            "description": "Место в лиге, очки и результаты команд на дату. Для текущей таблицы введите now.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=nhlstandings&q=2026-12-29",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "nhlstandings"
+                },
+                {
+                  "key": "q",
+                  "value": "2026-12-29"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coursera",
+      "item": [
+        {
+          "name": "Поиск на Coursera · coursera",
+          "request": {
+            "method": "GET",
+            "description": "Курсы и специализации из открытого каталога. Условия доступа и стоимость уточняйте у организатора.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=coursera&q=python",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "coursera"
+                },
+                {
+                  "key": "q",
+                  "value": "python"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MIT Learn",
+      "item": [
+        {
+          "name": "Бесплатные материалы MIT · mitcourses",
+          "request": {
+            "method": "GET",
+            "description": "Курсы, программы и лекции с бесплатным доступом по данным MIT Learn. У сертификата могут быть отдельные условия.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=mitcourses&q=python&kind=course",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "mitcourses"
+                },
+                {
+                  "key": "q",
+                  "value": "python"
+                },
+                {
+                  "key": "kind",
+                  "value": "course"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasty",
+      "item": [
+        {
+          "name": "Поиск рецептов · tasty",
+          "request": {
+            "method": "GET",
+            "description": "Введите продукт или блюдо по-английски. Выберите рецепт, чтобы посмотреть ингредиенты и количество порций.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=tasty&q=apple",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "tasty"
+                },
+                {
+                  "key": "q",
+                  "value": "apple"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Список ингредиентов · ingredients",
+          "request": {
+            "method": "GET",
+            "description": "Ингредиенты рецепта в исходных единицах. Список можно скачать в CSV или JSON.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ingredients&q=apple-galette",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ingredients"
+                },
+                {
+                  "key": "q",
+                  "value": "apple-galette"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Страны",
+      "item": [
+        {
+          "name": "Страны по коду · countries",
+          "request": {
+            "method": "GET",
+            "description": "Столица, валюта, домен и языки по данным GeoNames. Введите до 15 кодов из двух или трёх букв либо all для всего справочника.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=countries&q=RU%2CDE%2CUS",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "countries"
+                },
+                {
+                  "key": "q",
+                  "value": "RU,DE,US"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Индексы",
+      "item": [
+        {
+          "name": "Город по индексу · postal",
+          "request": {
+            "method": "GET",
+            "description": "Страна и почтовый индекс через пробел. Координаты в справочнике примерные, для точной доставки проверьте адрес у почтовой службы.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=postal&q=RU+101000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "postal"
+                },
+                {
+                  "key": "q",
+                  "value": "RU 101000"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Погода",
+      "item": [
+        {
+          "name": "Погода по часам · weather",
+          "request": {
+            "method": "GET",
+            "description": "Прогноз MET Norway на ближайшие 24 часа. Местное время указано для выбранного города. Осадки приведены за следующий час.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=weather&q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "weather"
+                },
+                {
+                  "key": "q",
+                  "value": "Москва"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Погода на неделю · weatherdays",
+          "request": {
+            "method": "GET",
+            "description": "Минимум и максимум температуры по доступным точкам прогноза в местном времени. Сегодня учитываются только оставшиеся часы.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=weatherdays&q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "weatherdays"
+                },
+                {
+                  "key": "q",
+                  "value": "Москва"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Банк России",
+      "item": [
+        {
+          "name": "Курсы валют ЦБ · rates",
+          "request": {
+            "method": "GET",
+            "description": "Официальные курсы на текущую дату по Москве. Введите до 15 кодов через запятую или all. Столбец «За единицу» учитывает номинал.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=rates&q=USD%2CEUR%2CCNY%2CJPY",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "rates"
+                },
+                {
+                  "key": "q",
+                  "value": "USD,EUR,CNY,JPY"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "История курса · ratehistory",
+          "request": {
+            "method": "GET",
+            "description": "Курсы за 30 календарных дней до последней действующей даты включительно. Дни без публикаций пропущены.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=ratehistory&q=USD",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "ratehistory"
+                },
+                {
+                  "key": "q",
+                  "value": "USD"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Конвертер валют · currencycalc",
+          "request": {
+            "method": "GET",
+            "description": "Сумма и два кода через пробел. Расчёт по официальному курсу ЦБ без банковских комиссий. Результат округляется до сотых.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=currencycalc&q=100+USD+RUB",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "currencycalc"
+                },
+                {
+                  "key": "q",
+                  "value": "100 USD RUB"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "NHTSA",
+      "item": [
+        {
+          "name": "Модели по марке и году · carmodels",
+          "request": {
+            "method": "GET",
+            "description": "Список моделей из американского справочника vPIC. Введите полное название марки латиницей и модельный год с 1980-го.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=carmodels&q=Toyota+2024",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "carmodels"
+                },
+                {
+                  "key": "q",
+                  "value": "Toyota 2024"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Типы транспорта марки · cartypes",
+          "request": {
+            "method": "GET",
+            "description": "Категории транспорта по данным американского справочника vPIC. Используйте полное название марки латиницей.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/social/?tool=cartypes&q=Toyota",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "social",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "tool",
+                  "value": "cartypes"
+                },
+                {
+                  "key": "q",
+                  "value": "Toyota"
                 }
               ]
             }

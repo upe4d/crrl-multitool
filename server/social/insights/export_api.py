@@ -45,13 +45,19 @@ def field(name, tool):
         kind = "integer"
     if name in {"members","onlineMembers","talking","uptimeSec","dislikes"}:
         kind = "integer"
-    if name in ("installs voteCount widthPx editions pages observations stores listingCount newListings "
+    if name in ("installs voteCount widthPx heightPx editions pages observations stores listingCount newListings "
                 "paidMembers totalMembers").split() or (name=="comments" and tool in {"okposts","communityfeed"}):
         kind = "integer"
     if name in ("avgReactions ratingPct amount regularUsd discountPct askingUsd daysMarket rentUsd priorRentUsd "
                 "minPrice medianPrice maxPrice").split():
         kind = "number"
-    if name in {"live","online","rounded","discount"}:
+    if name in ("awayScore homeScore games wins losses otl points prepMin cookMin totalMin nominal "
+                "forecastPoints vehicleTypeId makeId modelId").split():
+        kind = "integer"
+    if name in ("baseAmount rate converted nominalRub unitRub temperature windMps humidityPct cloudPct "
+                "rainMm coldest warmest windMax").split():
+        kind = "number"
+    if name in {"live","online","rounded","discount","pinned"}:
         kind = "boolean"
     if name in {"filmRating","fanRate","distanceKm","playHours","lat","lon"}:
         kind = "number"
@@ -85,7 +91,7 @@ def envelope(tool, meta):
              "source":{"type":"string","format":"uri"}}
     if tool=="mastotags":
         props["exactOnly"]={"type":"boolean","description":"Доступен точный тег без похожих вариантов."}
-    if tool in {"wikinear","wikisearch","mastotags"}:
+    if tool in {"wikinear","wikisearch","mastotags","ytchannels","ytsearch"}:
         props["stale"]={"type":"boolean","description":"При временном сбое выдана копия за последний час. Исходное время в fetchedAt."}
     if tool in {"groupcompare","communityfeed","fbpages","tgfeed","tgchannels","igprofiles","ttcompare"}:
         props["unavailable"] = array({"type":"string"})
@@ -154,7 +160,7 @@ def operation(post):
             parameter("kind","Тема конференции, категория места, система вакансий или язык. Допустимые значения зависят от метода.",
                       {"type":"string","enum":sorted({v for m in GET.values() for v in m.get("kind",[])})},
                       examples={k:{"summary":k,"value":m["kind"][0]} for k,m in GET.items() if "kind" in m}),
-            parameter("term","Поисковая фраза. Обязательна для tgsearch, необязательна для tgfeed и communityfeed.",
+            parameter("term","Поисковая фраза. Обязательна для tgsearch, необязательна для tgfeed, communityfeed, pressfeed, pinterest, pinboards и pinfeed.",
                       {"type":"string","maxLength":90},example="bot"),
             parameter("before_id","telegram и tgsearch. Только посты старше заданного ID.",
                       {"type":"integer","minimum":1,"maximum":2147483647})]
@@ -183,12 +189,13 @@ def operation(post):
 
 
 def spec():
-    schemas = {"Error":obj({"error":{"type":"string"}},"error"),
+    schemas = {"Error":obj({"error":{"type":"string"},"field":{"type":"string"},
+                            "hint":{"type":"string"},"example":{"type":"string"}},"error"),
                "Directory":obj({"tools":array({"type":"string"}),"postTools":array({"type":"string"}),
                                 "total":{"type":"integer"},
                                 **{key:{"type":"string","format":"uri"} for key in ("docs","catalog","openapi","postman","phpKit","alternatives","directory")}}, "tools","postTools")}
     schemas.update({"Result_"+k:envelope(k,m) for k,m in CATALOG.items()})
-    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.5.0",
+    return {"openapi":"3.0.3","info":{"title":"Мультитул · Соцсети","version":"1.6.0",
             "description":"Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous, для captiontext передайте format и text. Отдельные источники имеют собственный лимит. Параметры каждого метода в catalog.json."},
             "servers":[{"url":BASE}],"externalDocs":{"url":BASE+"/social/#api"},
             "paths":{PATH:{"get":operation(False),"post":operation(True)}},"components":{"schemas":schemas}}

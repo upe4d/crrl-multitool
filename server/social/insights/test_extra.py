@@ -2,10 +2,12 @@
 import csv
 from io import StringIO
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import catalog_analysis as analysis
 import catalog_books as books
 import catalog_groups as groups

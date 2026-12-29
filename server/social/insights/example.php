@@ -18,6 +18,43 @@ $place = static fn(string $id): string => str_contains($id, '-') ? strtoupper(su
 $mode = $argv[1] ?? '';
 try {
     switch ($mode) {
+        case 'rutube':
+            $data = $client->fetch('rusearch', $argv[2] ?? 'python');
+            break;
+        case 'rucomments':
+            $data = $client->fetch('rucomments', $argv[2] ?? 'fecbf6dae23b4e9edf33cd8a1c31b8fd');
+            break;
+        case 'press':
+            $data = $client->fetch('pressfeed', $argv[2] ?? 'wired', term:$argv[3] ?? null);
+            break;
+        case 'courses':
+            $data = $client->fetch('mitcourses', $argv[2] ?? 'python', kind:$argv[3] ?? 'course');
+            break;
+        case 'recipe':
+            $data = $client->fetch('ingredients', $argv[2] ?? 'apple-galette');
+            break;
+        case 'weather':
+            $data = $client->fetch('weatherdays', $argv[2] ?? 'Москва');
+            break;
+        case 'countries':
+            $data = $client->fetch('countries', $argv[2] ?? 'RU,DE,US');
+            break;
+        case 'exchange':
+            // Сумма и коды передаются одним параметром. Номинал уже учтён в курсе.
+            $data = $client->fetch('currencycalc', ($argv[2] ?? '100').' '.($argv[3] ?? 'USD').' '.($argv[4] ?? 'RUB'));
+            break;
+        case 'models':
+            $data = $client->fetch('carmodels', ($argv[2] ?? 'Toyota').' '.($argv[3] ?? '2024'));
+            break;
+        case 'hockey':
+            $data = $client->fetch('nhlgames', $argv[2] ?? 'now');
+            break;
+        case 'photos':
+            $data = $client->fetch('photosearch', $argv[2] ?? 'кальян');
+            break;
+        case 'illustrations':
+            $data = $client->fetch('wikiimages', $argv[2] ?? 'кальян', kind:$argv[3] ?? 'ru');
+            break;
         case 'groups':
             $data = $client->fetch('groupcompare', $argv[2] ?? 'vk:22822305,ok:ok');
             break;
@@ -147,7 +184,7 @@ try {
             );
             break;
         default:
-            fwrite(STDERR, "php example.php groups vk:22822305,ok:ok\nphp example.php community vk:22822305,ok:ok\nphp example.php vk 22822305\nphp example.php ok ok\nphp example.php prices 3017620422003\nphp example.php books Tolstoy\nphp example.php plugins forms\nphp example.php patreon video\nphp example.php rents Austin\nphp example.php profiles Q23548\nphp example.php audience Q23548\nphp example.php pins etsy/home-decor\nphp example.php conferences 2027 javascript\nphp example.php tgsearch telegram bot\nphp example.php tgfeed telegram,trydarkside\nphp example.php hours\nphp example.php subtitles\nphp example.php places Москва museum\nphp example.php company linear ashby\nphp example.php video\nphp example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\nphp example.php xhistory top RU\nphp example.php cities RU-moscow RU-saint-petersburg\nphp example.php related top RU\nphp example.php reddit r/pics\nphp example.php flights MOW-LED\nphp example.php videos food\n");
+            fwrite(STDERR, "php example.php rutube python\nphp example.php rucomments fecbf6dae23b4e9edf33cd8a1c31b8fd\nphp example.php press wired\nphp example.php courses python\nphp example.php recipe apple-galette\nphp example.php weather Москва\nphp example.php countries RU,DE,US\nphp example.php exchange 100 USD RUB\nphp example.php models Toyota 2024\nphp example.php hockey 2026-12-29\nphp example.php photos кальян\nphp example.php illustrations кальян\nphp example.php groups vk:22822305,ok:ok\nphp example.php community vk:22822305,ok:ok\nphp example.php vk 22822305\nphp example.php ok ok\nphp example.php prices 3017620422003\nphp example.php books Tolstoy\nphp example.php plugins forms\nphp example.php patreon video\nphp example.php rents Austin\nphp example.php profiles Q23548\nphp example.php audience Q23548\nphp example.php pins etsy/home-decor\nphp example.php conferences 2027 javascript\nphp example.php tgsearch telegram bot\nphp example.php tgfeed telegram,trydarkside\nphp example.php hours\nphp example.php subtitles\nphp example.php places Москва museum\nphp example.php company linear ashby\nphp example.php video\nphp example.php trends RU\nphp example.php telegram telegram\nphp example.php reviews org.telegram.messenger RU\nphp example.php growth\nphp example.php xhistory top RU\nphp example.php cities RU-moscow RU-saint-petersburg\nphp example.php related top RU\nphp example.php reddit r/pics\nphp example.php flights MOW-LED\nphp example.php videos food\n");
             exit($mode === '' ? 0 : 1);
     }
     echo json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), PHP_EOL;

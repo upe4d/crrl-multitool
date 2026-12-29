@@ -1,7 +1,8 @@
-import {$,el,button,sections,tones,options,normalize,payload,validate,toLines} from './model.js?v=29n';
-import {build,preview,lookup,docs,reference} from './requests.js?v=29n';
-import {directory} from './directory.js?v=29n';
-import {show} from './results.js?v=29n';
+import {$,el,button,sections,tones,options,normalize,payload,validate,toLines} from './model.js?v=29r';
+import {build,preview,lookup,docs,reference} from './requests.js?v=29r';
+import {directory} from './directory.js?v=29r';
+import {show} from './results.js?v=29s';
+import {clearHelp,explain,inputHelp} from './input.js?v=29r';
 
 const form=$('#request'),info=$('#status'),search=$('#find'),choices=$('#matches');
 const inputs=['q','option','cursor','country','month','lines','past','term','kind'];
@@ -16,7 +17,7 @@ function setStatus(message='',fail=false,action=null){
   lastRetry=action;
 }
 function busy(value){
-  $('#submit').disabled=value;
+  $('#submit').disabled=$('#byTopic').disabled=value;
   $('#cancel').hidden=!value;
   $('#history').disabled=value;
   form.setAttribute('aria-busy',String(value));
@@ -50,7 +51,7 @@ function compactNav(host,limit){
     if(open)extra[0].focus({preventScroll:true});
   });
   toggle.className='expand-list';
-  toggle.setAttribute('aria-label',host.id==='tools'?'Другие инструменты':'Другие площадки');
+  toggle.setAttribute('aria-label',host.id==='sections'?'Другие разделы':host.id==='tools'?'Другие инструменты':'Другие площадки');
   toggle.setAttribute('aria-expanded','false');
 }
 function nav(){
@@ -69,6 +70,7 @@ function nav(){
     icon.append(path);btn.append(icon);
     el('span',btn,part.title);
   }
+  compactNav($('#sections'),7);
   $('#sources').replaceChildren();
   const platforms=new Set(section.keys.map(k=>tools[k].platform));
   $('#sources').hidden=platforms.size===1;
@@ -100,6 +102,7 @@ function select(key,preferred){
   remember.set(section.key,tool);
   document.title=meta.title+' · Соцсети · Мультитул';
   setStatus();
+  clearHelp();
   nav();
   const local=tool==='file',post=meta.method==='POST';
   $('#importer').hidden=!local;
@@ -140,10 +143,14 @@ function select(key,preferred){
   $('#termWrap').hidden=meta.term===undefined;
   $('#term').required=meta.term!==undefined&&!meta.optionalTerm;
   $('#term').value='';
-  $('#term').placeholder=meta.optionalTerm?'Все публикации':meta.term||'';
+  const pins=source==='Pinterest';
+  $('#byTopic').hidden=!pins;
+  $('#termLabel').textContent=pins?(key==='pinboards'?'Слово в названии':'Слово в описании'):'Поиск по тексту';
+  $('#term').placeholder=pins?'Необязательно':meta.optionalTerm?'Все публикации':meta.term||'';
   $('#kindWrap').hidden=!meta.kind;
   $('#kindLabel').textContent=meta.kindLabel||'Тип';
   options($('#kind'),meta.kind);
+  if(tool==='mitcourses')for(const opt of $('#kind').options)if(opt.value==='all')opt.textContent='Все материалы';
   if(tool==='places'){
     const labels={art:'Галереи',food:'Рестораны'};
     for(const opt of $('#kind').options)if(labels[opt.value])opt.textContent=labels[opt.value];
@@ -197,6 +204,8 @@ function load(){
   select(Object.hasOwn(tools,key)?key:'telegram',history.state?.section);
 }
 function example(){
+  clearHelp();
+  setStatus();
   if(meta.method==='POST'){
     $('#lines').value=meta.sample.text??toLines(tool,meta.sample.items);
     $('#past').value=tool==='growth'?toLines(tool,meta.sample.previous):'';
@@ -219,12 +228,29 @@ function current(){
   return {q:tool==='flightdays'&&value?value+'-'+$('#month').value:value,
     kind:$('#kind').value,term:$('#term').value.trim(),country:$('#country').value,before:$('#cursor').value};
 }
+// Переход по подсказке сохраняет введённую фразу. Смену сервиса подтверждает сам посетитель.
+function searchWith(key,value,term=''){
+  go(key,section?.key);
+  clearHelp();
+  $('#q').value=value;
+  if(term){
+    $('#term').value=term;
+    $('#cursor').value='';
+    sample();
+    setStatus('Поисковая фраза сохранена. Укажите канал или вставьте ссылку на него.');
+    $('#q').focus();
+    return;
+  }
+  sample();
+  form.requestSubmit();
+}
 function sample(reset=false){
   if(tool==='file')return;
   const fields=current();
   const useExample=fields.body?!fields.body.text&&!fields.body.items?.length&&!fields.body.previous?.length:
     !fields.q||Boolean(meta.term&&!fields.term);
-  preview(tool,meta,build(tool,meta,useExample&&fields.body?{}:fields),useExample,reset);
+  const wrongKind=Boolean(inputHelp(tool,$('#q').value));
+  preview(tool,meta,build(tool,meta,wrongKind||(useExample&&fields.body)?{}:fields),useExample||wrongKind,reset);
 }
 function display(data,state){
   // При переходе в связанный инструмент сохраняем исходную выдачу вместе с фильтром и сортировкой.
@@ -278,6 +304,14 @@ function earlier(data,state){
 }
 async function request(fields,data=null,state=null){
   if(abort)return;
+  clearHelp();
+  const issue=inputHelp(tool,$('#q').value);
+  if(issue){
+    $('#results').hidden=true;
+    setStatus();
+    explain(tool,issue,searchWith);
+    return;
+  }
   if(fields.body){
     try{validate(fields.body)}catch(error){setStatus(error.message,true);return}
   }else if(!fields.q){
@@ -302,6 +336,12 @@ async function request(fields,data=null,state=null){
     const result=await response.json();
     if(abort!==task)return;
     if(!response.ok){
+      if(!$('#qWrap').hidden&&(result.field==='q'||(response.status===422&&!body))){
+        busy(false);
+        setStatus();
+        explain(tool,result,searchWith);
+        return;
+      }
       const seconds=response.headers.get('Retry-After');
       const message=response.status===429&&seconds?'Лимит запросов. Повторите через '+seconds+' с.':result.error;
       setStatus(message||'Источник временно недоступен.',true,response.status>=500||response.status===429?retry:null);
@@ -398,7 +438,7 @@ async function importFile(){
 }
 
 async function start(){
-  const response=await fetch('/api/v1/social/catalog.json?v=29n');
+  const response=await fetch('/api/v1/social/catalog.json?v=29r');
   if(!response.ok)throw Error('catalog');
   catalog=await response.json();
   tools={...catalog,file:{platform:'CSV',title:'Импорт CSV',description:''}};
@@ -412,11 +452,36 @@ async function start(){
   docs(catalog,go);
   reference(catalog,go);
   directory(catalog,go);
-  form.addEventListener('input',()=>sample());
+  form.addEventListener('input',event=>{
+    if(event.target!==form){
+      clearHelp();
+      if(!abort)setStatus();
+    }
+    sample();
+  });
+  $('#byTopic').onclick=()=>{
+    setStatus();
+    const text=$('#term').value.trim()||$('#q').value.trim();
+    const issue=inputHelp(tool,text,true);
+    if(issue)explain(tool,issue,searchWith,false);
+    if(!text)$('#q').focus();
+  };
+  // При пустой фразе браузер может остановить отправку до события submit.
+  $('#term').addEventListener('invalid',event=>{
+    if(tool!=='tgsearch')return;
+    const issue=inputHelp(tool,$('#q').value);
+    if(!issue?.term)return;
+    event.preventDefault();
+    explain(tool,issue,searchWith);
+  });
   form.onsubmit=e=>{e.preventDefault();request(current())};
   $('#file').onchange=importFile;
   $('#captionFile').onchange=importCaptions;
   $('#q').addEventListener('input',()=>{
+    if(tool==='wikiimages'){
+      const lang=$('#q').value.trim().match(/^https?:\/\/(ru|en|de|fr|es)\.(?:m\.)?wikipedia\.org\/wiki\//i)?.[1];
+      if(lang)$('#kind').value=lang.toLowerCase();
+    }
     if(tool!=='companyjobs')return;
     if($('#q').value.includes('jobs.ashbyhq.com/'))$('#kind').value='ashby';
     if($('#q').value.includes('greenhouse.io/'))$('#kind').value='greenhouse';

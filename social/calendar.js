@@ -35,7 +35,7 @@ export function calendarText(rows){
       event.push('DTSTART:'+instant(new Date(row.date)));
       if(row.endDate&&Date.parse(row.endDate)>Date.parse(row.date))event.push('DTEND:'+instant(new Date(row.endDate)));
     }
-    if(row.place||row.online)event.push('LOCATION:'+escapeText(row.place||'Онлайн'));
+    if(row.place||row.arena||row.online)event.push('LOCATION:'+escapeText(row.place||row.arena||'Онлайн'));
     result.push(...event,'END:VEVENT');
   }
   result.push('END:VCALENDAR');

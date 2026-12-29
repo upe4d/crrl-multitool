@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Мультитул · Соцсети",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "description": "Без ключа. 30 запросов в минуту с одного IP. Кеш GET до 10 минут. POST без кеша, до 500 строк на массив и 512 КиБ на запрос. Для growth нужны items и previous, для captiontext передайте format и text. Отдельные источники имеют собственный лимит. Параметры каждого метода в catalog.json."
   },
   "servers": [
@@ -194,7 +194,29 @@
                 "foodprices",
                 "gamedeals",
                 "realty",
-                "rents"
+                "rents",
+                "rusearch",
+                "ruchannel",
+                "ruvideo",
+                "rucomments",
+                "pressfeed",
+                "nhlgames",
+                "nhlstandings",
+                "coursera",
+                "mitcourses",
+                "tasty",
+                "ingredients",
+                "countries",
+                "postal",
+                "weather",
+                "weatherdays",
+                "rates",
+                "ratehistory",
+                "currencycalc",
+                "carmodels",
+                "cartypes",
+                "photosearch",
+                "wikiimages"
               ]
             }
           },
@@ -878,6 +900,94 @@
               "rents": {
                 "summary": "rents",
                 "value": "Austin, TX"
+              },
+              "rusearch": {
+                "summary": "rusearch",
+                "value": "python"
+              },
+              "ruchannel": {
+                "summary": "ruchannel",
+                "value": "43277467"
+              },
+              "ruvideo": {
+                "summary": "ruvideo",
+                "value": "fecbf6dae23b4e9edf33cd8a1c31b8fd"
+              },
+              "rucomments": {
+                "summary": "rucomments",
+                "value": "fecbf6dae23b4e9edf33cd8a1c31b8fd"
+              },
+              "pressfeed": {
+                "summary": "pressfeed",
+                "value": "wired"
+              },
+              "nhlgames": {
+                "summary": "nhlgames",
+                "value": "2026-12-29"
+              },
+              "nhlstandings": {
+                "summary": "nhlstandings",
+                "value": "2026-12-29"
+              },
+              "coursera": {
+                "summary": "coursera",
+                "value": "python"
+              },
+              "mitcourses": {
+                "summary": "mitcourses",
+                "value": "python"
+              },
+              "tasty": {
+                "summary": "tasty",
+                "value": "apple"
+              },
+              "ingredients": {
+                "summary": "ingredients",
+                "value": "apple-galette"
+              },
+              "countries": {
+                "summary": "countries",
+                "value": "RU,DE,US"
+              },
+              "postal": {
+                "summary": "postal",
+                "value": "RU 101000"
+              },
+              "weather": {
+                "summary": "weather",
+                "value": "Москва"
+              },
+              "weatherdays": {
+                "summary": "weatherdays",
+                "value": "Москва"
+              },
+              "rates": {
+                "summary": "rates",
+                "value": "USD,EUR,CNY,JPY"
+              },
+              "ratehistory": {
+                "summary": "ratehistory",
+                "value": "USD"
+              },
+              "currencycalc": {
+                "summary": "currencycalc",
+                "value": "100 USD RUB"
+              },
+              "carmodels": {
+                "summary": "carmodels",
+                "value": "Toyota 2024"
+              },
+              "cartypes": {
+                "summary": "cartypes",
+                "value": "Toyota"
+              },
+              "photosearch": {
+                "summary": "photosearch",
+                "value": "японский сад"
+              },
+              "wikiimages": {
+                "summary": "wikiimages",
+                "value": "Сад камней"
               }
             }
           },
@@ -994,6 +1104,7 @@
               "type": "string",
               "enum": [
                 "accessibility",
+                "all",
                 "android",
                 "api",
                 "art",
@@ -1002,6 +1113,7 @@
                 "cafe",
                 "carhire",
                 "charge",
+                "course",
                 "data",
                 "de",
                 "devops",
@@ -1037,7 +1149,8 @@
                 "sights",
                 "spanish",
                 "station",
-                "theatre"
+                "theatre",
+                "video"
               ]
             },
             "examples": {
@@ -1068,6 +1181,14 @@
               "conferences": {
                 "summary": "conferences",
                 "value": "javascript"
+              },
+              "mitcourses": {
+                "summary": "mitcourses",
+                "value": "course"
+              },
+              "wikiimages": {
+                "summary": "wikiimages",
+                "value": "ru"
               }
             }
           },
@@ -1075,7 +1196,7 @@
             "in": "query",
             "name": "term",
             "required": false,
-            "description": "Поисковая фраза. Обязательна для tgsearch, необязательна для tgfeed и communityfeed.",
+            "description": "Поисковая фраза. Обязательна для tgsearch, необязательна для tgfeed, communityfeed, pressfeed, pinterest, pinboards и pinfeed.",
             "schema": {
               "type": "string",
               "maxLength": 90
@@ -1606,6 +1727,72 @@
                       "$ref": "#/components/schemas/Result_rents"
                     },
                     {
+                      "$ref": "#/components/schemas/Result_rusearch"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ruchannel"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ruvideo"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_rucomments"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_pressfeed"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_nhlgames"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_nhlstandings"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_coursera"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_mitcourses"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_tasty"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ingredients"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_countries"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_postal"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_weather"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_weatherdays"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_rates"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_ratehistory"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_currencycalc"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_carmodels"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_cartypes"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_photosearch"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Result_wikiimages"
+                    },
+                    {
                       "$ref": "#/components/schemas/Directory"
                     }
                   ]
@@ -1712,7 +1899,7 @@
             }
           }
         },
-        "description": "**telegram** · Telegram · Посты канала\n\n**channel** · YouTube · Видео канала\n\n**comments** · YouTube · Комментарии к видео\n\n**subtitles** · YouTube · Субтитры\n\n**ttprofile** · TikTok · Профиль\n\n**ttfeed** · TikTok · Рекомендации\n\n**tiktok** · TikTok · Код плеера\n\n**instagram** · Instagram · Публикации и Reels\n\n**reddit** · Reddit · Карточка поста\n\n**redditlinks** · Reddit · Упоминания на Hacker News\n\n**bluesky** · Bluesky · Публикации автора\n\n**trends** · Mastodon · Популярные теги\n\n**pinterest** · Pinterest · Пины профиля\n\n**vimeo** · Vimeo · Карточка видео\n\n**dailymotion** · Dailymotion · Карточка видео\n\n**hn** · Hacker News · Популярные публикации\n\n**googletrends** · Google · Поисковые тренды. q = RU, US, GB, KZ, DE, FR, UA, BY, UZ, GE, AM, AZ, KG, IN, JP, KR, BR, CA, AU, IT, ES, TR, PL, NL, CH, SE, PT, ID, MX, AE, AR, AT, BE, CZ, DK, GR, HU, IE, IL, NO, NZ, PH, RO, SG, TH, ZA, FI, CO, EG, SA, VN, TW, MY, PK, NG\n\n**googlenews** · Google · Новости. q = RU, US, GB, DE, FR\n\n**tttags** · TikTok · Хештеги недели\n\n**ttsongs** · TikTok · Песни\n\n**ttsounds** · TikTok · Звуки\n\n**ttcreators** · TikTok · Авторы. q = RU, US, ALL\n\n**ytregional** · YouTube · Видео по странам. q = RU, US, GB, DE, FR\n\n**ytchart** · YouTube · Клипы за сутки\n\n**ytcountries** · YouTube · В трендах разных стран\n\n**xtrends** · X / Twitter · Обсуждаемые темы. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-moscow, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**spotifychart** · Spotify · Мировой чарт\n\n**wikitop** · Википедия · Популярные статьи. q = ru, en, de, fr, es\n\n**bskytrends** · Bluesky · Темы дня\n\n**reddittop** · Reddit · Обсуждаемые посты\n\n**gittrends** · GitHub · Растущие проекты. q = daily, weekly, monthly\n\n**producthunt** · Product Hunt · Запуски продуктов\n\n**apprank** · Apple · Бесплатные приложения. q = RU, US, GB, DE, FR, KZ\n\n**podcasts** · Apple · Подкасты. q = RU, US, GB, DE, FR, KZ\n\n**mastolinks** · Mastodon · Ссылки\n\n**mastoposts** · Mastodon · Посты\n\n**taghistory** · Mastodon · Динамика тега\n\n**tagfeed** · Mastodon · Публикации по тегу\n\n**bskyreplies** · Bluesky · Ответы к посту\n\n**hnsearch** · Hacker News · Поиск по комментариям\n\n**hncomments** · Hacker News · Ветка обсуждения\n\n**playreviews** · Google Play · Отзывы Android\n\n**applereviews** · App Store · Отзывы iOS\n\n**adsgoogle** · Google Ads · Поиск рекламодателя\n\n**adslinkedin** · LinkedIn · Поиск по объявлениям\n\n**playsearch** · Google Play · Найти приложение\n\n**applesearch** · App Store · Найти приложение\n\n**ttvideos** · TikTok · Видео недели. q = all, beauty, comedy, education, fashion, finance, fitness, food, gaming, home-decor, music, parenting, pets, small-business, tech-ai, travel\n\n**tttagrank** · TikTok · Теги в роликах. q = all, beauty, comedy, education, fashion, finance, fitness, food, gaming, home-decor, music, parenting, pets, small-business, tech-ai, travel\n\n**ttengagement** · TikTok · Вовлечённость. q = RU, US, ALL\n\n**igvideos** · Instagram · Популярное в Instagram. q = art, beauty, fashion, fitness, food, home-decor, music, parenting, pets, photography, real-estate, small-business, travel, weddings, wellness\n\n**ytvideos** · YouTube · По темам. q = all, beauty, business, cars, diy, education, finance, fitness, food, gaming, health, music, parenting, photography, tech-ai, travel\n\n**videomix** · Сравнение · Видео на трёх площадках. q = beauty, fitness, food, music, parenting, travel\n\n**ytshorts** · YouTube · Shorts. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytshorttags** · YouTube · Теги Shorts. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytrising** · YouTube · Рост каналов. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytdaily** · YouTube · Прирост за сутки\n\n**yttrailers** · YouTube · Трейлеры\n\n**xday** · X / Twitter · Топ за сутки. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-moscow, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**xhistory** · X / Twitter · История темы\n\n**xtags** · X / Twitter · Теги за сутки. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-moscow, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**googlehistory** · Google · История за 48 часов. q = fresh, volume, rising\n\n**googlestories** · Google · Новости по запросам. q = RU, US, GB, KZ, DE, FR, UA, BY, UZ, GE, AM, AZ, KG, IN, JP, KR, BR, CA, AU, IT, ES, TR, PL, NL, CH, SE, PT, ID, MX, AE, AR, AT, BE, CZ, DK, GR, HU, IE, IL, NO, NZ, PH, RO, SG, TH, ZA, FI, CO, EG, SA, VN, TW, MY, PK, NG\n\n**crosscharts** · Сравнение · Топы страны. q = RU, US, GB, DE, FR\n\n**redditday** · Reddit · Архив по дням\n\n**redditsearch** · Reddit · Поиск за неделю\n\n**redditsubs** · Reddit · Сообщества. q = week, day\n\n**flightyear** · Авиабилеты · Цены по месяцам\n\n**flightoffers** · Авиабилеты · Примеры перелётов\n\n**flightdays** · Авиабилеты · Календарь Ryanair\n\n**xcompare** · X / Twitter · Сравнение регионов. q = RU-moscow, ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**xrelated** · X / Twitter · Темы в одно время\n\n**tgsearch** · Telegram · Поиск в канале. term обязателен\n\n**tgfeed** · Telegram · Лента каналов. term необязателен\n\n**tgchannels** · Telegram · Сравнение каналов\n\n**tgpost** · Telegram · Один пост\n\n**tgtop** · Telegram · Популярные посты\n\n**tglinks** · Telegram · Ссылки из постов\n\n**ytsearch** · YouTube · Поиск видео\n\n**ytchannels** · YouTube · Поиск каналов\n\n**ytinfo** · YouTube · О ролике\n\n**ytplaylist** · YouTube · Плейлист\n\n**ytchanneltop** · YouTube · Популярные видео канала\n\n**ttinfo** · TikTok · Статистика ролика\n\n**ttcompare** · TikTok · Сравнение авторов\n\n**igprofiles** · Instagram · Сравнение профилей\n\n**igposts** · Instagram · Публикации профиля\n\n**igpreview** · Instagram · Фото и теги поста\n\n**threads** · Threads · Карточка профиля\n\n**xpost** · X / Twitter · Публикация по ссылке\n\n**dmsearch** · Dailymotion · Поиск видео\n\n**peersearch** · PeerTube · Поиск видео\n\n**bskyfind** · Bluesky · Поиск авторов\n\n**bskyprofile** · Bluesky · Карточка автора\n\n**bskyfeeds** · Bluesky · Авторские ленты\n\n**bskytop** · Bluesky · Популярные публикации\n\n**mastofind** · Mastodon · Поиск авторов\n\n**mastofeed** · Mastodon · Посты автора\n\n**mastodiscuss** · Mastodon · Обсуждение поста\n\n**mastotags** · Mastodon · Поиск хештегов\n\n**gitsearch** · GitHub · Поиск проектов\n\n**gitreleases** · GitHub · Релизы\n\n**gitcontributors** · GitHub · Участники проекта\n\n**newssearch** · Google · Новости по запросу\n\n**suggest** · Google · Поисковые подсказки. kind = ru, en, de, fr, es\n\n**mediumtag** · Medium · Статьи по теме\n\n**mediumauthor** · Medium · Статьи автора\n\n**substack** · Substack · Публикации издания\n\n**vimeofeed** · Vimeo · Видео канала\n\n**dmfeed** · Dailymotion · Видео автора\n\n**wikisearch** · Википедия · Поиск статей. kind = ru, en, de, fr, es\n\n**flickr** · Flickr · Фото по тегу\n\n**jobs** · Jobicy · Удалённая работа\n\n**companyjobs** · Компании · Вакансии компании. kind = greenhouse, ashby\n\n**steamsearch** · Steam · Поиск игр\n\n**steamgame** · Steam · Об игре\n\n**steamreviews** · Steam · Отзывы игроков. kind = russian, english, german, french, spanish\n\n**podsearch** · Apple Podcasts · Поиск подкастов\n\n**episodes** · Apple Podcasts · Выпуски подкаста\n\n**albums** · Apple Music · Поиск альбомов\n\n**imdbsearch** · Кино · Поиск по IMDb\n\n**moviedetails** · Кино · Карточка фильма\n\n**showsearch** · TVmaze · Поиск сериалов\n\n**showepisodes** · TVmaze · Сезоны и серии\n\n**citysearch** · Города · Поиск города\n\n**airports** · Аэропорты · Поиск аэропортов\n\n**airdistance** · Аэропорты · Расстояние между аэропортами\n\n**places** · OpenStreetMap · Места рядом. kind = museum, art, sights, hotel, hostel, cafe, food, park, theatre, carhire, bicycle, fuel, charge, station, ferry, grocery\n\n**wikinear** · Википедия · Статьи о местах рядом. kind = ru, en, de, fr, es\n\n**fbpages** · Facebook · Сравнение страниц\n\n**snapprofile** · Snapchat · Профиль автора\n\n**snapspotlight** · Snapchat · Ролики Spotlight\n\n**discord** · Discord · Аудитория сервера\n\n**twitch** · Twitch · Статус трансляции\n\n**linktree** · Linktree · Ссылки из профиля\n\n**pinboards** · Pinterest · Доски профиля\n\n**pinfeed** · Pinterest · Пины доски\n\n**tumblr** · Tumblr · Записи блога\n\n**letterboxd** · Letterboxd · Кинодневник\n\n**bilipopular** · Bilibili · Популярные видео\n\n**bilivideo** · Bilibili · Статистика видео\n\n**urban** · Urban Dictionary · Словарь сленга\n\n**wpmeetups** · WordPress · Встречи и WordCamp\n\n**conferences** · Confs.tech · Календарь конференций. kind = javascript, python, php, general, data, devops, java, ios, android, kotlin, leadership, accessibility, security, opensource, dotnet, api, product\n\n**brandfind** · Wikidata · Поиск организации\n\n**brandlinks** · Wikidata · Соцсети организации\n\n**brandaudience** · Wikidata · История подписчиков\n\n**vkgroup** · VK · Сообщество VK\n\n**vkposts** · VK · Посты сообщества VK\n\n**okgroup** · Одноклассники · Группа в ОК\n\n**okposts** · Одноклассники · Посты группы в ОК\n\n**groupcompare** · VK и ОК · Сравнение сообществ\n\n**communityfeed** · VK и ОК · Общая лента групп. term необязателен\n\n**patreontop** · Patreon · Авторы по числу подписок. q = all, video, podcasts, games, music, 3d-printing, comics\n\n**patreon** · Patreon · Подписчики автора\n\n**behance** · Behance · Выбор редакции Behance\n\n**wppatterns** · WordPress · Шаблоны блоков\n\n**wpthemes** · WordPress · Темы для WordPress\n\n**wpplugins** · WordPress · Плагины WordPress\n\n**atlassian** · Atlassian · Приложения Jira и Confluence\n\n**books** · Open Library · Поиск книг\n\n**bookeditions** · Open Library · Издания книги\n\n**applebooks** · Apple Books · Книги в Apple Books\n\n**products** · Open Prices · Товары по названию\n\n**foodprices** · Open Prices · Цены по штрихкоду\n\n**gamedeals** · CheapShark · Цены на игры\n\n**realty** · Realtor.com · Продажа жилья в США\n\n**rents** · Zillow · Аренда жилья в США"
+        "description": "**telegram** · Telegram · Посты канала\n\n**channel** · YouTube · Видео канала\n\n**comments** · YouTube · Комментарии к видео\n\n**subtitles** · YouTube · Субтитры\n\n**ttprofile** · TikTok · Профиль\n\n**ttfeed** · TikTok · Рекомендации\n\n**tiktok** · TikTok · Код плеера\n\n**instagram** · Instagram · Публикации и Reels\n\n**reddit** · Reddit · Карточка поста\n\n**redditlinks** · Reddit · Упоминания на Hacker News\n\n**bluesky** · Bluesky · Публикации автора\n\n**trends** · Mastodon · Популярные теги\n\n**pinterest** · Pinterest · Пины профиля. term необязателен\n\n**vimeo** · Vimeo · Карточка видео\n\n**dailymotion** · Dailymotion · Карточка видео\n\n**hn** · Hacker News · Популярные публикации\n\n**googletrends** · Google · Поисковые тренды. q = RU, US, GB, KZ, DE, FR, UA, BY, UZ, GE, AM, AZ, KG, IN, JP, KR, BR, CA, AU, IT, ES, TR, PL, NL, CH, SE, PT, ID, MX, AE, AR, AT, BE, CZ, DK, GR, HU, IE, IL, NO, NZ, PH, RO, SG, TH, ZA, FI, CO, EG, SA, VN, TW, MY, PK, NG\n\n**googlenews** · Google · Новости. q = RU, US, GB, DE, FR\n\n**tttags** · TikTok · Хештеги недели\n\n**ttsongs** · TikTok · Песни\n\n**ttsounds** · TikTok · Звуки\n\n**ttcreators** · TikTok · Авторы. q = RU, US, ALL\n\n**ytregional** · YouTube · Видео по странам. q = RU, US, GB, DE, FR\n\n**ytchart** · YouTube · Клипы за сутки\n\n**ytcountries** · YouTube · В трендах разных стран\n\n**xtrends** · X / Twitter · Обсуждаемые темы. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-moscow, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**spotifychart** · Spotify · Мировой чарт\n\n**wikitop** · Википедия · Популярные статьи. q = ru, en, de, fr, es\n\n**bskytrends** · Bluesky · Темы дня\n\n**reddittop** · Reddit · Обсуждаемые посты\n\n**gittrends** · GitHub · Растущие проекты. q = daily, weekly, monthly\n\n**producthunt** · Product Hunt · Запуски продуктов\n\n**apprank** · Apple · Бесплатные приложения. q = RU, US, GB, DE, FR, KZ\n\n**podcasts** · Apple · Подкасты. q = RU, US, GB, DE, FR, KZ\n\n**mastolinks** · Mastodon · Ссылки\n\n**mastoposts** · Mastodon · Посты\n\n**taghistory** · Mastodon · Динамика тега\n\n**tagfeed** · Mastodon · Публикации по тегу\n\n**bskyreplies** · Bluesky · Ответы к посту\n\n**hnsearch** · Hacker News · Поиск по комментариям\n\n**hncomments** · Hacker News · Ветка обсуждения\n\n**playreviews** · Google Play · Отзывы Android\n\n**applereviews** · App Store · Отзывы iOS\n\n**adsgoogle** · Google Ads · Поиск рекламодателя\n\n**adslinkedin** · LinkedIn · Поиск по объявлениям\n\n**playsearch** · Google Play · Найти приложение\n\n**applesearch** · App Store · Найти приложение\n\n**ttvideos** · TikTok · Видео недели. q = all, beauty, comedy, education, fashion, finance, fitness, food, gaming, home-decor, music, parenting, pets, small-business, tech-ai, travel\n\n**tttagrank** · TikTok · Теги в роликах. q = all, beauty, comedy, education, fashion, finance, fitness, food, gaming, home-decor, music, parenting, pets, small-business, tech-ai, travel\n\n**ttengagement** · TikTok · Вовлечённость. q = RU, US, ALL\n\n**igvideos** · Instagram · Популярное в Instagram. q = art, beauty, fashion, fitness, food, home-decor, music, parenting, pets, photography, real-estate, small-business, travel, weddings, wellness\n\n**ytvideos** · YouTube · По темам. q = all, beauty, business, cars, diy, education, finance, fitness, food, gaming, health, music, parenting, photography, tech-ai, travel\n\n**videomix** · Сравнение · Видео на трёх площадках. q = beauty, fitness, food, music, parenting, travel\n\n**ytshorts** · YouTube · Shorts. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytshorttags** · YouTube · Теги Shorts. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytrising** · YouTube · Рост каналов. q = ALL, US, IN, BR, ID, MX, GB, JP, KR, TR, DE, FR, PH, VN, TH, SA, AE, EG, NG, CA, AU, HK, TW\n\n**ytdaily** · YouTube · Прирост за сутки\n\n**yttrailers** · YouTube · Трейлеры\n\n**xday** · X / Twitter · Топ за сутки. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-moscow, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**xhistory** · X / Twitter · История темы\n\n**xtags** · X / Twitter · Теги за сутки. q = ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-moscow, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**googlehistory** · Google · История за 48 часов. q = fresh, volume, rising\n\n**googlestories** · Google · Новости по запросам. q = RU, US, GB, KZ, DE, FR, UA, BY, UZ, GE, AM, AZ, KG, IN, JP, KR, BR, CA, AU, IT, ES, TR, PL, NL, CH, SE, PT, ID, MX, AE, AR, AT, BE, CZ, DK, GR, HU, IE, IL, NO, NZ, PH, RO, SG, TH, ZA, FI, CO, EG, SA, VN, TW, MY, PK, NG\n\n**crosscharts** · Сравнение · Топы страны. q = RU, US, GB, DE, FR\n\n**redditday** · Reddit · Архив по дням\n\n**redditsearch** · Reddit · Поиск за неделю\n\n**redditsubs** · Reddit · Сообщества. q = week, day\n\n**flightyear** · Авиабилеты · Цены по месяцам\n\n**flightoffers** · Авиабилеты · Примеры перелётов\n\n**flightdays** · Авиабилеты · Календарь Ryanair\n\n**xcompare** · X / Twitter · Сравнение регионов. q = RU-moscow, ALL, RU, US, GB, DE, FR, TR, IN, JP, BR, ES, PL, CA, RU-vladivostok, RU-volgograd, RU-voronezh, RU-yekaterinburg, RU-irkutsk, RU-kazan, RU-krasnodar, RU-krasnoyarsk, RU-nizhny-novgorod, RU-novosibirsk, RU-omsk, RU-perm, RU-samara, RU-saint-petersburg, RU-ufa, RU-khabarovsk, RU-chelyabinsk, US-albuquerque, US-atlanta, US-baltimore, US-baton-rouge, US-birmingham, US-boston, US-washington, US-virginia-beach, US-harrisburg, US-honolulu, US-greensboro, US-denver, US-detroit, US-jackson, US-jacksonville, US-indianapolis, US-kansas-city, US-cleveland, US-colorado-springs, US-columbus, US-las-vegas, US-long-beach, US-los-angeles, US-louisville, US-miami, US-memphis, US-mesa, US-milwaukee, US-minneapolis, US-nashville, US-new-orleans, US-norfolk, US-new-york, US-new-haven, US-oklahoma-city, US-omaha, US-orlando, US-austin, US-pittsburgh, US-portland, US-providence, US-richmond, US-raleigh, US-sacramento, US-san-antonio, US-san-diego, US-san-francisco, US-san-jose, US-seattle, US-salt-lake-city, US-tallahassee, US-tampa, US-tucson, US-philadelphia, US-phoenix, US-fresno, US-houston, US-cincinnati, US-chicago, US-charlotte, US-el-paso\n\n**xrelated** · X / Twitter · Темы в одно время\n\n**tgsearch** · Telegram · Поиск в канале. term обязателен\n\n**tgfeed** · Telegram · Лента каналов. term необязателен\n\n**tgchannels** · Telegram · Сравнение каналов\n\n**tgpost** · Telegram · Один пост\n\n**tgtop** · Telegram · Популярные посты\n\n**tglinks** · Telegram · Ссылки из постов\n\n**ytsearch** · YouTube · Поиск видео\n\n**ytchannels** · YouTube · Поиск каналов\n\n**ytinfo** · YouTube · О ролике\n\n**ytplaylist** · YouTube · Плейлист\n\n**ytchanneltop** · YouTube · Популярные видео канала\n\n**ttinfo** · TikTok · Статистика ролика\n\n**ttcompare** · TikTok · Сравнение авторов\n\n**igprofiles** · Instagram · Сравнение профилей\n\n**igposts** · Instagram · Публикации профиля\n\n**igpreview** · Instagram · Фото и теги поста\n\n**threads** · Threads · Карточка профиля\n\n**xpost** · X / Twitter · Публикация по ссылке\n\n**dmsearch** · Dailymotion · Поиск видео\n\n**peersearch** · PeerTube · Поиск видео\n\n**bskyfind** · Bluesky · Поиск авторов\n\n**bskyprofile** · Bluesky · Карточка автора\n\n**bskyfeeds** · Bluesky · Авторские ленты\n\n**bskytop** · Bluesky · Популярные публикации\n\n**mastofind** · Mastodon · Поиск авторов\n\n**mastofeed** · Mastodon · Посты автора\n\n**mastodiscuss** · Mastodon · Обсуждение поста\n\n**mastotags** · Mastodon · Поиск хештегов\n\n**gitsearch** · GitHub · Поиск проектов\n\n**gitreleases** · GitHub · Релизы\n\n**gitcontributors** · GitHub · Участники проекта\n\n**newssearch** · Google · Новости по запросу\n\n**suggest** · Google · Поисковые подсказки. kind = ru, en, de, fr, es\n\n**mediumtag** · Medium · Статьи по теме\n\n**mediumauthor** · Medium · Статьи автора\n\n**substack** · Substack · Публикации издания\n\n**vimeofeed** · Vimeo · Видео канала\n\n**dmfeed** · Dailymotion · Видео автора\n\n**wikisearch** · Википедия · Поиск статей. kind = ru, en, de, fr, es\n\n**flickr** · Flickr · Фото по тегу\n\n**jobs** · Jobicy · Удалённая работа\n\n**companyjobs** · Компании · Вакансии компании. kind = greenhouse, ashby\n\n**steamsearch** · Steam · Поиск игр\n\n**steamgame** · Steam · Об игре\n\n**steamreviews** · Steam · Отзывы игроков. kind = russian, english, german, french, spanish\n\n**podsearch** · Apple Podcasts · Поиск подкастов\n\n**episodes** · Apple Podcasts · Выпуски подкаста\n\n**albums** · Apple Music · Поиск альбомов\n\n**imdbsearch** · Кино · Поиск по IMDb\n\n**moviedetails** · Кино · Карточка фильма\n\n**showsearch** · TVmaze · Поиск сериалов\n\n**showepisodes** · TVmaze · Сезоны и серии\n\n**citysearch** · Города · Поиск города\n\n**airports** · Аэропорты · Поиск аэропортов\n\n**airdistance** · Аэропорты · Расстояние между аэропортами\n\n**places** · OpenStreetMap · Места рядом. kind = museum, art, sights, hotel, hostel, cafe, food, park, theatre, carhire, bicycle, fuel, charge, station, ferry, grocery\n\n**wikinear** · Википедия · Статьи о местах рядом. kind = ru, en, de, fr, es\n\n**fbpages** · Facebook · Сравнение страниц\n\n**snapprofile** · Snapchat · Профиль автора\n\n**snapspotlight** · Snapchat · Ролики Spotlight\n\n**discord** · Discord · Аудитория сервера\n\n**twitch** · Twitch · Статус трансляции\n\n**linktree** · Linktree · Ссылки из профиля\n\n**pinboards** · Pinterest · Доски профиля. term необязателен\n\n**pinfeed** · Pinterest · Пины доски. term необязателен\n\n**tumblr** · Tumblr · Записи блога\n\n**letterboxd** · Letterboxd · Кинодневник\n\n**bilipopular** · Bilibili · Популярные видео\n\n**bilivideo** · Bilibili · Статистика видео\n\n**urban** · Urban Dictionary · Словарь сленга\n\n**wpmeetups** · WordPress · Встречи и WordCamp\n\n**conferences** · Confs.tech · Календарь конференций. kind = javascript, python, php, general, data, devops, java, ios, android, kotlin, leadership, accessibility, security, opensource, dotnet, api, product\n\n**brandfind** · Wikidata · Поиск организации\n\n**brandlinks** · Wikidata · Соцсети организации\n\n**brandaudience** · Wikidata · История подписчиков\n\n**vkgroup** · VK · Сообщество VK\n\n**vkposts** · VK · Посты сообщества VK\n\n**okgroup** · Одноклассники · Группа в ОК\n\n**okposts** · Одноклассники · Посты группы в ОК\n\n**groupcompare** · VK и ОК · Сравнение сообществ\n\n**communityfeed** · VK и ОК · Общая лента групп. term необязателен\n\n**patreontop** · Patreon · Авторы по числу подписок. q = all, video, podcasts, games, music, 3d-printing, comics\n\n**patreon** · Patreon · Подписчики автора\n\n**behance** · Behance · Выбор редакции Behance\n\n**wppatterns** · WordPress · Шаблоны блоков\n\n**wpthemes** · WordPress · Темы для WordPress\n\n**wpplugins** · WordPress · Плагины WordPress\n\n**atlassian** · Atlassian · Приложения Jira и Confluence\n\n**books** · Open Library · Поиск книг\n\n**bookeditions** · Open Library · Издания книги\n\n**applebooks** · Apple Books · Книги в Apple Books\n\n**products** · Open Prices · Товары по названию\n\n**foodprices** · Open Prices · Цены по штрихкоду\n\n**gamedeals** · CheapShark · Цены на игры\n\n**realty** · Realtor.com · Продажа жилья в США\n\n**rents** · Zillow · Аренда жилья в США\n\n**rusearch** · RuTube · Поиск видео RuTube\n\n**ruchannel** · RuTube · Видео канала RuTube\n\n**ruvideo** · RuTube · Карточка видео RuTube\n\n**rucomments** · RuTube · Комментарии RuTube\n\n**pressfeed** · Пресса · Ленты изданий. q = wired, newyorker, aljazeera, vogue, dining. term необязателен\n\n**nhlgames** · НХЛ · Расписание НХЛ\n\n**nhlstandings** · НХЛ · Таблица НХЛ\n\n**coursera** · Coursera · Поиск на Coursera\n\n**mitcourses** · MIT Learn · Бесплатные материалы MIT. kind = course, video, all\n\n**tasty** · Tasty · Поиск рецептов\n\n**ingredients** · Tasty · Список ингредиентов\n\n**countries** · Страны · Страны по коду\n\n**postal** · Индексы · Город по индексу\n\n**weather** · Погода · Погода по часам\n\n**weatherdays** · Погода · Погода на неделю\n\n**rates** · Банк России · Курсы валют ЦБ\n\n**ratehistory** · Банк России · История курса\n\n**currencycalc** · Банк России · Конвертер валют\n\n**carmodels** · NHTSA · Модели по марке и году\n\n**cartypes** · NHTSA · Типы транспорта марки\n\n**photosearch** · Flickr · Фото по теме\n\n**wikiimages** · Википедия · Иллюстрации статьи. kind = ru, en, de, fr, es"
       },
       "post": {
         "summary": "Анализ записей",
@@ -2578,6 +2765,15 @@
         "properties": {
           "error": {
             "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          },
+          "example": {
+            "type": "string"
           }
         },
         "required": [
@@ -3330,7 +3526,7 @@
         ]
       },
       "Result_pinterest": {
-        "description": "До 40 последних записей из открытой RSS-ленты.",
+        "description": "До 40 свежих пинов. Укажите профиль, чтобы получить его ленту. Слово для отбора пинов можно ввести отдельно.",
         "type": "object",
         "properties": {
           "tool": {
@@ -3360,6 +3556,13 @@
                   "type": "string",
                   "nullable": true
                 },
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
                 "url": {
                   "type": "string",
                   "nullable": true
@@ -3370,6 +3573,10 @@
           "source": {
             "type": "string",
             "format": "uri"
+          },
+          "term": {
+            "type": "string",
+            "maxLength": 90
           }
         },
         "required": [
@@ -8788,6 +8995,10 @@
           "source": {
             "type": "string",
             "format": "uri"
+          },
+          "stale": {
+            "type": "boolean",
+            "description": "При временном сбое выдана копия за последний час. Исходное время в fetchedAt."
           }
         },
         "required": [
@@ -8850,6 +9061,10 @@
           "source": {
             "type": "string",
             "format": "uri"
+          },
+          "stale": {
+            "type": "boolean",
+            "description": "При временном сбое выдана копия за последний час. Исходное время в fetchedAt."
           }
         },
         "required": [
@@ -12758,7 +12973,7 @@
         ]
       },
       "Result_pinboards": {
-        "description": "Публичные доски на первой странице профиля. Выберите доску в результатах, чтобы посмотреть пины.",
+        "description": "Поиск среди открытых досок профиля. Выберите доску в результатах, чтобы посмотреть пины.",
         "type": "object",
         "properties": {
           "tool": {
@@ -12809,6 +13024,10 @@
           "source": {
             "type": "string",
             "format": "uri"
+          },
+          "term": {
+            "type": "string",
+            "maxLength": 90
           }
         },
         "required": [
@@ -12819,7 +13038,7 @@
         ]
       },
       "Result_pinfeed": {
-        "description": "Свежие пины из открытой RSS-ленты доски с датами, описанием и ссылками на миниатюры.",
+        "description": "Пины одной открытой доски с датами, описаниями и миниатюрами. Можно отобрать записи по слову.",
         "type": "object",
         "properties": {
           "tool": {
@@ -12870,6 +13089,10 @@
           "source": {
             "type": "string",
             "format": "uri"
+          },
+          "term": {
+            "type": "string",
+            "maxLength": 90
           }
         },
         "required": [
@@ -15067,6 +15290,1538 @@
           "source": {
             "type": "string",
             "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_rusearch": {
+        "description": "До 100 роликов в порядке выдачи. Откройте канал или комментарии к ролику из результатов.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "rusearch"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "channelId": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "videoKey": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "category": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "lengthSec": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ruchannel": {
+        "description": "Первая страница публичных роликов канала с датами, длительностью и просмотрами.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ruchannel"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "channelId": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "videoKey": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "category": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "lengthSec": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ruvideo": {
+        "description": "Название, автор, категория, просмотры и обложка открытого видео.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ruvideo"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "channelId": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "videoKey": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "category": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "views": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "lengthSec": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_rucomments": {
+        "description": "Первая страница открытых комментариев. Отфильтруйте реплики и передайте их в анализ текста.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "rucomments"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "likes": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "replies": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "pinned": {
+                  "type": "boolean",
+                  "nullable": true
+                },
+                "commentId": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_pressfeed": {
+        "description": "Свежие заголовки из выбранной RSS-ленты. Можно оставить только заголовки с нужным словом.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "pressfeed"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "publisher": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "term": {
+            "type": "string",
+            "maxLength": 90
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_nhlgames": {
+        "description": "Матчи на семь дней с выбранной даты, арена и счёт, если он известен. Сначала указаны гости, затем хозяева. Для текущей недели введите now.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "nhlgames"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "awayCode": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "homeCode": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "awayScore": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "homeScore": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "arena": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "matchState": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_nhlstandings": {
+        "description": "Место в лиге, очки и результаты команд на дату. Для текущей таблицы введите now.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "nhlstandings"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "rank": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "teamCode": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "conference": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "games": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "wins": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "losses": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "otl": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "points": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "observedOn": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_coursera": {
+        "description": "Курсы и специализации из открытого каталога. Условия доступа и стоимость уточняйте у организатора.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "coursera"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "provider": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "courseType": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_mitcourses": {
+        "description": "Курсы, программы и лекции с бесплатным доступом по данным MIT Learn. У сертификата могут быть отдельные условия.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "mitcourses"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "provider": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "courseType": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "subjects": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "course",
+              "video",
+              "all"
+            ]
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_tasty": {
+        "description": "Введите продукт или блюдо по-английски. Выберите рецепт, чтобы посмотреть ингредиенты и количество порций.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "tasty"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "totalMin": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "prepMin": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "cookMin": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "recipeKey": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ingredients": {
+        "description": "Ингредиенты рецепта в исходных единицах. Список можно скачать в CSV или JSON.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ingredients"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "recipe": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "portions": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_countries": {
+        "description": "Столица, валюта, домен и языки по данным GeoNames. Введите до 15 кодов из двух или трёх букв либо all для всего справочника.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "countries"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "countryCode": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "iso3": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "capital": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "domain": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "languages": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_postal": {
+        "description": "Страна и почтовый индекс через пробел. Координаты в справочнике примерные, для точной доставки проверьте адрес у почтовой службы.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "postal"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "postalCode": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "countryCode": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "regionName": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "lat": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "lon": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_weather": {
+        "description": "Прогноз MET Norway на ближайшие 24 часа. Местное время указано для выбранного города. Осадки приведены за следующий час.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "weather"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "date": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "localStamp": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "temperature": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "windMps": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "humidityPct": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "cloudPct": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "rainMm": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "cityId": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "timezone": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "issuedAt": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "credit": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "licenseUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_weatherdays": {
+        "description": "Минимум и максимум температуры по доступным точкам прогноза в местном времени. Сегодня учитываются только оставшиеся часы.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "weatherdays"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "forecastDay": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "coldest": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "warmest": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "windMax": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "forecastPoints": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "cityId": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "timezone": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "issuedAt": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "credit": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "licenseUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_rates": {
+        "description": "Официальные курсы на текущую дату по Москве. Введите до 15 кодов через запятую или all. Столбец «За единицу» учитывает номинал.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "rates"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "observedOn": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "nominal": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "nominalRub": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "unitRub": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_ratehistory": {
+        "description": "Курсы за 30 календарных дней до последней действующей даты включительно. Дни без публикаций пропущены.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "ratehistory"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "observedOn": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "nominal": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "nominalRub": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "unitRub": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_currencycalc": {
+        "description": "Сумма и два кода через пробел. Расчёт по официальному курсу ЦБ без банковских комиссий. Результат округляется до сотых.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "currencycalc"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "baseAmount": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "baseCurrency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "rate": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "converted": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "currency": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "observedOn": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_carmodels": {
+        "description": "Список моделей из американского справочника vPIC. Введите полное название марки латиницей и модельный год с 1980-го.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "carmodels"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "brand": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "year": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "makeId": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "modelId": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_cartypes": {
+        "description": "Категории транспорта по данным американского справочника vPIC. Используйте полное название марки латиницей.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "cartypes"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "brand": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "makeId": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "vehicleTypeId": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_photosearch": {
+        "description": "Ищет фотографии на Flickr по словам или целой фразе. Откройте страницу снимка, чтобы посмотреть условия использования.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "photosearch"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "author": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "tool",
+          "q",
+          "fetchedAt",
+          "items"
+        ]
+      },
+      "Result_wikiimages": {
+        "description": "До 40 растровых изображений из статьи. Название должно совпасть с заголовком на выбранном языке. В результатах есть ссылка на страницу каждого файла.",
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "wikiimages"
+            ]
+          },
+          "q": {
+            "type": "string",
+            "nullable": true
+          },
+          "fetchedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "widthPx": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "heightPx": {
+                  "type": "integer",
+                  "nullable": true
+                },
+                "images": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "format": "uri"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ru",
+              "en",
+              "de",
+              "fr",
+              "es"
+            ]
           }
         },
         "required": [

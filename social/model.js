@@ -39,13 +39,13 @@ export async function clipboard(btn,value){
 }
 export const sections=[
   ['feeds','Площадки','#bcef85','M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v5H3z M14 15h7v5h-7z',
-    'telegram tgsearch tgfeed tgchannels tgpost tgtop tglinks vkgroup vkposts okgroup okposts groupcompare communityfeed patreontop patreon channel ytsearch ytchannels ytinfo ytplaylist ytchanneltop comments subtitles ttprofile ttcompare ttfeed tiktok ttinfo instagram igprofiles igposts igpreview threads xpost fbpages brandfind brandlinks brandaudience snapprofile snapspotlight discord twitch linktree reddit redditlinks bluesky bskyfind bskyprofile bskyfeeds bskytop trends mastofind mastofeed mastodiscuss mastotags pinterest pinboards pinfeed tumblr hn'],
+    'telegram tgsearch tgfeed tgchannels tgpost tgtop tglinks vkgroup vkposts okgroup okposts groupcompare communityfeed patreontop patreon rusearch ruchannel ruvideo rucomments channel ytsearch ytchannels ytinfo ytplaylist ytchanneltop comments subtitles ttprofile ttcompare ttfeed tiktok ttinfo instagram igprofiles igposts igpreview threads xpost fbpages brandfind brandlinks brandaudience snapprofile snapspotlight discord twitch linktree reddit redditlinks bluesky bskyfind bskyprofile bskyfeeds bskytop trends mastofind mastofeed mastodiscuss mastotags pinterest pinboards pinfeed tumblr hn'],
   ['video','Видео','#ff9887','M3 5h18v14H3z M10 9l5 3-5 3z',
-    'ytsearch ytchannels ytinfo ytplaylist ytchanneltop channel comments subtitles vimeofeed vimeo dmsearch dmfeed dailymotion peersearch bilipopular bilivideo twitch snapspotlight tiktok ttinfo igpreview captiontext'],
+    'ytsearch ytchannels ytinfo ytplaylist ytchanneltop rusearch ruchannel ruvideo rucomments channel comments subtitles vimeofeed vimeo dmsearch dmfeed dailymotion peersearch bilipopular bilivideo twitch snapspotlight tiktok ttinfo igpreview captiontext'],
   ['charts','Тренды','#64dcbb','M2 18l7-7 4 4 8-10 M14 5h7v7',
     'googletrends googlestories googlehistory googlenews ttvideos tttagrank tttags ttengagement ttcreators ttsongs ttsounds ytshorts ytshorttags ytrising ytvideos ytdaily yttrailers ytregional ytchart ytcountries xtrends xday xhistory xcompare xrelated xtags igvideos redditday redditsearch redditsubs reddittop crosscharts videomix topicmatch poststats growth flightyear flightoffers flightdays bskytrends trends mastoposts mastolinks spotifychart wikitop gittrends producthunt apprank podcasts'],
   ['talk','Комментарии','#94c4ff','M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2 M7 9h10 M7 13h6',
-    'comments bskyreplies mastodiscuss hnsearch hncomments sentiment'],
+    'comments rucomments bskyreplies mastodiscuss hnsearch hncomments sentiment'],
   ['reviews','Отзывы','#ffd07c','M12 2.8l2.8 5.9 6.6.9-4.8 4.7 1.2 6.5-5.8-3.1-5.8 3.1 1.2-6.5-4.8-4.7 6.6-.9Z',
     'playsearch playreviews applesearch applereviews steamsearch steamgame steamreviews reviewstats'],
   ['tags','Хештеги','#c2adff','M10 3 6 21M18 3l-4 18M4 9h17M3 15h17',
@@ -53,21 +53,27 @@ export const sections=[
   ['ads','Реклама','#ffa4bf','M3 8h6l11-5v17L9 15H3z M9 8v7 M5 15l2 6h4l-2-6',
     'adsgoogle adslinkedin adstats'],
   ['press','Публикации','#96c0fe','M4 3h16v18H4z M8 7h8 M8 11h3v5H8z M14 11h2 M14 15h2',
-    'newssearch suggest mediumtag mediumauthor substack tumblr linktree urban wikisearch flickr behance hn hnsearch posthours domains'],
+    'newssearch pressfeed suggest mediumtag mediumauthor substack tumblr linktree urban wikisearch wikiimages photosearch flickr behance hn hnsearch posthours domains'],
   ['media','Медиатека','#f3abdf','M3 17h3V7H3z M10 4h3v16h-3z M16 6l3-1 3 13-3 1z',
-    'imdbsearch moviedetails showsearch showepisodes letterboxd books bookeditions applebooks podsearch episodes albums steamsearch steamgame steamreviews gamedeals'],
+    'imdbsearch moviedetails showsearch showepisodes letterboxd nhlgames nhlstandings podsearch episodes albums steamsearch steamgame steamreviews gamedeals'],
   ['work','Проекты и работа','#80deb9','M3 7h18v13H3z M9 7V4h6v3 M3 12h18 M12 11v3',
     'gitsearch gitreleases gitcontributors gittrends jobs companyjobs brandfind brandlinks brandaudience conferences wpmeetups wpplugins wpthemes wppatterns atlassian discord'],
   ['travel','Поездки','#76d7f0','M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
-    'citysearch places wikinear wpmeetups conferences airports airdistance flightyear flightoffers flightdays realty rents'],
+    'citysearch weather weatherdays countries postal places wikinear carmodels cartypes rates currencycalc ratehistory wpmeetups conferences airports airdistance flightyear flightoffers flightdays realty rents'],
   ['market','Цены','#f5bc76','M3 3h8l10 10-8 8L3 11z M7 7h1v1H7z',
-    'products foodprices pricestats gamedeals applebooks realty rents'],
+    'products foodprices pricestats rates currencycalc ratehistory gamedeals applebooks realty rents'],
   ['design','Дизайн и сайты','#c6a9ff','M3 4h18v16H3z M3 9h18 M10 9v11 M6 6.5h1',
-    'behance pinterest pinboards pinfeed flickr wppatterns wpthemes wpplugins atlassian'],
+    'behance pinterest pinboards pinfeed photosearch flickr wikiimages wppatterns wpthemes wpplugins atlassian'],
+  ['learning','Курсы и книги','#8cccf7','M2 5l10-3 10 3v14l-10 3-10-3z M12 2v20',
+    'mitcourses coursera books bookeditions applebooks'],
+  ['directoryTools','Справочники','#e5b3fc','M4 3h16v18H4z M8 3v18 M11 7h6 M11 11h6',
+    'countries postal carmodels cartypes tasty ingredients nhlgames nhlstandings'],
   ['files','Импорт и анализ','#9fcac3','M5 3h10l4 4v14H5z M14 3v6h5 M12 11v7 M9 15l3 3 3-3','file captiontext domains posthours pricestats poststats reviewstats adstats sentiment growth topicmatch']
 ].map(([key,title,color,icon,keys])=>({key,title,color,icon,keys:keys.split(' ')}));
 
-export const tones={'VK':'#89bfff','Одноклассники':'#ffb370','VK и ОК':'#9ed0ff','Patreon':'#ffa28f','Behance':'#9eb4ff',
+export const tones={'RuTube':'#ff9b9b','Пресса':'#ffca91','НХЛ':'#91d5ec','Coursera':'#84bdff','MIT Learn':'#fea6aa',
+  'Tasty':'#78e6c6','Страны':'#c6dab2','Индексы':'#d6b7ff','Погода':'#9ddaff','Банк России':'#ffd691','NHTSA':'#f8b395',
+  'VK':'#89bfff','Одноклассники':'#ffb370','VK и ОК':'#9ed0ff','Patreon':'#ffa28f','Behance':'#9eb4ff',
   'Atlassian':'#86ceff','Open Library':'#f6cf84','Apple Books':'#ffb274','Open Prices':'#a9de7a','CheapShark':'#58dec6',
   'Realtor.com':'#ff9999','Zillow':'#83c3fa','Анализ цен':'#fcce93',
   'Wikidata':'#86ddd4','Facebook':'#8cb9ff','Snapchat':'#ffe66e','Twitch':'#cbabff','Discord':'#a9b5ff','Linktree':'#8beaa2',
@@ -79,7 +85,8 @@ export const tones={'VK':'#89bfff','Одноклассники':'#ffb370','VK и
   'Reddit':'#ffad86','Pinterest':'#ff94a0','Vimeo':'#8ae2ff','Dailymotion':'#97beff','Hacker News':'#ffb380',
   'X / Twitter':'#d6dbe1','GitHub':'#bdc9ff','Spotify':'#86e39a','Википедия':'#cbd7d1','Product Hunt':'#ffa284',
   'Apple':'#e0c3ff','App Store':'#86caff','LinkedIn':'#97bfff','Сравнение':'#c3a9ff','Авиабилеты':'#75dafa','Частота тегов':'#c2adff'};
-export const choiceNames={carhire:'Прокат автомобилей',bicycle:'Прокат велосипедов',fuel:'Заправки',
+export const choiceNames={course:'Курсы',wired:'WIRED',newyorker:'The New Yorker',vogue:'Vogue',aljazeera:'Al Jazeera',dining:'NYT Food',
+  carhire:'Прокат автомобилей',bicycle:'Прокат велосипедов',fuel:'Заправки',
   charge:'Зарядки для электромобилей',station:'Железнодорожные станции',ferry:'Паромные терминалы',grocery:'Супермаркеты',
   video:'Видео',podcasts:'Подкасты',games:'Игры','3d-printing':'3D-печать',comics:'Комиксы',
   javascript:'JavaScript',python:'Python',php:'PHP',general:'Разработка',data:'Данные',devops:'DevOps',
@@ -198,6 +205,13 @@ export function options(node,choices=[]){
 export function normalize(tool,value){
   const q=value.trim();
   switch(tool){
+    case 'ruchannel':return q.match(/\/(?:channel|video\/person)\/(\d+)(?:[/?#]|$)/i)?.[1]||q;
+    case 'ruvideo':case 'rucomments':return (q.match(/\/(?:video|shorts|play\/embed)\/([a-f0-9]{32})(?:[/?#]|$)/i)?.[1]||q).toLowerCase();
+    case 'countries':case 'rates':return q.toLowerCase()==='all'?'all':q.toUpperCase().split(/[,;\s]+/).filter(Boolean).join(',');
+    case 'postal':case 'currencycalc':case 'ratehistory':return q.toUpperCase().replace(/\s+/g,' ');
+    case 'carmodels':case 'cartypes':return q.replace(/\s+/g,' ');
+    case 'nhlgames':case 'nhlstandings':return q.toLowerCase().replace(/^(\d\d)\.(\d\d)\.(\d{4})$/,'$3-$2-$1');
+    case 'ingredients':return q.match(/\/recipe\/([a-z0-9-]+)(?:[/?#]|$)/i)?.[1]||q;
     case 'vkgroup':case 'vkposts':{
       const path=q.replace(/^vk:/i,'').replace(/^(?:https?:\/\/)?(?:(?:www|m)\.)?vk\.(?:com|ru)\//i,'');
       return path.match(/^(?:club|public|event|wall-)?(\d+)(?:_\d+)?\/?(?:[?#].*)?$/i)?.[1]||path;
@@ -220,17 +234,26 @@ export function normalize(tool,value){
     case 'linktree':return q.replace(/^(?:https?:\/\/)?linktr\.ee\/|^@/i,'').split(/[/?#]/)[0];
     case 'tumblr':return q.match(/^(?:https?:\/\/)?([a-z0-9-]+)\.tumblr\.com(?:\/|$)/i)?.[1]?.replace(/^www$/,'')||q.replace(/^(?:https?:\/\/)?(?:www\.)?tumblr\.com\/|^@/i,'').split(/[/?#]/)[0];
     case 'letterboxd':return q.replace(/^(?:https?:\/\/)?(?:www\.)?letterboxd\.com\/|^@/i,'').split(/[/?#]/)[0];
-    case 'pinfeed':case 'pinboards':{
-      const path=q.replace(/^(?:https?:\/\/)?(?:\w+\.)?pinterest\.com\/|^@/i,'').split(/[?#]/)[0].replace(/\/$|\.rss$/,'');
-      try{return decodeURIComponent(tool==='pinfeed'?path:path.split('/')[0])}catch{return q}
+    case 'pinterest':case 'pinfeed':case 'pinboards':{
+      const path=q.replace(/^(?:https?:\/\/)?(?:[a-z]{2,3}\.)?pinterest\.(?:com\.au|co\.uk|com|ru|fr|de|ca|it|es)\/|^@/i,'')
+        .split(/[?#]/)[0].replace(/\/$|\.rss$/i,'');
+      if(/^(?:ideas|pin|search|explore|today|settings|login|business)(?:\/|$)/i.test(path))return '';
+      try{
+        const id=decodeURIComponent(path);
+        return tool==='pinfeed'?id:id.replace(/\/(?:_created|_saved|feed)$/i,'');
+      }catch{return ''}
+    }
+    case 'wikiimages':{
+      const title=q.match(/^https?:\/\/(?:ru|en|de|fr|es)\.(?:m\.)?wikipedia\.org\/wiki\/([^?#]+)/i)?.[1];
+      try{return title?decodeURIComponent(title).replaceAll('_',' '):q}catch{return q}
     }
     case 'bilivideo':return q.match(/(?:^|\/video\/)(BV[\da-zA-Z]{10})(?:[/?#]|$)/)?.[1]||q;
     case 'tgfeed':case 'tgchannels':case 'igprofiles':case 'ttcompare':{
       const single={tgfeed:'telegram',tgchannels:'telegram',igprofiles:'igposts',ttcompare:'ttprofile'}[tool];
       return [...new Set(q.split(/[\s,;]+/).filter(Boolean).map(part=>normalize(single,part)))].join(',');
     }
-    case 'tgpost':return q.replace(/^(?:https?:\/\/)?t\.me\/(?:s\/)?|^@/i,'').split(/[?#]/)[0].replace(/\/$/,'');
-    case 'threads':case 'igposts':return q.replace(/^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com|threads\.(?:net|com))\//i,'').replace(/^@/,'').split(/[/?#]/)[0];
+    case 'tgpost':return q.replace(/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\/(?:s\/)?|^@/i,'').split(/[?#]/)[0].replace(/\/$/,'');
+    case 'threads':case 'igposts':return q.replace(/^(?:https?:\/\/)?(?:(?:www|m)\.)?(?:instagram\.com|threads\.(?:net|com))\//i,'').replace(/^@/,'').split(/[/?#]/)[0];
     case 'xpost':return q.replace(/^(?:https?:\/\/)?(?:(?:www|mobile)\.)?(?:x|twitter)\.com\/|^@/i,'').match(/^[\w]+\/status\/\d+/)?.[0]||q;
     case 'ytplaylist':return q.match(/[?&]list=([\w-]+)/)?.[1]||q;
     case 'mastofeed':return q.match(/^https:\/\/mastodon\.social\/@([^/?#]+)/i)?.[1]||q.replace(/^@/,'');
@@ -253,16 +276,16 @@ export function normalize(tool,value){
       return q.toUpperCase().replace(/^([A-Z]{3})[\s→–—-]+([A-Z]{3})$/,'$1-$2');
     case 'igpreview':case 'instagram':return q.match(/\/(?:p|reels?|tv)\/([\w-]+)/)?.[1]||q;
     case 'reddit':return q.match(/(?:^|\/r\/)(\w+\/comments\/[a-z0-9]+)/i)?.[1]||q;
-    case 'redditlinks':return q.replace(/^.*?r\//,'').split('/')[0];
-    case 'pinterest':return q.replace(/^https:\/\/[^/]+\//,'').split('/')[0];
+    case 'redditlinks':return q.replace(/^(?:(?:https?:\/\/)?(?:(?:www|old)\.)?reddit\.com)?\/?r\//i,'').split(/[/?#]/)[0];
     case 'vimeo':return q.match(/\/(\d{5,14})(?:[/?]|$)/)?.[1]||q;
-    case 'dailymotion':return q.match(/\/video\/([a-z0-9]+)/i)?.[1]||q;
-    case 'ttprofile':return q.split('@').pop().split(/[/?]/)[0];
-    case 'tgsearch':case 'tgtop':case 'tglinks':case 'telegram':return q.replace(/^(?:https?:\/\/)?t\.me\/(?:s\/)?|^@/i,'').split(/[/?]/)[0];
+    case 'dailymotion':return q.match(/(?:\/video\/|^https?:\/\/dai\.ly\/)([a-z0-9]+)/i)?.[1]||q;
+    case 'ttprofile':return q.replace(/^(?:https?:\/\/)?(?:(?:www|m)\.)?tiktok\.com\/@|^@/i,'').replace(/^(?:([\w.]+))(?:[/?#].*)?$/,'$1');
+    case 'tgsearch':case 'tgtop':case 'tglinks':case 'telegram':return q.replace(/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\/(?:s\/)?|^@/i,'').split(/[/?#]/)[0];
     case 'bskyprofile':case 'bskyfeeds':case 'bskytop':case 'bluesky':return q.replace(/^https:\/\/bsky\.app\/profile\/|^@/i,'').split(/[/?]/)[0];
     case 'bskyreplies':return q.replace(/^https:\/\/bsky\.app\/profile\//i,'').replace('/post/','/').split(/[?#]/)[0];
-    case 'ttinfo':case 'tiktok':return q.replace(/^https:\/\/(?:www\.)?tiktok\.com\//,'').split('?')[0];
-    case 'ytchanneltop':case 'ytinfo':case 'channel':case 'comments':case 'subtitles':return q.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/channel\/|\/embed\/)([\w-]+)/)?.[1]||q;
+    case 'ttinfo':case 'tiktok':return q.replace(/^(?:https?:\/\/)?(?:(?:www|m)\.)?tiktok\.com\//i,'').split(/[?#]/)[0].replace(/\/$/,'');
+    case 'ytchanneltop':case 'channel':return q.match(/\/channel\/(UC[\w-]{22})(?:[/?#]|$)/)?.[1]||q;
+    case 'ytinfo':case 'comments':case 'subtitles':return q.match(/(?:[?&]v=|youtu\.be\/|\/(?:shorts|embed|live)\/)([\w-]{11})(?:[/?&#]|$)/)?.[1]||q;
     case 'mastotags':case 'flickr':case 'taghistory':case 'tagfeed':return q.replace(/^#/,'');
     case 'playreviews':return q.match(/[?&]id=([\w.]+)/)?.[1]||q;
     case 'applereviews':return q.match(/(?:^|\/)id(\d+)/)?.[1]||q;

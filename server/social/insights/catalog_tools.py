@@ -8,6 +8,24 @@ RSS={"newssearch","mediumtag","mediumauthor","substack","vimeofeed","dmfeed"}
 
 def fetch(tool,q,country,options):
     kind=options.get('kind','')
+    if tool in {"rusearch","ruchannel","ruvideo","rucomments"}:
+        from catalog_rutube import fetch as rutube
+        return rutube(tool,q)
+    if tool in {"pressfeed","nhlgames","nhlstandings"}:
+        from catalog_press import fetch as press
+        return press(tool,q,options.get("term",""))
+    if tool in {"coursera","mitcourses","tasty","ingredients"}:
+        from catalog_learning import fetch as learning
+        return learning(tool,q,kind)
+    if tool in {"rates","currencycalc","ratehistory"}:
+        from catalog_currency import fetch as currency
+        return currency(tool,q)
+    if tool in {"countries","postal","carmodels","cartypes"}:
+        from catalog_lookup import fetch as lookup
+        return lookup(tool,q)
+    if tool in {"weather","weatherdays"}:
+        from catalog_weather import fetch as weather
+        return weather(tool,q)
     if tool in {"vkgroup","vkposts","okgroup","okposts","groupcompare","communityfeed"}:
         from catalog_groups import fetch as groups
         return groups(tool,q,options.get("term",""))
@@ -34,13 +52,19 @@ def fetch(tool,q,country,options):
         if tool.startswith("snap"):
             return snapchat(tool,q)
         return {"fbpages":facebook,"discord":discord,"twitch":twitch,"linktree":linktree}[tool](q)
-    if tool in {"pinboards","pinfeed","tumblr","letterboxd","urban","bilivideo","bilipopular"}:
-        from catalog_feeds import boards,feed,dictionary,bilibili
-        if tool in {"pinfeed","tumblr","letterboxd"}:
+    if tool in {"photosearch","wikiimages"}:
+        from catalog_images import article,photos
+        return article(q,kind) if tool=="wikiimages" else photos(q)
+    if tool in {"pinterest","pinboards","pinfeed"}:
+        from catalog_feeds import pinterest
+        return pinterest(tool,q,options.get("term",""))
+    if tool in {"tumblr","letterboxd","urban","bilivideo","bilipopular"}:
+        from catalog_feeds import feed,dictionary,bilibili
+        if tool in {"tumblr","letterboxd"}:
             return feed(tool,q)
         if tool in {"bilivideo","bilipopular"}:
             return bilibili(tool,q)
-        return (boards if tool=="pinboards" else dictionary)(q)
+        return dictionary(q)
     if tool in {"wpmeetups","conferences"}:
         from catalog_events import meetups,conferences
         return meetups(q) if tool=="wpmeetups" else conferences(q,kind)

@@ -192,15 +192,18 @@
     "method": "GET",
     "platform": "Pinterest",
     "title": "Пины профиля",
-    "description": "До 40 последних записей из открытой RSS-ленты.",
-    "label": "Имя или ссылка на профиль",
+    "description": "До 40 свежих пинов. Укажите профиль, чтобы получить его ленту. Слово для отбора пинов можно ввести отдельно.",
+    "label": "Логин или ссылка на профиль",
     "sample": "pinterest",
     "fields": [
       "text",
       "date",
+      "images",
       "url"
     ],
-    "aliases": "пинтерест пинтерэст"
+    "aliases": "пинтерест пинтерэст",
+    "term": "",
+    "optionalTerm": true
   },
   "vimeo": {
     "method": "GET",
@@ -3756,8 +3759,8 @@
     "method": "GET",
     "platform": "Pinterest",
     "title": "Доски профиля",
-    "description": "Публичные доски на первой странице профиля. Выберите доску в результатах, чтобы посмотреть пины.",
-    "label": "Имя или ссылка на профиль",
+    "description": "Поиск среди открытых досок профиля. Выберите доску в результатах, чтобы посмотреть пины.",
+    "label": "Логин или ссылка на профиль",
     "sample": "etsy",
     "fields": [
       "text",
@@ -3766,13 +3769,15 @@
       "images",
       "url"
     ],
-    "aliases": "пинтерест пинтерэст"
+    "aliases": "пинтерест пинтерэст",
+    "term": "",
+    "optionalTerm": true
   },
   "pinfeed": {
     "method": "GET",
     "platform": "Pinterest",
     "title": "Пины доски",
-    "description": "Свежие пины из открытой RSS-ленты доски с датами, описанием и ссылками на миниатюры.",
+    "description": "Пины одной открытой доски с датами, описаниями и миниатюрами. Можно отобрать записи по слову.",
     "label": "Ссылка на доску или имя/доска",
     "sample": "etsy/home-decor",
     "fields": [
@@ -3782,7 +3787,9 @@
       "images",
       "url"
     ],
-    "aliases": "пинтерест пинтерэст"
+    "aliases": "пинтерест пинтерэст",
+    "term": "",
+    "optionalTerm": true
   },
   "tumblr": {
     "method": "GET",
@@ -4429,5 +4436,434 @@
       "maxPrice"
     ],
     "aliases": "цены магазины покупки товары штрихкод продукты медиана сводка анализ"
+  },
+  "rusearch": {
+    "method": "GET",
+    "platform": "RuTube",
+    "title": "Поиск видео RuTube",
+    "description": "До 100 роликов в порядке выдачи. Откройте канал или комментарии к ролику из результатов.",
+    "label": "Название или тема",
+    "sample": "python",
+    "fields": [
+      "text",
+      "author",
+      "channelId",
+      "videoKey",
+      "category",
+      "views",
+      "lengthSec",
+      "date",
+      "images",
+      "url"
+    ],
+    "aliases": "рутуб rutube ролики канал просмотры"
+  },
+  "ruchannel": {
+    "method": "GET",
+    "platform": "RuTube",
+    "title": "Видео канала RuTube",
+    "description": "Первая страница публичных роликов канала с датами, длительностью и просмотрами.",
+    "label": "Номер канала или ссылка",
+    "sample": "43277467",
+    "fields": [
+      "text",
+      "author",
+      "channelId",
+      "videoKey",
+      "category",
+      "views",
+      "lengthSec",
+      "date",
+      "images",
+      "url"
+    ],
+    "aliases": "рутуб rutube ролики канал просмотры"
+  },
+  "ruvideo": {
+    "method": "GET",
+    "platform": "RuTube",
+    "title": "Карточка видео RuTube",
+    "description": "Название, автор, категория, просмотры и обложка открытого видео.",
+    "label": "Ссылка на ролик или его ID",
+    "sample": "fecbf6dae23b4e9edf33cd8a1c31b8fd",
+    "fields": [
+      "text",
+      "author",
+      "channelId",
+      "videoKey",
+      "category",
+      "views",
+      "lengthSec",
+      "date",
+      "images",
+      "url"
+    ],
+    "aliases": "рутуб rutube ролики канал просмотры карточка ролика"
+  },
+  "rucomments": {
+    "method": "GET",
+    "platform": "RuTube",
+    "title": "Комментарии RuTube",
+    "description": "Первая страница открытых комментариев. Отфильтруйте реплики и передайте их в анализ текста.",
+    "label": "Ссылка на ролик или его ID",
+    "sample": "fecbf6dae23b4e9edf33cd8a1c31b8fd",
+    "fields": [
+      "text",
+      "date",
+      "likes",
+      "replies",
+      "pinned",
+      "commentId",
+      "url"
+    ],
+    "aliases": "рутуб rutube ролики канал просмотры обсуждение ответы комментарии"
+  },
+  "pressfeed": {
+    "method": "GET",
+    "platform": "Пресса",
+    "title": "Ленты изданий",
+    "description": "Свежие заголовки из выбранной RSS-ленты. Можно оставить только заголовки с нужным словом.",
+    "label": "Издание",
+    "sample": "wired",
+    "fields": [
+      "text",
+      "publisher",
+      "date",
+      "url"
+    ],
+    "aliases": "пресса rss лента новостей wired new yorker vogue al jazeera кулинария статьи мода медиа",
+    "choices": [
+      "wired",
+      "newyorker",
+      "aljazeera",
+      "vogue",
+      "dining"
+    ],
+    "term": "",
+    "optionalTerm": true
+  },
+  "nhlgames": {
+    "method": "GET",
+    "platform": "НХЛ",
+    "title": "Расписание НХЛ",
+    "description": "Матчи на семь дней с выбранной даты, арена и счёт, если он известен. Сначала указаны гости, затем хозяева. Для текущей недели введите now.",
+    "label": "Дата начала или now",
+    "sample": "2026-12-29",
+    "fields": [
+      "text",
+      "date",
+      "awayCode",
+      "homeCode",
+      "awayScore",
+      "homeScore",
+      "arena",
+      "matchState",
+      "url"
+    ],
+    "aliases": "nhl хоккей матчи спорт расписание голы"
+  },
+  "nhlstandings": {
+    "method": "GET",
+    "platform": "НХЛ",
+    "title": "Таблица НХЛ",
+    "description": "Место в лиге, очки и результаты команд на дату. Для текущей таблицы введите now.",
+    "label": "Дата или now",
+    "sample": "2026-12-29",
+    "fields": [
+      "text",
+      "rank",
+      "teamCode",
+      "conference",
+      "games",
+      "wins",
+      "losses",
+      "otl",
+      "points",
+      "observedOn",
+      "url"
+    ],
+    "aliases": "nhl турнирная таблица команды очки хоккей спорт"
+  },
+  "coursera": {
+    "method": "GET",
+    "platform": "Coursera",
+    "title": "Поиск на Coursera",
+    "description": "Курсы и специализации из открытого каталога. Условия доступа и стоимость уточняйте у организатора.",
+    "label": "Тема курса",
+    "sample": "python",
+    "fields": [
+      "text",
+      "provider",
+      "courseType",
+      "url"
+    ],
+    "aliases": "курсера курсы университет образование учеба специализации обучение"
+  },
+  "mitcourses": {
+    "method": "GET",
+    "platform": "MIT Learn",
+    "title": "Бесплатные материалы MIT",
+    "description": "Курсы, программы и лекции с бесплатным доступом по данным MIT Learn. У сертификата могут быть отдельные условия.",
+    "label": "Тема обучения",
+    "sample": "python",
+    "fields": [
+      "text",
+      "provider",
+      "courseType",
+      "subjects",
+      "url"
+    ],
+    "aliases": "обучение материалы лекции университет образование учеба курсы mit opencourseware edx",
+    "kind": [
+      "course",
+      "video",
+      "all"
+    ],
+    "kindLabel": "Материал"
+  },
+  "tasty": {
+    "method": "GET",
+    "platform": "Tasty",
+    "title": "Поиск рецептов",
+    "description": "Введите продукт или блюдо по-английски. Выберите рецепт, чтобы посмотреть ингредиенты и количество порций.",
+    "label": "Продукт или блюдо",
+    "sample": "apple",
+    "fields": [
+      "text",
+      "totalMin",
+      "prepMin",
+      "cookMin",
+      "recipeKey",
+      "images",
+      "url"
+    ],
+    "aliases": "рецепты готовка блюда продукты ингредиенты еда кулинария"
+  },
+  "ingredients": {
+    "method": "GET",
+    "platform": "Tasty",
+    "title": "Список ингредиентов",
+    "description": "Ингредиенты рецепта в исходных единицах. Список можно скачать в CSV или JSON.",
+    "label": "Ссылка или код рецепта",
+    "sample": "apple-galette",
+    "fields": [
+      "text",
+      "recipe",
+      "portions",
+      "url"
+    ],
+    "aliases": "рецепты готовка блюда продукты ингредиенты еда кулинария"
+  },
+  "countries": {
+    "method": "GET",
+    "platform": "Страны",
+    "title": "Страны по коду",
+    "description": "Столица, валюта, домен и языки по данным GeoNames. Введите до 15 кодов из двух или трёх букв либо all для всего справочника.",
+    "label": "Коды стран",
+    "sample": "RU,DE,US",
+    "fields": [
+      "text",
+      "countryCode",
+      "iso3",
+      "capital",
+      "currency",
+      "domain",
+      "languages",
+      "url"
+    ],
+    "aliases": "iso названия стран валюта столицы государство страны мира"
+  },
+  "postal": {
+    "method": "GET",
+    "platform": "Индексы",
+    "title": "Город по индексу",
+    "description": "Страна и почтовый индекс через пробел. Координаты в справочнике примерные, для точной доставки проверьте адрес у почтовой службы.",
+    "label": "Код страны и индекс",
+    "sample": "RU 101000",
+    "fields": [
+      "text",
+      "postalCode",
+      "countryCode",
+      "regionName",
+      "lat",
+      "lon",
+      "url"
+    ],
+    "aliases": "почтовый индекс zip code адрес координаты география город"
+  },
+  "weather": {
+    "method": "GET",
+    "platform": "Погода",
+    "title": "Погода по часам",
+    "description": "Прогноз MET Norway на ближайшие 24 часа. Местное время указано для выбранного города. Осадки приведены за следующий час.",
+    "label": "Город или ID GeoNames",
+    "sample": "Москва",
+    "fields": [
+      "text",
+      "date",
+      "localStamp",
+      "temperature",
+      "windMps",
+      "humidityPct",
+      "cloudPct",
+      "rainMm",
+      "cityId",
+      "timezone",
+      "issuedAt",
+      "credit",
+      "licenseUrl",
+      "url"
+    ],
+    "aliases": "погода осадки метео ветер температура почасовой прогноз"
+  },
+  "weatherdays": {
+    "method": "GET",
+    "platform": "Погода",
+    "title": "Погода на неделю",
+    "description": "Минимум и максимум температуры по доступным точкам прогноза в местном времени. Сегодня учитываются только оставшиеся часы.",
+    "label": "Город или ID GeoNames",
+    "sample": "Москва",
+    "fields": [
+      "text",
+      "forecastDay",
+      "coldest",
+      "warmest",
+      "windMax",
+      "forecastPoints",
+      "cityId",
+      "timezone",
+      "issuedAt",
+      "credit",
+      "licenseUrl",
+      "url"
+    ],
+    "aliases": "температура погода неделя ветер метео по дням"
+  },
+  "rates": {
+    "method": "GET",
+    "platform": "Банк России",
+    "title": "Курсы валют ЦБ",
+    "description": "Официальные курсы на текущую дату по Москве. Введите до 15 кодов через запятую или all. Столбец «За единицу» учитывает номинал.",
+    "label": "Валюта или список кодов",
+    "sample": "USD,EUR,CNY,JPY",
+    "fields": [
+      "text",
+      "currency",
+      "observedOn",
+      "nominal",
+      "nominalRub",
+      "unitRub",
+      "url"
+    ],
+    "aliases": "валюты курс доллара евро юань рубль деньги обмен валюты цб рф forex"
+  },
+  "ratehistory": {
+    "method": "GET",
+    "platform": "Банк России",
+    "title": "История курса",
+    "description": "Курсы за 30 календарных дней до последней действующей даты включительно. Дни без публикаций пропущены.",
+    "label": "Трёхбуквенный код валюты",
+    "sample": "USD",
+    "fields": [
+      "text",
+      "currency",
+      "observedOn",
+      "nominal",
+      "nominalRub",
+      "unitRub",
+      "url"
+    ],
+    "aliases": "архив курса рубль обмен валюты график курсы цб"
+  },
+  "currencycalc": {
+    "method": "GET",
+    "platform": "Банк России",
+    "title": "Конвертер валют",
+    "description": "Сумма и два кода через пробел. Расчёт по официальному курсу ЦБ без банковских комиссий. Результат округляется до сотых.",
+    "label": "Сумма, из какой валюты и в какую",
+    "sample": "100 USD RUB",
+    "fields": [
+      "text",
+      "baseAmount",
+      "baseCurrency",
+      "rate",
+      "converted",
+      "currency",
+      "observedOn",
+      "url"
+    ],
+    "aliases": "перевести валюту обмен курс рубль евро доллар пересчет денег калькулятор"
+  },
+  "carmodels": {
+    "method": "GET",
+    "platform": "NHTSA",
+    "title": "Модели по марке и году",
+    "description": "Список моделей из американского справочника vPIC. Введите полное название марки латиницей и модельный год с 1980-го.",
+    "label": "Марка и год",
+    "sample": "Toyota 2024",
+    "fields": [
+      "text",
+      "brand",
+      "year",
+      "makeId",
+      "modelId",
+      "url"
+    ],
+    "aliases": "автомобили машины модельный год марка авто vpic nhtsa справочник"
+  },
+  "cartypes": {
+    "method": "GET",
+    "platform": "NHTSA",
+    "title": "Типы транспорта марки",
+    "description": "Категории транспорта по данным американского справочника vPIC. Используйте полное название марки латиницей.",
+    "label": "Марка",
+    "sample": "Toyota",
+    "fields": [
+      "text",
+      "brand",
+      "makeId",
+      "vehicleTypeId",
+      "url"
+    ],
+    "aliases": "автомобиль машина авто vpic nhtsa тип транспорта"
+  },
+  "photosearch": {
+    "method": "GET",
+    "platform": "Flickr",
+    "title": "Фото по теме",
+    "description": "Ищет фотографии на Flickr по словам или целой фразе. Откройте страницу снимка, чтобы посмотреть условия использования.",
+    "label": "Слово или фраза",
+    "sample": "японский сад",
+    "fields": [
+      "text",
+      "author",
+      "images",
+      "url"
+    ],
+    "aliases": "фликр поиск фото картинки изображения референсы фотобанк Flickr"
+  },
+  "wikiimages": {
+    "method": "GET",
+    "platform": "Википедия",
+    "title": "Иллюстрации статьи",
+    "description": "До 40 растровых изображений из статьи. Название должно совпасть с заголовком на выбранном языке. В результатах есть ссылка на страницу каждого файла.",
+    "label": "Заголовок статьи или ссылка",
+    "sample": "Сад камней",
+    "fields": [
+      "text",
+      "widthPx",
+      "heightPx",
+      "images",
+      "url"
+    ],
+    "aliases": "викимедиа иллюстрации фото картинки Wikimedia Commons",
+    "kind": [
+      "ru",
+      "en",
+      "de",
+      "fr",
+      "es"
+    ],
+    "kindLabel": "Язык статьи"
   }
 }

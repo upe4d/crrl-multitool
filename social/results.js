@@ -1,13 +1,22 @@
-import {$,el,button,link,clipboard,choiceName} from './model.js?v=29n';
+import {$,el,button,link,clipboard,choiceName} from './model.js?v=29r';
 
-import {calendarText} from './calendar.js?v=29n';
-import {nextSteps,timecode,subtitleText,downloadText} from './next.js?v=29n';
-import {drawTimeline} from './timeline.js?v=29n';
+import {calendarText} from './calendar.js?v=29r';
+import {nextSteps,timecode,subtitleText,downloadText} from './next.js?v=29r';
+import {drawTimeline} from './timeline.js?v=29r';
 
 const labels={
+  videoKey:'ID ролика',commentId:'ID комментария',pinned:'Закреплён',courseType:'Вид материала',subjects:'Темы',recipeKey:'Код рецепта',
+  prepMin:'Подготовка, мин',cookMin:'Готовка, мин',totalMin:'Всего, мин',recipe:'Блюдо',portions:'Порции',
+  awayCode:'Гости',homeCode:'Хозяева',awayScore:'Голы гостей',homeScore:'Голы хозяев',arena:'Арена',matchState:'Статус',teamCode:'Клуб',
+  conference:'Конференция',games:'Матчи',wins:'Победы',losses:'Поражения',otl:'После основного времени, поражения',points:'Очки',
+  capital:'Столица',iso3:'ISO 3',postalCode:'Почтовый индекс',regionName:'Регион',forecastDay:'День',forecastPoints:'Замеров',
+  issuedAt:'Прогноз обновлён',credit:'Данные',licenseUrl:'Лицензия',localStamp:'Время в городе',temperature:'Температура, °C',
+  windMps:'Ветер, м/с',humidityPct:'Влажность, %',cloudPct:'Облачность, %',rainMm:'Осадки, мм/ч',coldest:'Мин., °C',warmest:'Макс., °C',
+  windMax:'Макс. ветер, м/с',nominal:'Номинал',nominalRub:'За номинал, ₽',unitRub:'За единицу, ₽',rate:'Курс',baseAmount:'Сумма',
+  baseCurrency:'Из валюты',converted:'Результат',modelId:'ID модели',makeId:'ID марки',vehicleTypeId:'ID типа',
   groupId:'ID группы',memberLabel:'На странице',rounded:'Счётчик округлён',postKey:'ID поста',timeLabel:'Время на странице',
   network:'Сеть',avgReactions:'Лайков на пост',target:'Код группы',paidMembers:'Платные подписки',totalMembers:'Всего подписок',
-  blocks:'Блоки',widthPx:'Ширина, px',installs:'Установки',ratingPct:'Рейтинг, %',voteCount:'Число оценок',preview:'Предпросмотр',
+  blocks:'Блоки',widthPx:'Ширина, px',heightPx:'Высота, px',installs:'Установки',ratingPct:'Рейтинг, %',voteCount:'Число оценок',preview:'Предпросмотр',
   testedVersion:'Проверен до версии',editions:'Издания',workId:'ID книги',releaseLabel:'Дата выпуска',isbn:'ISBN',pages:'Страниц',
   amount:'Цена',brand:'Марка',pack:'Упаковка',barcode:'Штрихкод',observations:'Наблюдения',stores:'Магазинов',shop:'Магазин',
   discount:'По скидке',regularUsd:'Без скидки, $',discountPct:'Скидка, %',period:'Месяц',askingUsd:'Медианная цена, $',
@@ -56,6 +65,9 @@ const labels={
   added:'Новые',advertisers:'Рекламодатели',formats:'Форматы',calls:'Призывы'
 };
 const names={
+  rusearch:'Видео',ruvideo:'Видео',ruchannel:'Видео',rucomments:'Комментарий',pressfeed:'Заголовок',nhlgames:'Гости и хозяева',
+  nhlstandings:'Команда',coursera:'Курс',mitcourses:'Название',tasty:'Блюдо',ingredients:'Ингредиент',countries:'Страна',postal:'Место',
+  weather:'Город',weatherdays:'Город',rates:'Валюта',ratehistory:'Валюта',currencycalc:'Обмен',carmodels:'Модель',cartypes:'Тип транспорта',
   vkgroup:'Сообщество',okgroup:'Группа',vkposts:'Пост',okposts:'Пост',groupcompare:'Сообщество',communityfeed:'Пост',
   patreon:'Автор',patreontop:'Автор',behance:'Проект',wppatterns:'Шаблон',wpplugins:'Плагин',wpthemes:'Тема',atlassian:'Приложение',
   books:'Книга',bookeditions:'Издание',applebooks:'Книга',products:'Товар',foodprices:'Товар',gamedeals:'Игра',
@@ -68,7 +80,7 @@ const names={
   vimeofeed:'Видео',peersearch:'Видео',ttcompare:'Имя',ttinfo:'Описание',threads:'Имя',igprofiles:'Имя',igposts:'Подпись',
   bskyfind:'Имя',bskyprofile:'Имя',bskyfeeds:'Лента',mastofind:'Имя',mastotags:'Тег',gitsearch:'Проект',
   gitreleases:'Релиз',gitcontributors:'Участник',newssearch:'Заголовок',suggest:'Подсказка',mediumtag:'Статья',
-  mediumauthor:'Статья',substack:'Заголовок',wikisearch:'Статья',flickr:'Фото',jobs:'Вакансия',companyjobs:'Вакансия',
+  mediumauthor:'Статья',substack:'Заголовок',wikisearch:'Статья',wikiimages:'Иллюстрация',photosearch:'Фото',pinterest:'Описание пина',flickr:'Фото',jobs:'Вакансия',companyjobs:'Вакансия',
   steamsearch:'Игра',steamgame:'Игра',steamreviews:'Отзыв',podsearch:'Подкаст',episodes:'Эпизод',albums:'Альбом',
   imdbsearch:'Название',moviedetails:'Название',showsearch:'Сериал',showepisodes:'Название',citysearch:'Город',
   airports:'Аэропорт',airdistance:'Маршрут',places:'Название',wikinear:'Статья',captiontext:'Реплика',
@@ -85,12 +97,22 @@ const enumText={featured:'На странице',recent:'Новые',warming:'Н
   positive:'Позитивный',negative:'Негативный',neutral:'Нейтральный',active:'Активно',inactive:'Завершено',
   image:'Изображение',video:'Видео',text:'Текст',carousel:'Карусель',advertiser:'Рекламодатель',format:'Формат',
   cta:'Призыв',status:'Статус',NEW:'Новое',RE:'Возврат','ru-rules':'Правила RU',vader:'VADER'};
+const units=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:10});
+const currencyFields=new Set(['baseAmount','unitRub','nominalRub','rate','converted']);
+const gameState={FUT:'Предстоит',PRE:'До начала',LIVE:'Идёт матч',FINAL:'Завершён',OFF:'Завершён',CRIT:'Концовка',OVER:'Завершён'};
 const fmt=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
 const dateFmt=new Intl.DateTimeFormat('ru-RU',{dateStyle:'short',timeStyle:'short'});
 const collator=new Intl.Collator('ru',{numeric:true});
 const indicatorKeys=['talking','filmRating','onlineMembers','members','uptimeSec','dislikes','position','price','comments','appearances','peak','dailyViews','viewsPerHour','engagement','changePct','overlap','similarity','shareRate','rank','rating','posts','views_count','likes','views','followers','stars','streams','share','delta','count','score','occurrences','daily'];
 const columnLabel=(tool,key)=>{
   if(key==='text')return names[tool]||labels.text;
+  if(key==='provider'&&['coursera','mitcourses'].includes(tool))return 'Организатор';
+  if(key==='date'&&tool==='nhlgames')return 'Начало матча';
+  if(key==='date'&&tool==='weather')return 'Ваше время';
+  if(key==='observedOn'&&['rates','ratehistory','currencycalc'].includes(tool))return 'Действует с';
+  if(key==='currency'&&['rates','ratehistory'].includes(tool))return 'Код';
+  if(key==='currency'&&tool==='currencycalc')return 'В валюту';
+  if(key==='publisher'&&tool==='pressfeed')return 'Издание';
   if(key==='members'&&tool!=='discord')return 'Подписчики';
   if(key==='observed'&&tool==='groupcompare')return 'Посты с числом лайков';
   if(key==='author'&&tool==='communityfeed')return 'Сообщество';
@@ -195,16 +217,35 @@ function cell(td,tool,key,row,review,country,drill){
     return;
   }
   if(key==='images'&&Array.isArray(value)){
-    for(const [i,url] of value.entries())link(td,'Фото '+(i+1)+' ',url);
+    for(const [i,url] of value.entries()){
+      const caption='Фото '+(i+1);
+      const anchor=link(td,caption+' ',url);
+      if(!anchor||!['photosearch','wikiimages','flickr','pinfeed','pinterest','pinboards'].includes(tool))continue;
+      if(!/^(?:live\.staticflickr\.com|(?:thumb|upload)\.wikimedia\.org|i\.pinimg\.com)$/.test(anchor.hostname))continue;
+      const image=document.createElement('img');
+      image.alt=caption;
+      image.className='photo-preview';
+      image.loading='lazy';
+      image.referrerPolicy='no-referrer';
+      image.addEventListener('error',()=>{anchor.textContent=caption+' '},{once:true});
+      image.src=url;
+      anchor.replaceChildren(image);
+    }
     return;
   }
-  if(['url','website','firstUrl','postUrl','cfpUrl','recordUrl','preview'].includes(key)){
+  if(['url','website','firstUrl','postUrl','cfpUrl','recordUrl','preview','licenseUrl'].includes(key)){
     if(!link(td,key==='postUrl'?'К посту ↗':'Открыть ↗',value))td.textContent=String(value);
     return;
   }
   if(key==='startMs'||key==='endMs'){td.textContent=timecode(value);return}
-  if(['lat','lon','year','cityId','showId','groupId','id'].includes(key)){td.textContent=String(value);return}
-  if(key==='countryCode'){td.textContent=choiceName(value);return}
+  if(['lat','lon','year','cityId','showId','groupId','id','makeId','modelId','vehicleTypeId'].includes(key)){td.textContent=String(value);return}
+  if(key==='countryCode'){td.textContent=tool==='countries'?value:choiceName(value);return}
+  if(tool==='countries'&&key==='text'){td.textContent=choiceName(row.countryCode)||value;return}
+  if(key==='localStamp'){td.textContent=value.slice(0,10).split('-').reverse().join('.')+' '+value.slice(11,16);return}
+  if(key==='matchState'){td.textContent=gameState[value]||value;return}
+  if(key==='conference'){td.textContent=({Western:'Запад',Eastern:'Восток'})[value]||value;return}
+  if(key==='courseType'&&tool==='mitcourses'){td.textContent=({course:'Курс',video:'Видео',program:'Программа',podcast:'Подкаст',book:'Книга'})[value]||value;return}
+  if(currencyFields.has(key)){td.textContent=units.format(value);return}
   if(key==='appId'&&['apprank','playsearch','applesearch'].includes(tool)&&country!=='FR'){
     const b=button(td,'Отзывы ↗',()=>review(value,country));
     b.className='quiet';el('small',td,value);return;
@@ -216,7 +257,7 @@ function cell(td,tool,key,row,review,country,drill){
     b.setAttribute('aria-label','История позиций для '+value);
     return;
   }
-  if(['startDay','endDay','cfpEnd','watched','observedOn'].includes(key)){
+  if(['startDay','endDay','cfpEnd','watched','observedOn','forecastDay'].includes(key)){
     td.textContent=String(value).split('-').reverse().join('.');
     return;
   }
@@ -231,7 +272,7 @@ function cell(td,tool,key,row,review,country,drill){
   }
   if(indicatorKeys.includes(key))td.className='number';
   let display=typeof value==='number'?fmt.format(value):typeof value==='boolean'?(value?'Да':'Нет'):value;
-  if(['endDate','date','returnDate','snapshot','lastSeen','firstSeen','started','expires','lastPost'].includes(key))display=niceDate(value);
+  if(['endDate','date','returnDate','snapshot','lastSeen','firstSeen','started','expires','lastPost','issuedAt'].includes(key))display=niceDate(value);
   if(key==='month'||key==='period')display=value.split('-').reverse().join('.');
   if(key==='changePct'&&value>0)display='+'+display;
   if(['tone','group','stage','move','status','format','model','selection'].includes(key)&&Object.hasOwn(enumText,value))display=enumText[value];
@@ -251,6 +292,9 @@ function cell(td,tool,key,row,review,country,drill){
 
 // На телефоне показываем основное значение, остальные поля доступны без горизонтальной прокрутки.
 const primaryValues={
+  rusearch:'views',ruchannel:'views',ruvideo:'views',rucomments:'likes',tasty:'totalMin',countries:'currency',
+  nhlgames:'matchState',nhlstandings:'points',postal:'postalCode',weather:'temperature',weatherdays:'warmest',
+  rates:'unitRub',ratehistory:'unitRub',currencycalc:'converted',carmodels:'year',
   vkgroup:'members',okgroup:'members',vkposts:'likes',okposts:'likes',groupcompare:'members',communityfeed:'likes',
   patreontop:'paidMembers',patreon:'paidMembers',wppatterns:'widthPx',wpplugins:'installs',wpthemes:'installs',atlassian:'installs',
   books:'editions',bookeditions:'pages',applebooks:'amount',products:'observations',foodprices:'amount',gamedeals:'amount',
@@ -292,6 +336,12 @@ function compactRow(parent,row,tool,keys,review,country,position,drill,follow){
   const content=el('span',title);
   let name=row[primary]||row.text||'Запись '+position;
   if(primary==='date')name=niceDate(name);
+  if(tool==='countries')name=choiceName(row.countryCode)||name;
+  if(tool==='weather')name=row.localStamp.slice(0,10).split('-').reverse().join('.')+' '+row.localStamp.slice(11,16);
+  if(tool==='weatherdays')name=niceDate(row.forecastDay);
+  if(tool==='rates')name=row.currency+' · '+row.text;
+  if(tool==='ratehistory')name=niceDate(row.observedOn);
+  if(tool==='nhlgames'&&row.awayScore!=null&&row.homeScore!=null)name=row.awayCode+' '+row.awayScore+' : '+row.homeScore+' '+row.homeCode;
   if(tool==='tagpairs')name=row.text+' · '+row.partner;
   if(primary==='month')name=name.split('-').reverse().join('.');
   if(tool==='videomix')name=row.platform+' · '+name;
@@ -304,7 +354,10 @@ function compactRow(parent,row,tool,keys,review,country,position,drill,follow){
   if(tool==='foodprices')el('small',content,[row.shop,row.city,row.observedOn].filter(Boolean).join(' · '));
   if(tool==='pricestats')el('small',content,[row.countryCode&&choiceName(row.countryCode),row.currency].filter(Boolean).join(' · '));
   if(row.period)el('small',content,row.period.split('-').reverse().join('.'));
-  if(primary!=='date'&&row.date)el('small',content,niceDate(row.date));
+  if(tool==='weather'||tool==='weatherdays')el('small',content,row.text);
+  if(tool==='weatherdays'&&row.coldest!=null)el('small',content,'Мин. '+fmt.format(row.coldest)+' °C');
+  if(tool==='ratehistory')el('small',content,row.currency);
+  if(primary!=='date'&&row.date&&tool!=='weather')el('small',content,niceDate(row.date));
   if(tool==='xcompare')el('small',content,labels.rankA+' '+(row.rankA??'—')+' · '+labels.rankB+' '+(row.rankB??'—'));
   if(value&&row[value]!=null){
     const metric=el('span',head,'','compact-value');
@@ -406,11 +459,20 @@ export function show(data,{convert,history,review,drill,jump},restore){
   }
   if(!csv&&rows[0]?.snapshot&&!keys.includes('snapshot'))el('small',origin,'Срез '+niceDate(rows[0].snapshot));
   if(data.fileName)el('small',origin,data.fileName);
-  const credits={patreontop:'Graphtreon',patreon:'Graphtreon',behance:'Behance',wppatterns:'WordPress.org',wpthemes:'WordPress.org',wpplugins:'WordPress.org',
+  const credits={wikinear:data.source==='https://query.wikidata.org/'?'Wikidata · статьи Википедии':'Википедия',
+    countries:'GeoNames · CC BY',postal:'Zippopotam.us',carmodels:'NHTSA vPIC',cartypes:'NHTSA vPIC',
+    rates:'Банк России',ratehistory:'Банк России',currencycalc:'Банк России',weather:'MET Norway · выборка Мультитула',
+    weatherdays:'MET Norway · сводка Мультитула',rusearch:'RuTube',ruchannel:'RuTube',ruvideo:'RuTube',rucomments:'RuTube',
+    coursera:'Coursera',mitcourses:'MIT Learn',tasty:'Tasty',ingredients:'Tasty',nhlgames:'NHL',nhlstandings:'NHL',
+    patreontop:'Graphtreon',patreon:'Graphtreon',behance:'Behance',wppatterns:'WordPress.org',wpthemes:'WordPress.org',wpplugins:'WordPress.org',
     atlassian:'Atlassian Marketplace',books:'Open Library',bookeditions:'Open Library',applebooks:'Apple Books',realty:'Realtor.com',rents:'Zillow · ZORI',
     products:'Open Prices · ODbL',foodprices:'Open Prices · ODbL',gamedeals:'CheapShark',wpmeetups:'WordPress.org',conferences:'Confs.tech',jobs:'Вакансии Jobicy',showsearch:'TVmaze · CC BY-SA',showepisodes:'TVmaze · CC BY-SA',
     citysearch:'GeoNames · CC BY',airports:'AirportsData',airdistance:'AirportsData',places:'© Участники OpenStreetMap'};
   if(data.source)link(origin,(credits[tool]||'Источник')+' ↗',data.source);
+  if(rows[0]?.licenseUrl&&['weather','weatherdays'].includes(tool)){
+    link(origin,'CC BY 4.0 ↗',rows[0].licenseUrl);
+    el('small',origin,rows[0].text+' · '+rows[0].timezone+' · Прогноз от '+niceDate(rows[0].issuedAt));
+  }
   if(tool==='fbpages'&&rows.some(r=>r.provider==='Wikidata'))el('small',origin,'Часть данных взята из Wikidata. Для этих страниц счётчики Facebook недоступны.');
   if(data.exactOnly)el('small',origin,'Поиск похожих тегов временно недоступен. Показан точный хештег.');
   if(data.fetchedAt)el(data.stale?'strong':'small',origin,
@@ -436,9 +498,10 @@ export function show(data,{convert,history,review,drill,jump},restore){
       button(node,'Сводка цен',()=>convert('pricestats',filtered,data,state));
       return;
     }
-    if(['vkgroup','okgroup','groupcompare','patreontop','patreon','behance','wppatterns','wpthemes','wpplugins','atlassian',
+    if(['coursera','mitcourses','tasty','ingredients','countries','postal','rates','ratehistory','currencycalc','weather','weatherdays',
+        'carmodels','cartypes','nhlstandings','vkgroup','okgroup','groupcompare','patreontop','patreon','behance','wppatterns','wpthemes','wpplugins','atlassian',
         'books','bookeditions','applebooks','products','gamedeals','realty','rents','pricestats'].includes(tool))return;
-    if(tool==='wpmeetups'||tool==='conferences'){
+    if(tool==='nhlgames'||tool==='wpmeetups'||tool==='conferences'){
       button(node,'В календарь · ICS',()=>downloadText(tool+'.ics',calendarText(filtered),'text/calendar'));
       return;
     }

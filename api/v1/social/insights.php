@@ -20,7 +20,8 @@ const GLOBAL_FEEDS = [
 
 function insightQueryPattern(): string
 {
-    return '[\p{L}\p{N}][\p{L}\p{N}\p{M} ._+#&@\'-]{0,69}';
+    // Фразы могут начинаться с #, @, кавычек, содержать запятые и скобки.
+    return '(?=.*[\p{L}\p{N}])[\p{L}\p{N}\p{M} ._+#&@\'’"«»(),:!?%–—-]{1,70}';
 }
 
 function insightPatterns(array $library=[]): array
@@ -165,7 +166,7 @@ function runInsight(string $tool, string $q, string $region, ?string $input, str
     $code = proc_close($proc);
     // Ключ файла уже включает параметры и язык. Возвращаем исходную дату и не продлеваем срок копии.
     if (in_array($code, [8,124,137], true) && $input===null && $cacheFile!==null
-        && in_array($tool,['wikinear','wikisearch','mastotags'],true)
+        && in_array($tool,['wikinear','wikisearch','mastotags','ytchannels','ytsearch'],true)
         && is_file($cacheFile) && filemtime($cacheFile)>time()-3600) {
         $previous=json_decode((string)file_get_contents($cacheFile),true);
         if (is_array($previous) && ($previous['tool']??null)===$tool && ($previous['q']??null)===$q
@@ -196,7 +197,20 @@ function runInsight(string $tool, string $q, string $region, ?string $input, str
             : 'Проверьте формат исходных записей.']);
     }
     if ($code===7) {
-        send(422, ['error'=>'Площадка не показывает эти данные публично. Проверьте адрес или выберите другую страницу.']);
+        // Объясняем, какое значение можно поправить в форме или запросе.
+        $message = match ($tool) {
+            'pinterest', 'pinboards' => 'Профиль Pinterest не найден или недоступен. Проверьте имя в адресе профиля.',
+            'pinfeed' => 'Не удалось открыть доску. Проверьте её адрес или выберите открытую доску профиля.',
+            'wikiimages' => 'Статья с таким названием не найдена. Уточните название и язык статьи.',
+            'countries' => 'Страна не найдена. Проверьте двух- или трёхбуквенный код, например RU или RUS.',
+            'postal' => 'Индекс не найден в справочнике. Проверьте код страны и индекс, например RU 101000.',
+            'weather', 'weatherdays' => 'Город не найден. Уточните название или выберите ID через поиск городов.',
+            'rates', 'ratehistory', 'currencycalc' => 'Валюта отсутствует в списке Банка России. Проверьте код в rates с параметром q=all.',
+            'ruvideo', 'rucomments', 'ruchannel' => 'Нет открытых данных RuTube. Проверьте ID видео или канала.',
+            'ingredients' => 'Рецепт не найден. Откройте список ингредиентов из результатов поиска Tasty.',
+            default => 'Площадка не показывает эти данные публично. Проверьте адрес или выберите другую страницу.',
+        };
+        send(422, ['error'=>$message]);
     }
     if ($code===124 || $code===137) {
         send(504, ['error'=>'Время ожидания истекло. Повторите запрос позже.']);

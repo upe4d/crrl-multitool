@@ -2,13 +2,13 @@
 
 [Рабочий интерфейс](https://tools.crrl.ru/social/) · [Тренды](https://tools.crrl.ru/social/#googletrends) · [Документация](https://tools.crrl.ru/social/#api) · [Список методов](https://tools.crrl.ru/api/v1/social/)
 
-В API 180 методов. Из них 168 GET для открытых данных и 12 POST для анализа. Внешние ключи не нужны. В [каталоге параметров](../../api/v1/social/catalog.json) для каждого метода указаны пример, допустимые параметры выбора, регион и поля результата. Скачайте [OpenAPI 3.0](../../api/v1/social/openapi.json) или импортируйте [коллекцию Postman](../../api/v1/social/social.postman_collection.json). В Postman можно поменять переменную `baseUrl`.
+В API 202 метода. Из них 190 GET для открытых данных и 12 POST для анализа. Внешние ключи не нужны. В [каталоге параметров](../../api/v1/social/catalog.json) для каждого метода указаны пример, допустимые параметры выбора, регион и поля результата. Скачайте [OpenAPI 3.0](../../api/v1/social/openapi.json) или импортируйте [коллекцию Postman](../../api/v1/social/social.postman_collection.json). В Postman можно поменять переменную `baseUrl`.
 
 ## PHP без Composer
 
 [Скачать комплект PHP](../../api/v1/social/multitool-social-php.zip) · [Пример запуска](insights/example.php)
 
-В архиве есть клиент, 30 примеров запуска, справочник методов, карта задач, подборка по трендам, описание OpenAPI и коллекция Postman. Для готового сайта достаточно подключить `Client.php` через `require`. Для проверки из консоли распакуйте архив и выполните в его папке одну из команд.
+В архиве есть клиент, 42 примера запуска, справочник методов, карта задач, подборка по трендам, описание OpenAPI и коллекция Postman. Для готового сайта достаточно подключить `Client.php` через `require`. Для проверки из консоли распакуйте архив и выполните в его папке одну из команд.
 
 ```bash
 php example.php trends RU
@@ -21,6 +21,18 @@ php example.php flights MOW-LED
 php example.php videos food
 php example.php cities RU-moscow RU-saint-petersburg
 php example.php related top RU
+php example.php rutube python
+php example.php rucomments fecbf6dae23b4e9edf33cd8a1c31b8fd
+php example.php press wired
+php example.php courses python
+php example.php recipe apple-galette
+php example.php weather Москва
+php example.php countries RU,DE,US
+php example.php exchange 100 USD RUB
+php example.php models Toyota 2024
+php example.php hockey 2026-12-29
+php example.php photos кальян
+php example.php illustrations кальян
 php example.php groups vk:22822305,ok:ok
 php example.php community vk:22822305,ok:ok
 php example.php vk 22822305
@@ -111,7 +123,7 @@ curl -sS 'https://tools.crrl.ru/api/v1/social/?tool=growth' \
 
 В [карте задач](https://tools.crrl.ru/social/#directory) можно найти площадку, увидеть доступные методы и понять, где покрытие частичное. В [проверенной версии README](https://github.com/cporter202/social-media-scraping-apis/blob/247a39d25b37ed6538db142c71416bbafa9dd440/README.md) три таблицы содержат 3 268, 397 и 979 строк. Из 4 644 строк осталось 3 815 разных идентификаторов `автор/сервис`. Из них 81 уже разобран в разделе трендов. В карте осталось 3 734 записи. Один и тот же сервис может относиться к нескольким темам.
 
-В карте можно скачать CSV всех 3 734 записей или только отобранных тем. Во вкладке «Сервисы из каталога» фильтр по разделу работает вместе с поиском идентификатора. Для записей без темы в CSV поле методов остаётся пустым.
+В карте можно скачать CSV всех 3 734 записей или только отобранных тем. Во вкладке «Сервисы из каталога» фильтр по разделу работает вместе с поиском идентификатора. Во вкладке «Без API» отобраны строки, у которых нет привязки ни к одному методу. В JSON их индексы лежат в `withoutApi`. Для части задач есть отдельный инструмент на сайте, его адрес находится в `siteTool.url`. Для записей без темы в CSV поле методов остаётся пустым.
 
 [Справочник directory.json](../../api/v1/social/directory.json) содержит массив `actors`. Каждая строка задаёт идентификатор, индекс массива `sections` и номер строки исходного README. В `groups` поле `matches` ссылается на индексы `actors`, `tools` содержит новые методы, `existing` ранее доступные, `gap` описывает ограничения. Записи без совпадений по правилам тем доступны по индексам `other`. Группировка по названиям даёт ориентир, полного функционального совпадения с каждым сервисом она не гарантирует. API Мультитула не вызывает Apify.
 
@@ -201,6 +213,42 @@ if ($prices['items']) {
 
 Для `places` добавлены варианты `kind` для проката авто (`carhire`), велосипедов (`bicycle`), заправок (`fuel`), зарядок (`charge`), железнодорожных станций (`station`), паромов (`ferry`) и супермаркетов (`grocery`). Общие таблицы по жилью обновляются раз в шесть часов, названия магазинов игр раз в сутки. При частых запросах к [Open Library](https://openlibrary.org/developers/api) действует общая пауза не менее секунды между обращениями к источнику.
 
+При перегрузке геопоиска `wikinear` ищет объекты с координатами через [Wikidata](https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual). В выдачу попадают только ссылки на статьи выбранной языковой версии Википедии в радиусе 5 км. При этом `source` содержит `https://query.wikidata.org/`. Координаты и набор статей в двух каталогах могут отличаться.
+
+### Поиск по слову, профилю или ссылке
+
+В открытых лентах Pinterest можно искать **внутри** конкретного профиля или доски. Для списка пинов передайте логин в `pinterest`. Для списка досок передайте его в `pinboards`. Полученное поле `board` передайте в `pinfeed`. Необязательный параметр `term` отбирает совпадения в описании пина или названии доски без учёта регистра. Пустая выборка при HTTP 200 означает, что фразы в доступной части ленты не было. Сайт открывает общий поиск Pinterest на самой площадке.
+
+```php
+$pins = $client->fetch('pinfeed', 'etsy/home-decor', term:'home');
+$photos = $client->fetch('photosearch', 'японский сад');
+$illustrations = $client->fetch('wikiimages', 'Сад камней', kind:'ru');
+```
+
+Поиск `photosearch` берёт первую публичную страницу Flickr по фразе, а `flickr` ищет по одной метке. Метод `wikiimages` возвращает до 40 растровых иллюстраций по заголовку статьи. Доступны языки ru, en, de, fr и es. Поле `images` содержит ссылки на изображения, `url` ведёт к источнику. Условия использования смотрите на странице файла. При реализации сверялись с [адаптером SearXNG](https://github.com/searxng/searxng/blob/master/searx/engines/flickr_noapi.py) и [примером MediaWiki](https://www.mediawiki.org/wiki/API:REST_API/Reference/Sample_code:Get_files_on_page).
+
+Если сервер не распознал данные для поля поиска, в ответе HTTP 400 приходят `field`, `hint` и `example`. Для формы подходит подсказка `hint`, в `example` лежит корректный пример. Поле `error` сохранено для старых клиентов. Можно передавать ссылки на профили и доски Pinterest, посты и каналы Telegram, видео RuTube, Shorts и плейлисты YouTube, страницы приложений в App Store, Google Play и Steam. Адрес разбирается локально. Сервер извлекает идентификатор и обращается только к источнику выбранного метода. Для автоматических запросов используйте идентификаторы из [каталога](../../api/v1/social/catalog.json).
+
+### Видео, публикации, образование и события
+
+| Методы | Как использовать |
+| --- | --- |
+| `rusearch`, `ruchannel` | Найдите ролик по теме или укажите номер канала RuTube. В выдаче есть `videoKey` и `channelId`. |
+| `ruvideo`, `rucomments` | Передайте `videoKey` для получения сведений о ролике или первой страницы открытых комментариев. Идентификаторы комментариев передаются строкой. |
+| `pressfeed` | Выберите wired, aljazeera, newyorker, vogue или dining. Параметр `term` ищет подстроку в заголовках текущего RSS. |
+| `mitcourses`, `coursera` | Поиск по теме. Для MIT задайте `kind=course`, `video` или `all`. В результатах есть ссылки на страницы материалов. |
+| `tasty`, `ingredients` | Укажите блюдо на английском. Передайте найденный `recipeKey` для списка ингредиентов в единицах оригинала. |
+| `nhlgames`, `nhlstandings` | Дата в формате ГГГГ-ММ-ДД или `now` по времени Нью-Йорка. Календарь на неделю содержит время начала в UTC. С сайта его можно сохранить в ICS. Таблица отражает состояние на указанную дату. |
+
+Ориентиры реализации — [клиент RuTube](https://github.com/rutube/php-api-client), [MIT Learn](https://github.com/mitodl/mit-learn), [Recipe Scrapers](https://github.com/recipe-scrapers/recipe-scrapers) и [SportsDataverse](https://github.com/sportsdataverse/sportsdataverse-py/blob/main/sportsdataverse/nhl/nhl_api_web.py).
+
+### География, погода, транспорт и валюты
+
+- `countries` принимает до 15 кодов стран ISO через запятую или `all`. `postal` принимает страну и индекс, например `RU 101000`. Координаты из [Zippopotam.us](https://github.com/zippopotamus/zippopotamus) приблизительны и не определяют дом.
+- Для `weather` и `weatherdays` передайте название города или ID из `citysearch`. При совпадении имён выбирается самый населённый город из справочника. Первый метод возвращает до 24 ближайших точек почасового прогноза. Второй группирует точки по местной дате на срок до семи дней. За сегодня остаются только будущие точки. Поле `forecastPoints` показывает их число. Обновление прогноза происходит не чаще раза в три часа с учётом срока действия данных источника. При повторном использовании сохраняйте подпись `credit` и ссылку `licenseUrl`. Данные [MET Norway](https://api.met.no/weatherapi/locationforecast/2.0/documentation), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), выборка и сводка Мультитула.
+- `carmodels` ищет модели по марке и году, например `Toyota 2024`. `cartypes` получает категории по точному названию марки из [справочника vPIC](https://vpic.nhtsa.dot.gov/api/).
+- `rates` возвращает курс [Банка России](https://www.cbr.ru/development/SXML/) с датой действия. Для списка валют укажите `USD,EUR,CNY,JPY` или `all`. В `ratehistory` передаётся один код иностранной валюты. Период составляет 30 календарных дней до даты курса включительно. В выходные отдельной записи может не быть. `unitRub` равно `nominalRub`, делённому на `nominal`. `currencycalc` по запросу `100 USD RUB` умножает сумму на отношение двух курсов за единицу и округляет до двух знаков. Банковские комиссии и розничные курсы в расчёт не входят.
+
 ### Как работать с трендами
 
 [Карта 81 позиции](https://tools.crrl.ru/social/#reference) объединяет похожие задачи по площадкам. В [машиночитаемой версии](../../api/v1/social/alternatives.json) у каждой группы в `groups` есть список `tasks`. Поле `actors` содержит идентификаторы внешних сервисов, `scope` описывает границы замены. В `examples` указаны метод HTTP, адрес и тело для POST. Для поиска по названию переберите `groups[].tasks[].actors`. Значение `coverage: partial` означает пересечение функций, `unavailable` означает отсутствие рабочего аналога. Платные сервисы Apify не вызываются.
@@ -237,9 +285,11 @@ if ($prices['items']) {
 
 ### Ошибки и ограничения
 
-30 запросов в минуту с одного IP, до трёх одновременно на сервисе. Для хештегов Mastodon признак `exactOnly=true` означает, что при временном сбое поиска показана статистика точного тега через [API тегов](https://docs.joinmastodon.org/methods/tags/). Кеш GET до 10 минут. Если поиск Википедии или хештегов Mastodon временно перегружен, методы `wikinear`, `wikisearch` и `mastotags` могут вернуть предыдущую выдачу за последний час с `stale=true` и исходной датой `fetchedAt`. POST без кеша. У дополнительных источников действуют общие ограничения для запросов без кеша. GitHub допускает в этом сервисе 45 обращений за час, каталог Apple 15 за минуту, новые методы Instagram и групповые запросы Telegram по 12 за минуту, поиск мест 2 за 8 секунд. За минуту разрешены 6 запросов к Facebook, 10 к Twitch, 12 к новым методам Pinterest, по 15 к Snapchat и Bilibili и 18 к Wikidata. Лента Jobicy обновляется не чаще раза в час. Между новыми обращениями к каждой рекламной библиотеке выдерживается пауза. При 429 ориентируйтесь на `Retry-After` в секундах. Ошибки API возвращают JSON с полем `error`. Код 400 означает неверные параметры, 422 — неподходящий формат записей или отсутствие публичной карточки, 405 — метод, 413 — размер, 415 — тип содержимого. При 502, 503 и 504 повторите запрос позже. Пустой массив означает, что по запросу нет доступных записей в ответе источника.
+30 запросов в минуту с одного IP, до трёх одновременно на сервисе. Для хештегов Mastodon признак `exactOnly=true` означает, что при временном сбое поиска показана статистика точного тега через [API тегов](https://docs.joinmastodon.org/methods/tags/). Кеш GET до 10 минут. При временном сбое поиска в Википедии, Mastodon или YouTube методы `wikinear`, `wikisearch`, `mastotags`, `ytchannels` и `ytsearch` могут вернуть предыдущую выдачу за последний час с `stale=true` и исходной датой `fetchedAt`. POST без кеша. У дополнительных источников действуют общие ограничения для запросов без кеша. GitHub допускает в этом сервисе 45 обращений за час, каталог Apple 15 за минуту, новые методы Instagram и групповые запросы Telegram по 12 за минуту, поиск мест 2 за 8 секунд. За минуту разрешены 6 запросов к Facebook, 10 к Twitch, 12 к новым методам Pinterest, по 15 к Snapchat и Bilibili и 18 к Wikidata. Лента Jobicy обновляется не чаще раза в час. Между новыми обращениями к каждой рекламной библиотеке выдерживается пауза. При 429 ориентируйтесь на `Retry-After` в секундах. Ошибки API возвращают JSON с полем `error`. Код 400 означает неверные параметры, 422 — неподходящий формат записей или отсутствие публичной карточки, 405 — метод, 413 — размер, 415 — тип содержимого. При 502, 503 и 504 повторите запрос позже. Пустой массив означает, что по запросу нет доступных записей в ответе источника.
 
 ## Развёртывание
+
+Перед публикацией запустите `php server/social/insights/test_input.php` из корня проекта. Проверка примеров и адресов не обращается к площадкам.
 
 Инструкции рассчитаны на Ubuntu, PHP 8.3 с DOM и cURL, включённый proc_open, Python 3.12 и Node.js 20. Скопируйте `api/v1/social/` и `social/` в соответствующие папки сайта. Файлы `server/` и окружения остаются вне web-корня. Из каталога `server/social` на сервере выполните следующее.
 
@@ -252,7 +302,7 @@ install -d -m 700 -o www-data -g www-data /var/cache/mt-social29
 python3 -m venv /opt/mt-insights29
 /opt/mt-insights29/bin/pip install -r insights/requirements.txt
 install -d -m 755 /opt/mt-insights29/adlib
-install -m 644 insights/{worker.py,analyze.py,sources.py,extra_sources.py,trend_*.py,catalog_*.py,build_places.py,ads.mjs,test_insights.py,test_trends.py,test_catalog.py,package.json,package-lock.json} /opt/mt-insights29/adlib/
+install -m 644 insights/{worker.py,analyze.py,sources.py,extra_sources.py,trend_*.py,catalog_*.py,build_places.py,ads.mjs,test_insights.py,test_trends.py,test_catalog.py,test_extra.py,test_more.py,package.json,package-lock.json} /opt/mt-insights29/adlib/
 cd /opt/mt-insights29/adlib
 ../bin/python -I build_places.py places.sqlite.new
 chmod 644 places.sqlite.new
@@ -261,6 +311,8 @@ npm ci --ignore-scripts --no-audit --no-fund
 runuser -u www-data -- ../bin/python -I test_insights.py
 runuser -u www-data -- ../bin/python -I test_trends.py
 runuser -u www-data -- ../bin/python -I test_catalog.py
+runuser -u www-data -- ../bin/python -I test_extra.py
+runuser -u www-data -- ../bin/python -I test_more.py
 ```
 
 Справочник SQLite создаётся один раз при установке или смене версии исходных данных. При обновлении оставьте старую базу доступной до успешной сборки новой. Для пересборки карты задач в корне проекта выполните `python3 server/social/insights/directory.py`. Можно передать путь к локальному README. Скрипт проверяет контрольную сумму и совпадение набора трендов перед записью.

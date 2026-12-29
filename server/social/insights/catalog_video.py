@@ -3,8 +3,9 @@ from urllib.parse import urlencode, quote
 from xml.etree import ElementTree
 import json
 import re
+import time
 
-from catalog_http import read, page, public, images, numeric, payload, link, label, iso
+from catalog_http import SourceBusy, read, page, public, images, numeric, payload, link, label, iso
 
 YT="https://www.youtube.com/"
 
@@ -43,11 +44,34 @@ def yt_details(key):
                         tags=', '.join(info.get('keywords',[])[:60])[:1800],images=thumbnail(key),url=src)],src)
 
 
+def search_sections(params):
+    """Отличаем пустой результат от неполной страницы YouTube."""
+    start=time.monotonic()
+    for attempt in range(2):
+        try:
+            raw=read(YT+"results",params).decode('utf8','replace')
+        except ConnectionError as error:
+            if error.args and error.args[0] in {500,502,503,504}:
+                raise SourceBusy from error
+            raise
+        # При сетевой ошибке повтор уже выполняется в read(). Здесь обрабатываем
+        # только незавершённый JSON или неполный ответ с HTTP 200.
+        try:
+            data=initial(raw,"var ytInitialData =")
+            sections=data['contents']['twoColumnSearchResultsRenderer']['primaryContents']['sectionListRenderer']['contents']
+            if isinstance(sections,list):
+                return sections,raw
+        except (ValueError,TypeError,KeyError):
+            pass
+        if attempt or "var ytInitialData =" not in raw or time.monotonic()-start>4:
+            break
+        time.sleep(0.45)
+    raise SourceBusy
+
+
 def yt_search(q):
     params=dict(search_query=q,hl='en',gl='US')
-    html=read(YT+"results",params).decode('utf8','replace')
-    data=initial(html,"var ytInitialData =")
-    results=data["contents"]["twoColumnSearchResultsRenderer"]["primaryContents"]["sectionListRenderer"]["contents"]
+    results,html=search_sections(params)
     rows, seen=[], set()
     for block in results:
         for item in block.get("itemSectionRenderer",{}).get('contents',[]):
@@ -62,8 +86,8 @@ def yt_search(q):
             rows.append(dict(text=title(r.get('title',{})),author=title(by),channelId=channel,
                          views=numeric(count[1].replace(',','')) if count else None,
                          duration=title(r.get('lengthText',{})),images=thumbnail(key),url=video_url(key)))
-    if not rows and 'videoRenderer' in html:
-        raise ValueError("Формат выдачи изменился")
+    if not rows and '"videoRenderer"' in html:
+        raise SourceBusy
     return public(rows[:25],YT+"results?"+urlencode(params))
 
 
@@ -146,10 +170,9 @@ def fetch(tool,q):
 
 def yt_channels(q):
     params=dict(search_query=q,hl='en',gl='US',sp="EgIQAg%3D%3D")
-    raw=read(YT+"results",params).decode('utf8','replace')
-    data=initial(raw,"var ytInitialData =")
+    sections,raw=search_sections(params)
     rows=[]
-    for part in data['contents']['twoColumnSearchResultsRenderer']['primaryContents']['sectionListRenderer']['contents']:
+    for part in sections:
         for block in part.get('itemSectionRenderer',{}).get('contents',[]):
             node=block.get('channelRenderer') or {}
             key=node.get('channelId','')
@@ -161,6 +184,8 @@ def yt_channels(q):
             followers=next((v for v in values if re.search('subscribers?',v,re.I)),'')
             rows.append(dict(text=title(node["title"]),author=handle,channelId=key,followersLabel=followers,
                              bio=title(node.get("descriptionSnippet",{}))[:450],url=YT+'channel/'+key))
+    if not rows and '"channelRenderer"' in raw:
+        raise SourceBusy
     return public(rows,YT+'results?'+urlencode(params))
 
 

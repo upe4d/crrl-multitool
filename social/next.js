@@ -1,7 +1,15 @@
 // Связанные запросы. Значения из строк идут в обычную форму и проходят ту же серверную проверку.
-import {button,el,normalize} from './model.js?v=29n';
+import {button,el,normalize} from './model.js?v=29r';
 
 const connections={
+  rusearch:[['О видео','ruvideo','videoKey'],['Канал','ruchannel','channelId'],['Комментарии','rucomments','videoKey']],
+  ruvideo:[['Канал','ruchannel','channelId'],['Комментарии','rucomments','videoKey']],
+  ruchannel:[['О видео','ruvideo','videoKey'],['Комментарии','rucomments','videoKey']],
+  rates:[['История курса','ratehistory','currency']],
+  tasty:[['Ингредиенты','ingredients','recipeKey']],
+  weather:[['Прогноз по дням','weatherdays','cityId']],
+  weatherdays:[['Почасовой прогноз','weather','cityId']],
+  carmodels:[['Типы транспорта','cartypes','brand']],
   vkgroup:[['Посты группы','vkposts','groupId']],
   okgroup:[['Посты группы','okposts','url']],
   patreontop:[['Об авторе','patreon','author']],
@@ -32,7 +40,7 @@ const connections={
   podsearch:[['Выпуски','episodes','collectionId']],
   imdbsearch:[['О фильме','moviedetails','imdbId']],
   showsearch:[['Список серий','showepisodes','showId']],
-  citysearch:[['Места','places','cityId'],['Аэропорты','airports','cityId'],['Статьи','wikinear','cityId']]
+  citysearch:[['Места','places','cityId'],['Аэропорты','airports','cityId'],['Статьи','wikinear','cityId'],['Погода','weather','cityId']]
 };
 
 // Для каналов из справочника открываем существующие инструменты по тому же идентификатору.
@@ -54,7 +62,7 @@ export function nextSteps(parent,tool,row,jump){
   if(!targets)return;
   const controls=el('div',parent,'','row follow-up full');
   for(const [text,key,field] of targets){
-    if(!row[field])continue;
+    if(!row[field]||(key==='ratehistory'&&row[field]==='RUB'))continue;
     const value=normalize(key,String(row[field]));
     if(!value)continue;
     const btn=button(controls,text,()=>jump(key,value));

@@ -23,7 +23,7 @@ class RemoteLimit(Exception):
 
 
 def _request(url, params, limit, timeout, language):
-    headers = {"User-Agent": "MultitoolSocial/1.5 (https://tools.crrl.ru/social/)",
+    headers = {"User-Agent": "MultitoolSocial/1.6 (https://tools.crrl.ru/social/)",
                "Accept-Language": language}
     with requests.get(url, params=params, headers=headers, allow_redirects=False,
                       timeout=(3, timeout), stream=True) as response:

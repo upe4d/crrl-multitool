@@ -8,7 +8,7 @@
       "dev"
     ],
     "title": "Соцсети и аналитика",
-    "description": "Ленты Telegram, VK и ОК, видео, отзывы, книги и цены. Экспорт CSV и JSON, 180 методов API.",
+    "description": "Telegram, VK, ОК, Pinterest и RuTube. Поиск фото, отзывы, книги, цены и погода. Экспорт CSV и JSON, 202 метода API.",
     "url": "/social/"
   },
   {
