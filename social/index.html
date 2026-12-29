@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Соцсети · Мультитул</title><link rel="stylesheet" href="style.css">
+<script defer src="lib/papaparse.min.js"></script><script defer src="app.js?v=2"></script></head>
+<body><main>
+<header><a href="/">← Мультитул</a><a href="#api">Документация API ↗</a></header>
+<h1>Соцсети</h1>
+<nav aria-label="Площадки"></nav>
+<section id="tools"></section>
+<section class="box">
+<form><label id="label" for="q"></label><div class="row"><input id="q" required maxlength="300" autocomplete="off"><button id="submit">Получить</button></div></form>
+<div id="importer" hidden><label for="file">Выберите CSV с публикациями или комментариями до 5 МБ</label><input id="file" type="file" accept=".csv,text/csv"><p>Файл остаётся на устройстве. Для анализа хештегов подойдут столбцы text, caption, «Текст» или «Описание».</p></div>
+<p id="status" role="status"></p>
+<div id="results" hidden><div class="row"><input type="search" aria-label="Поиск по результатам" placeholder="Найти слово или упоминание"><button id="csv">Скачать CSV</button><button id="json">JSON</button></div>
+<div class="row" id="player"></div><p id="stats"></p><div class="table"><table></table></div></div>
+</section>
+<details id="api"><summary>API соцсетей</summary>
+<p>GET без ключа. До 30 запросов в минуту с одного IP. Ответ сохраняется на 10 минут. Нажмите на название метода, чтобы открыть JSON.</p>
+<div id="methods"></div>
+<p>Ответ содержит tool, q, fetchedAt (UTC) и массив items. Для trends параметр q можно опустить. Ошибки возвращают поле error. Коды 400 — параметры, 429 — лимит, 502 — нет данных, 503 — сервис занят.</p>
+<p>Импорт CSV работает локально. Его содержание не передаётся в API.</p>
+</details><footer>Библиотеки · <a href="https://github.com/jdepoix/youtube-transcript-api">YouTube Transcript API</a> · <a href="https://github.com/egbertbouman/youtube-comment-downloader">YouTube Comment Downloader</a> · <a href="https://github.com/mholt/PapaParse">PapaParse</a></footer>
+</main></body></html>

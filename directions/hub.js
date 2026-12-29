@@ -3,6 +3,7 @@
   "use strict";
   const groups = [
     ["files","Файлы","PDF, архивы и конвертеры","▧","#c0db8b"],
+    ["social","Соцсети","Публикации, комментарии и субтитры","@","#91d6ff"],
     ["text","Текст","Редактирование и заметки","¶","#b7c5f0"],
     ["images","Изображения","Фото, графика и обработка","◇","#d2b7f3"],
     ["audio","Аудио","Звук, запись и речь","♫","#92d4cf"],
@@ -81,6 +82,7 @@
   const size = 12;
   const query = detail.querySelector("input");
   function choose(id) {
+    if(id==="social"){ location.assign("/social/"); return; }
     const group = groups.find(x => x[0] === id);
     current = id; page = 1; query.value = "";
     detail.style.setProperty('--section-accent', group[4]);
@@ -94,7 +96,7 @@
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('aria-hidden','true');
     const use=document.createElementNS('http://www.w3.org/2000/svg','use');
-    use.setAttribute('href','/directions/icons.svg#'+id); svg.append(use); return svg;
+    use.setAttribute('href','/directions/icons.svg#'+(id==='social'?'text':id)); svg.append(use); return svg;
   }
   const cards = groups.map((group, index) => {
     const button = document.createElement("button");
