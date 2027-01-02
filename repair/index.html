@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Восстановление файлов | Мультитул</title>
+<link rel="icon" href="/pwa/favicon.ico"><link rel="stylesheet" href="style.css">
+<header><a href="/"><img src="/pwa/avatar-180.png" alt="" width="32" height="32">Мультитул</a><a href="/#files">Файлы</a></header>
+<main><h1>Восстановление файлов</h1>
+<p>Проверьте повреждённый файл и сохраните исправленную копию. Всё происходит в браузере.</p>
+<section><label id="drop"><input id="file" type="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="38"><path d="M4 16v5h16v-5M12 16V3m-6 6 6-6 6 6"/></svg><strong id="name">Выбрать файл</strong><small id="hint">или перетащить сюда</small></label>
+<div><details><summary>Какие форматы подходят?</summary>
+<p>JPEG, PNG, WebP, GIF, BMP, TIFF, ICO, SVG, HEIC, PSD, DNG</p><p>WAV, MP3, M4A, M4B, MP4, MOV, AVI</p><p>ZIP, DOCX, XLSX, PPTX, PDF, EPUB, AI на основе PDF, CSV, JSON, XML, SQLite</p></details>
+<details id="video"><summary>Образец для MP4 или MOV</summary><p>Если запись оборвалась, добавьте исправный ролик с тем же кодеком, разрешением и частотой кадров. Попробуйте снять 5 секунд на том же устройстве.</p><input type="file" id="ref" aria-label="Исправный ролик" accept=".mov,.mp4,.m4a,.m4b"><button id="clear" hidden>Убрать образец</button></details>
+<button id="run" disabled>Проверить и восстановить</button>
+</div></section>
+<article hidden><div role="status" id="status"></div><a id="save" hidden>Скачать копию</a></article>
+<footer>Движок <a href="https://github.com/e-aravinthkumar/repairanyfile" rel="noreferrer">RepairAnyFile</a> · <a href="LICENSE.txt">MIT</a></footer>
+</main><script type="module" src="app.js"></script></html>
